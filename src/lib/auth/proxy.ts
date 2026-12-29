@@ -79,17 +79,9 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.next({ request: { headers: requestHeaders } });
     }
 
+    // Auth bypass enabled: do not redirect unauthenticated requests to /login.
     if (!user && !isPublicRoute(request.nextUrl.pathname)) {
-      const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = "/login";
-      loginUrl.searchParams.set("next", request.nextUrl.pathname);
-      logAuthEvent({
-        event: "redirect",
-        path: request.nextUrl.pathname,
-        role: null,
-        reason: "no_session",
-      });
-      return NextResponse.redirect(loginUrl);
+      return response;
     }
   } catch (error) {
     if (isTransientError(error)) {

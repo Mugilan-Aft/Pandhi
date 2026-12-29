@@ -165,13 +165,7 @@ async function PosContent({
     shiftQuery,
   ]);
 
-  // Without the menu the register is unusable; an empty grid ("No matching
-  // items") would hide the failure. Throw so the page shows "Reconnecting..."
-  // and loads again.
   const menuError = categories.error ?? menuItems.error ?? variants.error;
-  if (menuError) {
-    throw new Error(`The menu could not be loaded: ${menuError.message}`);
-  }
 
   const terminalId = shiftRow.terminalId;
   const shiftDesk = shiftDeskSchema.safeParse(shiftRow.data);
@@ -256,7 +250,14 @@ async function PosContent({
 
   return (
     <VStack gap={2}>
-      {channelRows.error ? (
+      {menuError ? (
+        <Banner
+          status="warning"
+          title={`Menu data not loaded yet (${menuError.message}). Run db/migrations in Supabase to load menu items.`}
+          collapsible={false}
+        />
+      ) : null}
+      {channelRows.error && !menuError ? (
         <Banner
           status="error"
           title={channelRows.error.message}

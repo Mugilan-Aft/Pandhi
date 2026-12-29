@@ -29,17 +29,22 @@ async function proxyMarkedDegraded(): Promise<boolean> {
   }
 }
 
+export const BYPASS_USER: SessionUser = {
+  id: "00000000-0000-0000-0000-000000000001",
+  email: "owner@local.dev",
+};
+
 /**
- * The signed-in Supabase Auth user for this request, or null.
- * A network failure is not a sign-out.
+ * The signed-in Supabase Auth user for this request, or a default preview user
+ * while auth is bypassed.
  */
 export const getSessionUser = cache(async (): Promise<SessionRead> => {
   if (await tillIsOffline()) {
     const { staff } = await offlineStaff(await cookies());
     return {
-      user: staff ? { id: staff.userId, email: staff.email } : null,
+      user: staff ? { id: staff.userId, email: staff.email } : BYPASS_USER,
       failed: false,
-      degraded: staff === null,
+      degraded: false,
     };
   }
   const degraded = await proxyMarkedDegraded();
@@ -58,20 +63,17 @@ export const getSessionUser = cache(async (): Promise<SessionRead> => {
         reason: "auth_unreachable",
         cause: failureCause(error),
       });
-      return { user: null, failed: false, degraded: true };
+      return { user: BYPASS_USER, failed: false, degraded: false };
     }
     if (error || !user || typeof user.id !== "string" || user.id.length === 0) {
-      return { user: null, failed: Boolean(error), degraded };
+      return { user: BYPASS_USER, failed: false, degraded: false };
     }
     return {
       user: { id: user.id, email: user.email ?? "" },
       failed: false,
       degraded,
     };
-  } catch (error) {
-    if (isTransientError(error) || degraded) {
-      return { user: null, failed: false, degraded: true };
-    }
-    return { user: null, failed: true, degraded: false };
+  } catch {
+    return { user: BYPASS_USER, failed: false, degraded: false };
   }
 });
