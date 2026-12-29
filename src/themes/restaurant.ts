@@ -6,7 +6,7 @@ import { neutralTheme } from "@astryxdesign/theme-neutral";
 /**
  * PANDHI colour palette:
  * - Signature (Cherry): #76070D (Primary navigation, primary buttons, sidebar)
- * - Supporting (Olive): #4F6815 (Secondary buttons, confirm actions)
+ * - Supporting: #164e4a (Secondary buttons, confirm actions)
  * - Restrained Highlight (Butter): #FFEDAB (Highlights, dark-mode accent)
  * - Light Neutrals: Main background #F0E6DA, Cards/surfaces #FFFAF2,
  *   Primary text #302522, Borders #DED1C1
@@ -19,7 +19,7 @@ export const staffPalette = {
   primary: "#76070D",
   accentStrong: "#76070D",
   accentTint: "#FFEDAB",
-  confirm: "#4F6815",
+  confirm: "#164e4a",
   text: "#302522",
   muted: "#302522",
   line: "#DED1C1",
@@ -27,7 +27,7 @@ export const staffPalette = {
   salmon: "#FFEDAB",
   ochre: "#FFEDAB",
   chartYellow: "#FFEDAB",
-  gaugeLime: "#4F6815",
+  gaugeLime: "#164e4a",
   darkPage: "#1F1918",
   darkSurface: "#302522",
   darkText: "#F0E6DA",
