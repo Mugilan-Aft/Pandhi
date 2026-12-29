@@ -1,17 +1,18 @@
 /**
- * The logo of the POS app itself, for the sign-in page and the loading
- * screen. It is not the restaurant's logo (ShopLogo), which is the one on
- * bills and QR cards. Decorative: the words beside it name the page.
+ * The logo of the Pandhi POS platform, for the sign-in page and loading screen.
+ * Preserves the wordmark's 1600:831 aspect ratio with object-fit: contain.
  */
 export function PosLogo({ size }: { size: 48 | 64 }) {
+  const width = Math.round(size * (1600 / 831));
   return (
-    // A fixed small file; next/image would only add a request.
+    // A fixed static asset; next/image would only add an extra request.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/icons/pos-logo.png"
-      alt=""
-      width={size}
+      alt="Pandhi"
+      width={width}
       height={size}
+      style={{ objectFit: "contain", height: size, width: "auto" }}
       className="pos-app-logo"
     />
   );

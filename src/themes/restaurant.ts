@@ -53,7 +53,7 @@ export type RestaurantBrandSettings = {
 export const restaurantBrand = {
   primary: staffPalette.primary,
   accent: staffPalette.coral,
-  logo: "/brand/logo.svg",
+  logo: "/brand/pandhi-logo.png",
 } satisfies RestaurantBrandSettings;
 
 /** A settings color the theme test uses to prove the seed is replaced. */

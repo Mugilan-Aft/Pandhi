@@ -233,7 +233,7 @@ export const restaurantTheme = {
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
-    "--logo": "url(\"/brand/logo.svg\")",
+    "--logo": "url(\"/brand/pandhi-logo.png\")",
     "--color-salmon": "light-dark(#FFEDAB, #fd998f3d)",
     "--color-chart-yellow": "light-dark(#FFEDAB, #ffedab)",
     "--color-gauge-lime": "light-dark(#52677A, #73b2e8)",
