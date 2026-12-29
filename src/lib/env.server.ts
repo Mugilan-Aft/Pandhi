@@ -5,20 +5,12 @@ import { z } from "zod";
 import { formatEnvError, publicEnvSchema, type EnvSource } from "@/lib/env";
 
 /**
- * Server-only settings. `neon deploy` / `neon env pull` write every Neon
- * variable; NEON_AUTH_COOKIE_SECRET is the app's own secret.
+ * Server-only settings. SUPABASE_SERVICE_ROLE_KEY must never be exposed to
+ * the browser.
  */
 export const serverEnvSchema = publicEnvSchema.extend({
-  /** Pooled Postgres connection (hostname has -pooler). */
-  DATABASE_URL: z.string().min(1),
-  NEON_AUTH_BASE_URL: z.url(),
-  /** Signs Neon Auth's cached session cookie. 32+ characters. */
-  NEON_AUTH_COOKIE_SECRET: z.string().min(32),
-  NEON_REALTIME_SECRET: z.string().min(1),
-  AWS_ACCESS_KEY_ID: z.string().min(1),
-  AWS_SECRET_ACCESS_KEY: z.string().min(1),
-  AWS_ENDPOINT_URL_S3: z.url(),
-  AWS_REGION: z.string().min(1),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+  DATABASE_URL: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -50,7 +42,7 @@ export function assertReadyToServe(
   phase: string | undefined,
 ): void {
   const placeholder = serverKeys.some((key) =>
-    String(env[key]).includes(placeholderMark),
+    String(env[key] ?? "").includes(placeholderMark),
   );
 
   if (

@@ -471,7 +471,9 @@ export async function loadReceipt(billId: string) {
     logoUrl: restaurant.data?.print_logo
       ? logoUrl(
           restaurant.data.logo_path,
-          process.env.NEXT_PUBLIC_NEON_STORAGE_URL ?? "",
+          process.env.NEXT_PUBLIC_SUPABASE_URL
+            ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public`
+            : "",
         )
       : null,
     legalName: restaurant.data?.legal_name ?? null,

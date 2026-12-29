@@ -21,7 +21,7 @@ export async function guestPhotoProblem(
   fetchFn: typeof fetch = fetch,
 ): Promise<string | null> {
   if (!storageBase) {
-    return "NEXT_PUBLIC_NEON_STORAGE_URL is missing or is not a full https:// address in the POS settings.";
+    return "NEXT_PUBLIC_SUPABASE_URL is missing or is not a full https:// address in the POS settings.";
   }
   if (!menuSite || !isPublicSite(menuSite) || !table || !itemWithPhoto) {
     return null;
@@ -53,5 +53,5 @@ export async function guestPhotoProblem(
   return typeof imageUrl === "string" &&
     imageUrl.startsWith(`${storageBase}/menu/`)
     ? null
-    : `The guest menu site uses the wrong storage address. In its hosting settings, set NEXT_PUBLIC_NEON_STORAGE_URL to ${storageBase} and deploy it again.`;
+    : `The guest menu site uses the wrong storage address. In its hosting settings, set NEXT_PUBLIC_SUPABASE_URL / storage base to ${storageBase} and deploy it again.`;
 }

@@ -3,7 +3,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { z } from "zod";
 
-import { getPool } from "@/lib/db/pool";
+import { createAdminClient } from "@/lib/db/admin";
 import { logoUrl } from "@/lib/restaurant/logo";
 
 /**
@@ -34,13 +34,13 @@ export async function rememberedShop(): Promise<{
     return null;
   }
   try {
-    const { rows } = await getPool().query<{
-      name: string;
-      logo_path: string | null;
-    }>("select name, logo_path from public.restaurants where id = $1", [
-      id.data,
-    ]);
-    const shop = rows[0];
+    const admin = createAdminClient();
+    const { data } = await admin
+      .from("restaurants")
+      .select("name, logo_path")
+      .eq("id", id.data)
+      .maybeSingle();
+    const shop = data as { name: string; logo_path: string | null } | null;
     return shop ? { name: shop.name, logoUrl: logoUrl(shop.logo_path) } : null;
   } catch {
     // The sign-in page works without the name and logo.

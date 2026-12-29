@@ -26,34 +26,33 @@ import {
   resetPasswordSchema,
   updateStaffSchema,
 } from "@/lib/auth/staff";
-import { getAuth } from "@/lib/auth/neon";
 import { getSessionUser } from "@/lib/auth/session";
-import { getPool } from "@/lib/db/pool";
+import { createAdminClient } from "@/lib/db/admin";
 import { forgetOfflineData, tillIsOffline } from "@/lib/offline/till";
 import { createClient } from "@/lib/db/server";
 
-/** Neon Auth's signed session cache; it must not outlive a user switch. */
+/** Legacy session cache cookie; cleared on sign-in / sign-out. */
 const SESSION_DATA_COOKIE = "__Secure-neon-auth.local.session_data";
 
 /**
- * The staff row for a user who has just proved their password. The
- * new session's cookies only reach the browser with this response, so the
- * lookup uses the server pool rather than the user's Data API token.
+ * The staff row for a user who has just proved their password.
  */
 async function staffRowFor(userId: string): Promise<{
   role: StaffRole;
   active: boolean;
   restaurant_id: string;
 } | null> {
-  const { rows } = await getPool().query<{
+  const admin = createAdminClient();
+  const { data } = await admin
+    .from("staff")
+    .select("role, active, restaurant_id")
+    .eq("user_id", userId)
+    .maybeSingle();
+  return (data as {
     role: StaffRole;
     active: boolean;
     restaurant_id: string;
-  }>(
-    "select role::text as role, active, restaurant_id from public.staff where user_id = $1",
-    [userId],
-  );
-  return rows[0] ?? null;
+  } | null) ?? null;
 }
 
 /** A "__Secure-" cookie is only replaced by one that is also Secure. */
@@ -87,9 +86,9 @@ export async function signIn(input: { email: string; password: string }) {
     return { error: "There is no internet. Connect once to sign in." };
   }
 
-  const auth = getAuth();
+  const supabase = await createClient();
   await clearDerivedSessionCookies();
-  const { data, error } = await auth.signIn.email(parsed.data);
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   const userId = data?.user?.id;
   if (error || typeof userId !== "string" || userId.length === 0) {
     return { error: "Email or password is incorrect." };
@@ -97,7 +96,7 @@ export async function signIn(input: { email: string; password: string }) {
 
   const staff = await staffRowFor(userId);
   if (!staff?.active) {
-    await auth.signOut();
+    await supabase.auth.signOut();
     return { error: "This account is not on the staff list." };
   }
 
@@ -137,7 +136,8 @@ export async function signOut() {
     role = staff?.role ?? null;
   }
   await forgetOfflineData();
-  await getAuth().signOut();
+  const supabase = await createClient();
+  await supabase.auth.signOut();
   await clearDerivedSessionCookies();
   logAuthEvent({
     event: "redirect",

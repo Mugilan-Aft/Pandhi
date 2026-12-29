@@ -7,7 +7,7 @@ import { Register } from "@/app/(staff)/pos/register";
 import { requireStaff } from "@/lib/auth/dal";
 import { ROUTE_ACCESS } from "@/lib/auth/nav";
 import { orderTypes, type OrderType } from "@/lib/billing/schema";
-import { getPublicEnv } from "@/lib/env";
+import { getSupabaseStoragePublicUrl } from "@/lib/env";
 import { loadFloor } from "@/lib/floor/load";
 import { readInventorySnapshot } from "@/lib/inventory/schema";
 import { shiftDeskSchema } from "@/lib/shifts/schema";
@@ -26,7 +26,7 @@ function menuImageUrl(path: string | null): string | null {
     return path;
   }
   const base = (
-    browserStorageBase(getPublicEnv().NEXT_PUBLIC_NEON_STORAGE_URL) ?? ""
+    browserStorageBase(getSupabaseStoragePublicUrl()) ?? ""
   ).replace(/\/$/, "");
   const encoded = path
     .split("/")

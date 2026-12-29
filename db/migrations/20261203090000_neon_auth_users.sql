@@ -463,7 +463,7 @@ begin
           count(*)::integer as bill_count,
           sum(settled.total_paise) as sales_paise
         from app.report_settled(actor.restaurant_id, p_from, p_to, p_terminal_id, p_staff_id) as settled
-        left join neon_auth."user" as account on account.id = settled.settled_by
+        left join auth.users as account on account.id = settled.settled_by
         group by settled.settled_by, account.email
         order by account.email
         limit page_limit offset page_offset
@@ -727,13 +727,13 @@ begin
         'email', coalesce(account.email, ''),
         'role', member.role,
         'active', member.active,
-        'lastSignInAt', (select max(sess."createdAt") from neon_auth.session as sess where sess."userId" = account.id),
+        'lastSignInAt', (select max(sess.created_at) from auth.sessions as sess where sess.user_id = account.id),
         'hasPin', member.pin_hash is not null
       )
       order by member.active desc, member.role, member.display_name, account.email
     )
     from public.staff as member
-    join neon_auth."user" as account on account.id = member.user_id
+    join auth.users as account on account.id = member.user_id
     where member.restaurant_id = restaurant
   ), '[]'::jsonb);
 end;
@@ -769,7 +769,7 @@ begin
         'email', account.email
       ) order by coalesce(nullif(btrim(member.display_name), ''), initcap(member.role::text)), account.email)
       from public.staff as member
-      join neon_auth."user" as account on account.id = member.user_id
+      join auth.users as account on account.id = member.user_id
       where member.restaurant_id = actor.restaurant_id
         and member.active
     ), '[]'::jsonb)
@@ -850,7 +850,7 @@ begin
         )
       )
       from public.staff as person
-      left join neon_auth."user" as usr on usr.id = person.user_id
+      left join auth.users as usr on usr.id = person.user_id
       left join lateral (
         select entry.id, entry.clock_in_at
         from public.attendance_entries as entry
@@ -888,7 +888,7 @@ begin
       ) order by entry.clock_in_at desc)
       from public.attendance_entries as entry
       join public.staff as staff_row on staff_row.user_id = entry.user_id
-      left join neon_auth."user" as usr on usr.id = entry.user_id
+      left join auth.users as usr on usr.id = entry.user_id
       where entry.restaurant_id = actor.restaurant_id
         and entry.business_date >= today - 31
     ), '[]'::jsonb)

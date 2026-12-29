@@ -79,7 +79,7 @@ begin
     join pg_catalog.pg_attribute as col
       on col.attrelid = key.conrelid and col.attnum = key.conkey[1]
     where key.contype = 'f'
-      and key.confrelid = 'neon_auth."user"'::pg_catalog.regclass
+      and key.confrelid = 'auth.users'::pg_catalog.regclass
       and nsp.nspname in ('public', 'app')
       and key.conrelid not in (
         'public.staff'::pg_catalog.regclass,
@@ -236,16 +236,16 @@ begin
         'role', member.role,
         'active', member.active,
         'lastSignInAt', (
-          select max(sess."createdAt")
-          from neon_auth.session as sess
-          where sess."userId" = account.id
+          select max(sess.created_at)
+          from auth.sessions as sess
+          where sess.user_id = account.id
         ),
         'hasPin', member.pin_hash is not null
       )
       order by member.active desc, member.role, member.display_name, account.email
     )
     from public.staff as member
-    join neon_auth."user" as account on account.id = member.user_id
+    join auth.users as account on account.id = member.user_id
     where member.restaurant_id = restaurant
       and member.archived_at is null
   ), '[]'::jsonb);

@@ -69,7 +69,7 @@ describe("createStaff", () => {
   it.each([
     ["email_exists", /already has a login/],
     ["password_rejected", /password/i],
-    ["admin_login", /NEON_AUTH_ADMIN_EMAIL/],
+    ["admin_login", /SUPABASE_SERVICE_ROLE_KEY/],
     ["unreachable", /internet/],
     ["unknown", /ab12cd34/],
   ])("explains %s and adds nobody", async (reason, message) => {

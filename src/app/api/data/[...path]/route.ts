@@ -8,7 +8,10 @@ async function handle(request: Request): Promise<Response> {
   if (!dataProxyEnabled()) {
     return new Response(null, { status: 404 });
   }
-  return proxyDataApi(request, getPublicEnv().NEXT_PUBLIC_NEON_DATA_API_URL);
+  return proxyDataApi(
+    request,
+    `${getPublicEnv().NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/rest/v1`,
+  );
 }
 
 export const GET = handle;

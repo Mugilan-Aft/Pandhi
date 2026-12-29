@@ -4,12 +4,8 @@ import { fillUnsetEnv } from "@/lib/env-file";
 import { parsePublicEnv } from "@/lib/env";
 
 const validPublic = {
-  NEXT_PUBLIC_NEON_DATA_API_URL:
-    "https://ep-example.apirest.region.aws.neon.tech/neondb/rest/v1",
-  NEXT_PUBLIC_NEON_REALTIME_URL:
-    "wss://ep-example.realtime.region.aws.neon.tech",
-  NEXT_PUBLIC_NEON_STORAGE_URL:
-    "https://ep-example.storage.region.aws.neon.tech",
+  NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co",
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "example-anon-key",
 };
 
 describe("parsePublicEnv", () => {
@@ -18,16 +14,16 @@ describe("parsePublicEnv", () => {
   });
 
   it("throws when a public variable is missing", () => {
-    expect(() => parsePublicEnv({})).toThrow(/NEXT_PUBLIC_NEON_DATA_API_URL/);
+    expect(() => parsePublicEnv({})).toThrow(/NEXT_PUBLIC_SUPABASE_URL/);
   });
 
   it("throws when a public variable is empty", () => {
     expect(() =>
       parsePublicEnv({
         ...validPublic,
-        NEXT_PUBLIC_NEON_REALTIME_URL: "",
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
       }),
-    ).toThrow(/NEXT_PUBLIC_NEON_REALTIME_URL/);
+    ).toThrow(/NEXT_PUBLIC_SUPABASE_ANON_KEY/);
   });
 });
 

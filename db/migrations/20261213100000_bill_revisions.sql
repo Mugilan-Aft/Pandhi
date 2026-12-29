@@ -100,8 +100,8 @@ create table public.bill_revisions (
   printed_total_paise bigint,
   reason_code public.bill_reason_code,
   reason text,
-  edited_by uuid references neon_auth."user" (id),
-  approved_by uuid references neon_auth."user" (id),
+  edited_by uuid references auth.users (id),
+  approved_by uuid references auth.users (id),
   request_id uuid references public.bill_action_requests (id),
   created_at timestamptz not null default now(),
   unique (bill_id, revision_no)

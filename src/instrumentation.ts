@@ -8,10 +8,7 @@ export async function register() {
       parseDnsServers(process.env.DNS_FALLBACK_SERVERS),
       hostsOf([
         process.env.DATABASE_URL,
-        process.env.NEON_AUTH_BASE_URL,
-        process.env.NEON_DATA_API_URL,
-        process.env.NEON_REALTIME_URL,
-        process.env.AWS_ENDPOINT_URL_S3,
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
       ]),
       { lastGoodFile: process.env.DNS_LAST_GOOD_FILE || undefined },
     );

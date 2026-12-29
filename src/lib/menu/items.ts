@@ -41,7 +41,11 @@ export function defaultStationForCategory(
 /** Build the public URL of a menu photo in the public_read `menu` bucket. */
 export function menuImageUrl(
   path: string | null,
-  storageUrl = browserStorageBase(process.env.NEXT_PUBLIC_NEON_STORAGE_URL),
+  storageUrl = browserStorageBase(
+    process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public`
+      : undefined,
+  ),
 ): string | undefined {
   if (!path) {
     return undefined;

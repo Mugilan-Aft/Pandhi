@@ -1,5 +1,5 @@
 import { dataProxyEnabled } from "@/lib/db/data-proxy";
-import { getPublicEnv } from "@/lib/env";
+import { getSupabaseStoragePublicUrl } from "@/lib/env";
 import { resolveStorageBaseUrl } from "@/lib/restaurant/logo";
 import { proxyPublicImage } from "@/lib/storage/public-proxy";
 
@@ -12,6 +12,6 @@ export async function GET(request: Request): Promise<Response> {
   }
   return proxyPublicImage(
     request,
-    resolveStorageBaseUrl() ?? getPublicEnv().NEXT_PUBLIC_NEON_STORAGE_URL,
+    resolveStorageBaseUrl() ?? getSupabaseStoragePublicUrl(),
   );
 }

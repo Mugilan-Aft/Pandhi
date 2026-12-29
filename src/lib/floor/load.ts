@@ -1,4 +1,4 @@
-import type { NeonPostgrestClient } from "@neon/postgrest-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type {
   FloorRoom,
@@ -12,7 +12,7 @@ import { itemLabel } from "@/lib/menu/variant-label";
 import { compareRooms, toFloorRoom } from "@/lib/floor/admin-schema";
 import { visibleTableStatus } from "@/lib/floor/table-status";
 
-type Client = NeonPostgrestClient<Database, "public">;
+type Client = SupabaseClient<Database>;
 
 export async function loadFloor(db: Client): Promise<{
   rooms: FloorRoom[];

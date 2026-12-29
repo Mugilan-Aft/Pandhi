@@ -21,13 +21,26 @@ create table public.live_ticks (
   primary key (restaurant_id, topic, scope)
 );
 
-alter table public.live_ticks disable row level security;
+alter table public.live_ticks enable row level security;
 revoke all on table public.live_ticks from public;
-revoke all on table public.live_ticks from authenticated;
-revoke all on table public.live_ticks from anonymous;
+revoke all on table public.live_ticks from anon;
+grant select on table public.live_ticks to authenticated;
+
+create policy "live_ticks_select_staff" on public.live_ticks
+  for select to authenticated
+  using (
+    exists (
+      select 1 from public.staff as s
+      where s.user_id = (select auth.uid())
+        and s.restaurant_id = live_ticks.restaurant_id
+        and s.active
+    )
+  );
+
+alter publication supabase_realtime add table public.live_ticks;
 
 comment on table public.live_ticks is
-  'Change counters read by Neon Realtime sealed queries. No API role has access.';
+  'Change counters streamed via Supabase Realtime.';
 
 -- Bumps the topic's counter at commit. Deferred, so the counter row is locked
 -- only while the transaction commits and never ahead of business rows.

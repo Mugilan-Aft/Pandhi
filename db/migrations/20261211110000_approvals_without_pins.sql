@@ -32,8 +32,8 @@ create table public.discount_requests (
   reason text not null check (btrim(reason) <> ''),
   status text not null default 'pending'
     check (status in ('pending', 'approved', 'declined', 'used')),
-  requested_by uuid not null references neon_auth."user" (id),
-  resolved_by uuid references neon_auth."user" (id),
+  requested_by uuid not null references auth.users (id),
+  resolved_by uuid references auth.users (id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -944,8 +944,8 @@ grant execute on function app.exception_summary(date, date, boolean) to authenti
 
 -- 5. Attendance: click the card and confirm.
 alter table public.attendance_entries
-  add column recorded_by uuid references neon_auth."user" (id),
-  add column clock_out_recorded_by uuid references neon_auth."user" (id);
+  add column recorded_by uuid references auth.users (id),
+  add column clock_out_recorded_by uuid references auth.users (id);
 
 comment on column public.attendance_entries.recorded_by is
   'Who was signed in when this clock-in was recorded. Null before version 0.5.0.';

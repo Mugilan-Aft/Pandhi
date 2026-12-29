@@ -44,7 +44,7 @@ const REASON_TEXT: Record<AdminFailureReason, string> = {
   password_rejected:
     "The password was not accepted. Try a longer one, up to 128 characters.",
   admin_login:
-    "The app's staff admin login is missing or was refused. Check NEON_AUTH_ADMIN_EMAIL and NEON_AUTH_ADMIN_PASSWORD in the app's settings.",
+    "The app's service-role key is missing or was refused. Check SUPABASE_SERVICE_ROLE_KEY in the app's settings.",
   unreachable:
     "The sign-in service could not be reached. Check the internet connection and try again.",
   unknown: "The sign-in service refused this.",

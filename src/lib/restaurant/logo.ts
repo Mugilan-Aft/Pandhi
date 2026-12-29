@@ -198,20 +198,14 @@ export function isStoredLogo(path: string | null | undefined): path is string {
 }
 
 /**
- * Resolve the object-storage base URL. `.env` may use `$AWS_ENDPOINT_URL_S3`
- * as NEXT_PUBLIC_NEON_STORAGE_URL; Node/Next do not expand that by default.
+ * Resolve the Supabase public Storage base URL (`.../storage/v1/object/public`).
  */
 export function resolveStorageBaseUrl(
-  storageUrl: string | undefined = process.env.NEXT_PUBLIC_NEON_STORAGE_URL,
+  storageUrl: string | undefined = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public`
+    : undefined,
 ): string | null {
-  const raw = (storageUrl ?? "").trim();
-  const expanded = raw
-    ? raw.replace(/\$([A-Z0-9_]+)/g, (_, key: string) => process.env[key] ?? "")
-    : "";
-  const candidate =
-    (expanded && /^https?:\/\//i.test(expanded) ? expanded : "") ||
-    (process.env.AWS_ENDPOINT_URL_S3 ?? "").trim() ||
-    (process.env.NEXT_PUBLIC_NEON_STORAGE_URL ?? "").trim();
+  const candidate = (storageUrl ?? "").trim();
   if (
     !candidate ||
     !/^https?:\/\//i.test(candidate) ||

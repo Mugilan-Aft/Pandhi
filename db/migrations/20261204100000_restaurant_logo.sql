@@ -45,7 +45,7 @@ revoke insert, delete, truncate on public.restaurants from authenticated;
 create table public.settings_events (
   id uuid primary key default gen_random_uuid(),
   restaurant_id uuid not null references public.restaurants (id) on delete cascade,
-  actor_id uuid references neon_auth."user" (id) on delete set null,
+  actor_id uuid references auth.users (id) on delete set null,
   action text not null
     check (action in ('logo_changed', 'logo_removed', 'print_logo_changed')),
   before jsonb,

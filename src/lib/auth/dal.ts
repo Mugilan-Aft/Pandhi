@@ -10,7 +10,7 @@ import { staffDisplayLabel } from "@/lib/auth/staff";
 import { SESSION_COOKIE } from "@/lib/auth/data-token";
 import { getSessionUser } from "@/lib/auth/session";
 import { AuthUnavailableError } from "@/lib/auth/unavailable";
-import { getPool } from "@/lib/db/pool";
+import { createAdminClient } from "@/lib/db/admin";
 import type { OfflineStaff } from "@/lib/offline/identity";
 import {
   forgetOfflineData,
@@ -87,16 +87,21 @@ const readStaffSession = cache(async () => {
     display_name: string | null;
   } | null = null;
   try {
-    const { rows } = await getPool().query<{
+    const admin = createAdminClient();
+    const { data, error } = await admin
+      .from("staff")
+      .select("restaurant_id, role, active, display_name")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error) {
+      throw error;
+    }
+    row = data as {
       restaurant_id: string;
       role: StaffRole;
       active: boolean;
       display_name: string | null;
-    }>(
-      "select restaurant_id, role::text as role, active, display_name from public.staff where user_id = $1",
-      [userId],
-    );
-    row = rows[0] ?? null;
+    } | null;
   } catch (error) {
     // The internet may have just gone: the till's own record stands in.
     if (await till()?.reachability.recheck()) {

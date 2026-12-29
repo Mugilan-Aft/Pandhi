@@ -1,60 +1,63 @@
 import "server-only";
 
-import { cookies } from "next/headers";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
-import { SESSION_COOKIE } from "@/lib/auth/data-token";
-import { requestOrigin } from "@/lib/auth/origin";
-import { getPool } from "@/lib/db/pool";
+import { adminRpc, createAdminClient } from "@/lib/db/admin";
+import { getPublicEnv } from "@/lib/env";
 
 export type PasswordCheck = "ok" | "wrong" | "limited" | "unavailable";
 
 /** Whether this person may try a password now; notes the last answer. */
 async function mayTry(userId: string, lastAnswer: boolean | null) {
-  const { rows } = await getPool().query<{ may: boolean }>(
-    "select app.password_check($1, $2) as may",
-    [userId, lastAnswer],
-  );
-  return rows[0]?.may === true;
+  const { data, error } = await adminRpc("password_check", {
+    p_user_id: userId,
+    p_ok: lastAnswer,
+  });
+  return !error && data === true;
 }
 
 /**
- * Asks Neon Auth whether this is the signed-in person's own password. The
- * session is neither replaced nor ended, whatever the answer. After 5 wrong
- * ones in 10 minutes the password is not even asked. It is never logged.
+ * Verifies the signed-in person's own password via an isolated, non-persisting
+ * Supabase client so the active session cookies are untouched.
  */
 export async function checkOwnPassword(
   userId: string,
   password: string,
 ): Promise<PasswordCheck> {
-  const base = process.env.NEON_AUTH_BASE_URL?.replace(/\/$/, "");
-  const session = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!base || !session) {
-    return "unavailable";
-  }
   try {
     if (!(await mayTry(userId, null))) {
       return "limited";
     }
-    const response = await fetch(`${base}/verify-password`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        origin: await requestOrigin(),
-        cookie: `${SESSION_COOKIE}=${encodeURIComponent(session)}`,
+    const admin = createAdminClient();
+    const { data: userData, error: userError } =
+      await admin.auth.admin.getUserById(userId);
+    const email = userData.user?.email;
+    if (userError || !email) {
+      return "unavailable";
+    }
+
+    const env = getPublicEnv();
+    const probe = createSupabaseClient(
+      env.NEXT_PUBLIC_SUPABASE_URL,
+      env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
       },
-      body: JSON.stringify({ password }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-    });
-    const body = (await response.json().catch(() => null)) as {
-      status?: unknown;
-      code?: unknown;
-    } | null;
-    if (response.ok && body?.status === true) {
+    );
+
+    const { error } = await probe.auth.signInWithPassword({ email, password });
+    if (!error) {
       await mayTry(userId, true);
       return "ok";
     }
-    if (body?.code === "INVALID_PASSWORD") {
+    if (
+      error.status === 400 ||
+      error.code === "invalid_credentials" ||
+      error.message.toLowerCase().includes("invalid login credentials")
+    ) {
       return (await mayTry(userId, false)) ? "wrong" : "limited";
     }
     return "unavailable";

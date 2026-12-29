@@ -56,10 +56,10 @@ export type Probe = {
 
 const ROLES: readonly [HostRole, string][] = [
   ["database", "DATABASE_URL"],
-  ["auth", "NEON_AUTH_BASE_URL"],
-  ["data_api", "NEON_DATA_API_URL"],
-  ["realtime", "NEON_REALTIME_URL"],
-  ["storage", "AWS_ENDPOINT_URL_S3"],
+  ["auth", "NEXT_PUBLIC_SUPABASE_URL"],
+  ["data_api", "NEXT_PUBLIC_SUPABASE_URL"],
+  ["realtime", "NEXT_PUBLIC_SUPABASE_URL"],
+  ["storage", "NEXT_PUBLIC_SUPABASE_URL"],
 ];
 
 /** What to check, from the server env. Unset or unparseable URLs are skipped. */

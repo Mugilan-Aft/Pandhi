@@ -82,7 +82,7 @@ const KEY = Symbol.for("annamithra.till");
 export function till(): Till | null {
   const exe = process.env.POS_SHELL_EXE?.trim();
   const dir = process.env.POS_CONFIG_DIR?.trim();
-  const authUrl = process.env.NEON_AUTH_BASE_URL;
+  const authUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (
     !dataProxyEnabled() ||
     process.platform !== "win32" ||

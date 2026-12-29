@@ -15,7 +15,7 @@ import { OWNER_IDLE_MS } from "@/lib/auth/owner-times";
 const OWNER_PAGES = ["/admin/restaurant", "/admin/staff"];
 
 function secret(): string {
-  return process.env.NEON_AUTH_COOKIE_SECRET ?? "";
+  return process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 }
 
 /** The owner proved who they are: their screens stay open while used. */

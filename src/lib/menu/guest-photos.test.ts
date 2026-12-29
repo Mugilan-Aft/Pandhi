@@ -35,7 +35,7 @@ describe("guestPhotoProblem", () => {
     null,
   ])("warns, with the setting to fix, when guests get %s", async (url) => {
     const problem = await guestPhotoProblem(check, menu(url));
-    expect(problem).toContain("NEXT_PUBLIC_NEON_STORAGE_URL");
+    expect(problem).toContain("NEXT_PUBLIC_SUPABASE_URL");
     expect(problem).toContain(BASE);
     expect(problem).not.toContain("secret-token");
   });
@@ -44,7 +44,7 @@ describe("guestPhotoProblem", () => {
     const fetchFn = menu(null);
     expect(
       await guestPhotoProblem({ ...check, storageBase: null }, fetchFn),
-    ).toContain("NEXT_PUBLIC_NEON_STORAGE_URL");
+    ).toContain("NEXT_PUBLIC_SUPABASE_URL");
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
