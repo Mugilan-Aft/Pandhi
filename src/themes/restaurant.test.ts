@@ -41,18 +41,18 @@ describe("themeForRestaurant", () => {
     expect(dark["--color-on-accent"]).toMatch(/^#/);
   });
 
-  it("uses the PANDHI olive, beige, and burnt rust palette", () => {
-    expect(staffPalette.primary).toBe("#6B8E5A");
-    expect(staffPalette.confirm).toBe("#526B45");
-    expect(staffPalette.page).toBe("#F4E9D9");
-    expect(staffPalette.surface).toBe("#FBF8F2");
-    expect(staffPalette.text).toBe("#30251F");
-    expect(staffPalette.muted).toBe("#5B3A2E");
-    expect(staffPalette.line).toBe("#D9C9B5");
-    expect(staffPalette.coral).toBe("#B85E2E");
-    expect(staffPalette.darkPage).toBe("#211B18");
-    expect(staffPalette.darkSurface).toBe("#302722");
-    expect(staffPalette.darkChocolate).toBe("#493027");
+  it("uses the Cherry, Olive, and Butter PANDHI palette", () => {
+    expect(staffPalette.primary).toBe("#76070D");
+    expect(staffPalette.confirm).toBe("#4F6815");
+    expect(staffPalette.page).toBe("#F0E6DA");
+    expect(staffPalette.surface).toBe("#FFFAF2");
+    expect(staffPalette.accentTint).toBe("#FFEDAB");
+    expect(staffPalette.text).toBe("#302522");
+    expect(staffPalette.line).toBe("#DED1C1");
+    expect(staffPalette.darkPage).toBe("#1F1918");
+    expect(staffPalette.darkSurface).toBe("#302522");
+    expect(staffPalette.darkText).toBe("#F0E6DA");
+    expect(staffPalette.darkMuted).toBe("#C9BDB0");
     expect(restaurantBrand.primary).toBe(staffPalette.primary);
     expect(restaurantTheme.localTokens?.["--color-confirm"]).toContain(
       staffPalette.confirm,

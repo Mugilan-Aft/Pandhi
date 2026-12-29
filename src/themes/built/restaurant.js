@@ -114,51 +114,51 @@ export const restaurantTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "light-dark(#FBF8F2, #302722)",
-    "--color-background-body": "light-dark(#F4E9D9, #211B18)",
-    "--color-background-card": "light-dark(#FBF8F2, #302722)",
-    "--color-background-popover": "light-dark(#ffffff, #271712)",
-    "--color-background-muted": "light-dark(#f6efed, #271712)",
-    "--color-accent": "light-dark(#6B8E5A, #6b8e5a)",
-    "--color-accent-muted": "light-dark(#c2dfb4, #2f511c)",
+    "--color-background-surface": "light-dark(#FFFAF2, #302522)",
+    "--color-background-body": "light-dark(#F0E6DA, #1F1918)",
+    "--color-background-card": "light-dark(#FFFAF2, #302522)",
+    "--color-background-popover": "light-dark(#ffffff, #241b18)",
+    "--color-background-muted": "light-dark(#f2f0ef, #241b18)",
+    "--color-accent": "light-dark(#76070D, #FFEDAB)",
+    "--color-accent-muted": "light-dark(#e7ceca, #7e1f1d)",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-primary": "light-dark(#30251F, #FBF8F2)",
-    "--color-text-secondary": "light-dark(#5B3A2E, #EADCC8)",
-    "--color-text-disabled": "light-dark(#ac8779, #68453a)",
-    "--color-text-accent": "light-dark(#365f1d, #a3c494)",
+    "--color-text-primary": "light-dark(#302522, #F0E6DA)",
+    "--color-text-secondary": "light-dark(#302522, #C9BDB0)",
+    "--color-text-disabled": "light-dark(#9b8d8a, #5b504d)",
+    "--color-text-accent": "light-dark(#76070d, #f1b6af)",
     "--color-on-dark": "light-dark(#ffffff, #ffffff)",
-    "--color-on-light": "light-dark(#1b0d09, #1a0d0b)",
-    "--color-on-accent": "light-dark(#FBF8F2, #1a0d0b)",
-    "--color-on-success": "light-dark(#ffffff, #1a0d0b)",
-    "--color-on-error": "light-dark(#ffffff, #1a0d0b)",
-    "--color-on-warning": "light-dark(#ffffff, #1a0d0b)",
+    "--color-on-light": "light-dark(#16100e, #15100f)",
+    "--color-on-accent": "light-dark(#FFFAF2, #302522)",
+    "--color-on-success": "light-dark(#ffffff, #15100f)",
+    "--color-on-error": "light-dark(#ffffff, #15100f)",
+    "--color-on-warning": "light-dark(#16100e, #15100f)",
     "--color-info": "light-dark(#0074e2, #6d9cfe)",
     "--color-info-muted": "light-dark(#b9d7ff, #88bcff3D)",
     "--color-on-info": "light-dark(#ffffff, #111111)",
     "--color-text-info": "light-dark(#0067ce, #a1caff)",
-    "--color-text-success": "light-dark(#455f38, #b5d0a8)",
-    "--color-text-warning": "light-dark(#8b3510, #f8b595)",
-    "--color-text-error": "light-dark(#8b3510, #f8b595)",
+    "--color-text-success": "light-dark(#445b0d, #bccf9e)",
+    "--color-text-warning": "light-dark(#635100, #ffedab)",
+    "--color-text-error": "light-dark(#76070d, #f1b6af)",
     "--color-on-info-muted": "light-dark(#003978, #a1caff)",
-    "--color-on-success-muted": "light-dark(#294618, #b5d0a8)",
-    "--color-on-warning-muted": "light-dark(#6a1e00, #f8b595)",
-    "--color-on-error-muted": "light-dark(#6a1e00, #f8b595)",
-    "--color-icon-accent": "light-dark(#365f1d, #a3c494)",
-    "--color-icon-primary": "light-dark(#30251F, #FBF8F2)",
-    "--color-icon-secondary": "light-dark(#5B3A2E, #EADCC8)",
-    "--color-icon-disabled": "light-dark(#ac8779, #68453a)",
-    "--color-success": "light-dark(#526B45, #95b784)",
-    "--color-warning": "light-dark(#B85E2E, #ec9063)",
-    "--color-error": "light-dark(#B85E2E, #ec9063)",
-    "--color-success-muted": "light-dark(#c3deb6, #a5c4963d)",
-    "--color-error-muted": "light-dark(#e6cfc5, #f8a0753d)",
-    "--color-warning-muted": "light-dark(#e6cfc5, #f8a0753d)",
-    "--color-border": "light-dark(#D9C9B5, #493027)",
-    "--color-border-emphasized": "light-dark(#30251F, #EADCC8)",
-    "--color-skeleton": "light-dark(#e1d0ca, #68453a)",
+    "--color-on-success-muted": "light-dark(#304303, #bccf9e)",
+    "--color-on-warning-muted": "light-dark(#483a00, #dbc474)",
+    "--color-on-error-muted": "light-dark(#76070d, #f1b6af)",
+    "--color-icon-accent": "light-dark(#76070d, #f1b6af)",
+    "--color-icon-primary": "light-dark(#302522, #F0E6DA)",
+    "--color-icon-secondary": "light-dark(#302522, #C9BDB0)",
+    "--color-icon-disabled": "light-dark(#9b8d8a, #5b504d)",
+    "--color-success": "light-dark(#4F6815, #9eb677)",
+    "--color-warning": "light-dark(#FFEDAB, #ffedab)",
+    "--color-error": "light-dark(#76070D, #f2897f)",
+    "--color-success-muted": "light-dark(#caddac, #adc28a3d)",
+    "--color-error-muted": "light-dark(#e7ceca, #fd998f3d)",
+    "--color-warning-muted": "light-dark(#ecd16d, #cdb8663d)",
+    "--color-border": "light-dark(#DED1C1, #302522)",
+    "--color-border-emphasized": "light-dark(#302522, #C9BDB0)",
+    "--color-skeleton": "light-dark(#d9d3d1, #5b504d)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -216,14 +216,14 @@ export const restaurantTheme = {
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
     "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--color-background-inverted": "light-dark(#291611, #f5efed)",
-    "--focus-outline-color": "light-dark(#526B45, #6b8e5a)",
-    "--color-icon-success": "light-dark(#455f38, #b5d0a8)",
-    "--color-border-success": "light-dark(#b2d2a2, #86aa73)",
-    "--color-icon-warning": "light-dark(#8b3510, #f8b595)",
-    "--color-border-warning": "light-dark(#e6bca9, #e08252)",
-    "--color-icon-error": "light-dark(#8b3510, #f8b595)",
-    "--color-border-error": "light-dark(#e6bca9, #e08252)",
+    "--color-background-inverted": "light-dark(#231b19, #f2f0f0)",
+    "--focus-outline-color": "light-dark(#76070D, #FFEDAB)",
+    "--color-icon-success": "light-dark(#445b0d, #bccf9e)",
+    "--color-border-success": "light-dark(#bad096, #90a965)",
+    "--color-icon-warning": "light-dark(#635100, #ffedab)",
+    "--color-border-warning": "light-dark(#dfc45f, #b49d43)",
+    "--color-icon-error": "light-dark(#76070d, #f1b6af)",
+    "--color-border-error": "light-dark(#e1bdb8, #e67a70)",
     "--border-width": "1px",
     "--radius-control": "8px",
     "--size-element-md": "44px",
@@ -234,13 +234,13 @@ export const restaurantTheme = {
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
     "--logo": "url(\"/brand/logo.svg\")",
-    "--color-salmon": "light-dark(#EADCC8, #f8a0753d)",
-    "--color-chart-yellow": "light-dark(#B85E2E, #ec9063)",
-    "--color-gauge-lime": "light-dark(#6B8E5A, #95b784)",
-    "--color-confirm": "light-dark(#526B45, #95b784)",
-    "--color-on-confirm": "light-dark(#FBF8F2, #1a0d0b)",
-    "--color-accent-tint": "light-dark(#EADCC8, #2f511c)",
-    "--color-accent-strong": "light-dark(#526B45, #6b8e5a)"
+    "--color-salmon": "light-dark(#FFEDAB, #fd998f3d)",
+    "--color-chart-yellow": "light-dark(#FFEDAB, #ffedab)",
+    "--color-gauge-lime": "light-dark(#4F6815, #9eb677)",
+    "--color-confirm": "light-dark(#4F6815, #9eb677)",
+    "--color-on-confirm": "light-dark(#FFFAF2, #15100f)",
+    "--color-accent-tint": "light-dark(#FFEDAB, #7e1f1d)",
+    "--color-accent-strong": "light-dark(#76070D, #f2897f)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
@@ -354,10 +354,10 @@ export const restaurantTheme = {
       "selected": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#d5c2bb"
+          "--color-text-secondary": "#bfb7b4"
         }
       }
     },
@@ -365,10 +365,10 @@ export const restaurantTheme = {
       "selected": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#d5c2bb"
+          "--color-text-secondary": "#bfb7b4"
         }
       }
     },
@@ -376,10 +376,10 @@ export const restaurantTheme = {
       "mode:dropzone": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#d5c2bb"
+          "--color-text-secondary": "#bfb7b4"
         }
       }
     },
@@ -387,10 +387,10 @@ export const restaurantTheme = {
       "variant:number": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#d5c2bb"
+          "--color-text-secondary": "#bfb7b4"
         }
       }
     },
@@ -411,9 +411,9 @@ export const restaurantTheme = {
       "variant:secondary": {
         "borderWidth": "var(--border-width)",
         "borderStyle": "solid",
-        "borderColor": "var(--color-border)",
-        "backgroundColor": "var(--color-background-surface)",
-        "color": "var(--color-text-primary)"
+        "borderColor": "var(--color-confirm)",
+        "backgroundColor": "var(--color-confirm)",
+        "color": "var(--color-on-confirm)"
       }
     },
     "badge": {
@@ -475,10 +475,10 @@ export const restaurantTheme = {
       "base": {
         "--color-text-secondary": "light-dark(#474747, #c6c6c6)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#d5c2bb"
+          "--color-text-secondary": "#d8d3d2"
         }
       },
       "size:sm": {
@@ -522,82 +522,82 @@ export const restaurantTheme = {
       "variant:blue": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#c0a49a"
+          "--color-text-secondary": "#b3a9a6"
         }
       },
       "variant:cyan": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#cab3ab"
+          "--color-text-secondary": "#bfb7b4"
         }
       },
       "variant:green": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#cab3ab"
+          "--color-text-secondary": "#bfb7b4"
         }
       },
       "variant:orange": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#cab3ab"
+          "--color-text-secondary": "#bfb7b4"
         }
       },
       "variant:pink": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#c0a49a"
+          "--color-text-secondary": "#bfb7b4"
         }
       },
       "variant:purple": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#c0a49a"
+          "--color-text-secondary": "#b3a9a6"
         }
       },
       "variant:red": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#c0a49a"
+          "--color-text-secondary": "#b3a9a6"
         }
       },
       "variant:teal": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#cab3ab"
+          "--color-text-secondary": "#bfb7b4"
         }
       },
       "variant:yellow": {
         "--color-text-secondary": "light-dark(#474747, #b9b9b9)",
         "@light": {
-          "--color-text-secondary": "#5b3a2e"
+          "--color-text-secondary": "#514441"
         },
         "@dark": {
-          "--color-text-secondary": "#cab3ab"
+          "--color-text-secondary": "#ccc5c3"
         }
       }
     },

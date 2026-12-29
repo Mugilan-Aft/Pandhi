@@ -5,30 +5,33 @@ import { neutralTheme } from "@astryxdesign/theme-neutral";
 
 /**
  * PANDHI colour palette:
- * - Primary / brand: Olive Green #6B8E5A, Deep Olive #526B45
- * - Neutrals (light): Warm Ivory #FBF8F2, Soft Beige #F4E9D9, Warm Beige #EADCC8,
- *   Sandstone Border #D9C9B5, Chocolate Brown #5B3A2E, Espresso Ink #30251F
- * - Neutrals (dark): Dark Background #211B18, Dark Surface #302722, Dark Chocolate #493027
- * - Alert / accent: Burnt Rust #B85E2E
+ * - Signature (Cherry): #76070D (Primary navigation, primary buttons, sidebar)
+ * - Supporting (Olive): #4F6815 (Secondary buttons, confirm actions)
+ * - Restrained Highlight (Butter): #FFEDAB (Highlights, dark-mode accent)
+ * - Light Neutrals: Main background #F0E6DA, Cards/surfaces #FFFAF2,
+ *   Primary text #302522, Borders #DED1C1
+ * - Dark Neutrals: Main background #1F1918, Cards #302522,
+ *   Primary text #F0E6DA, Secondary text #C9BDB0
  */
 export const staffPalette = {
-  page: "#F4E9D9",
-  surface: "#FBF8F2",
-  primary: "#6B8E5A",
-  accentStrong: "#526B45",
-  accentTint: "#EADCC8",
-  confirm: "#526B45",
-  text: "#30251F",
-  muted: "#5B3A2E",
-  line: "#D9C9B5",
-  coral: "#B85E2E",
-  salmon: "#EADCC8",
-  ochre: "#B85E2E",
-  chartYellow: "#B85E2E",
-  gaugeLime: "#6B8E5A",
-  darkPage: "#211B18",
-  darkSurface: "#302722",
-  darkChocolate: "#493027",
+  page: "#F0E6DA",
+  surface: "#FFFAF2",
+  primary: "#76070D",
+  accentStrong: "#76070D",
+  accentTint: "#FFEDAB",
+  confirm: "#4F6815",
+  text: "#302522",
+  muted: "#302522",
+  line: "#DED1C1",
+  coral: "#76070D",
+  salmon: "#FFEDAB",
+  ochre: "#FFEDAB",
+  chartYellow: "#FFEDAB",
+  gaugeLime: "#4F6815",
+  darkPage: "#1F1918",
+  darkSurface: "#302522",
+  darkText: "#F0E6DA",
+  darkMuted: "#C9BDB0",
   /** Earlier sample brands. Treated as unset so the PANDHI palette stays. */
   retiredPrimary: "#8C3A2F",
   retiredForest: "#075A2E",
@@ -161,33 +164,43 @@ function themeFields(brand: RestaurantBrandSettings) {
       ),
       "--color-text-primary": pair(
         staffPalette.text,
-        staffPalette.surface,
+        staffPalette.darkText,
       ),
       "--color-text-secondary": pair(
         staffPalette.muted,
-        staffPalette.accentTint,
+        staffPalette.darkMuted,
       ),
       "--color-icon-primary": pair(
         staffPalette.text,
-        staffPalette.surface,
+        staffPalette.darkText,
       ),
       "--color-icon-secondary": pair(
         staffPalette.muted,
-        staffPalette.accentTint,
+        staffPalette.darkMuted,
       ),
-      "--color-accent": pair(brand.primary, dark("--color-accent")),
-      "--color-on-accent": pair(staffPalette.surface, dark("--color-on-accent")),
-      "--color-border": pair(staffPalette.line, staffPalette.darkChocolate),
+      "--color-accent": pair(
+        brand.primary,
+        brand.primary === staffPalette.primary
+          ? staffPalette.accentTint
+          : dark("--color-accent"),
+      ),
+      "--color-on-accent": pair(
+        staffPalette.surface,
+        brand.primary === staffPalette.primary
+          ? staffPalette.text
+          : dark("--color-on-accent"),
+      ),
+      "--color-border": pair(staffPalette.line, staffPalette.darkSurface),
       "--color-border-emphasized": pair(
         staffPalette.text,
-        staffPalette.accentTint,
+        staffPalette.darkMuted,
       ),
       "--color-error": pair(brand.accent, dark("--color-error")),
       "--color-warning": pair(staffPalette.ochre, dark("--color-warning")),
       "--color-success": pair(staffPalette.confirm, dark("--color-success")),
       "--focus-outline-color": pair(
         staffPalette.accentStrong,
-        dark("--color-accent"),
+        staffPalette.accentTint,
       ),
     },
     typography: {
@@ -209,9 +222,9 @@ function themeFields(brand: RestaurantBrandSettings) {
         "variant:secondary": {
           borderWidth: "var(--border-width)",
           borderStyle: "solid",
-          borderColor: "var(--color-border)",
-          backgroundColor: "var(--color-background-surface)",
-          color: "var(--color-text-primary)",
+          borderColor: "var(--color-confirm)",
+          backgroundColor: "var(--color-confirm)",
+          color: "var(--color-on-confirm)",
         },
       },
       badge: {
