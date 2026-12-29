@@ -447,6 +447,7 @@ export function Register({
     billIds: string[];
   } | null>(null);
   const [settlingBill, setSettlingBill] = useState<SettlingBill | null>(null);
+  const [shiftAlertOpen, setShiftAlertOpen] = useState(false);
   // A printed bill being revised before payment, same number and token:
   // its items are in the cart until the revision is saved or cancelled.
   const [editing, setEditing] = useState<{
@@ -1224,6 +1225,10 @@ export function Register({
   }
 
   function openCheckout() {
+    if (!hasOpenShift) {
+      setShiftAlertOpen(true);
+      return;
+    }
     if (editing) {
       setMessage("Save the changes or cancel the edit first.");
       return;
@@ -2337,7 +2342,6 @@ export function Register({
   const canPay =
     !busy &&
     !isOffline &&
-    hasOpenShift &&
     (savedBillPayable || (!showingSaved && lines.length > 0));
   const canProceed = canPay && Boolean(quote) && !quoteLoading;
   latest.current.canPay = canPay;
@@ -2607,7 +2611,7 @@ export function Register({
   const beginSettlement = useCallback(
     (bill: RegisterOpenBill): boolean => {
       if (!hasOpenShift) {
-        setMessage("Open a shift before settling.");
+        setShiftAlertOpen(true);
         return false;
       }
       setSettlingBill({
@@ -2922,6 +2926,40 @@ export function Register({
           />
         )}
       </HStack>
+      <AppDialog
+        isOpen={shiftAlertOpen}
+        onOpenChange={setShiftAlertOpen}
+        title="Open a shift first"
+        bodyLabel="Open shift required"
+        footer={
+          <HStack gap={2} justify="end">
+            <Button
+              label="Cancel"
+              variant="secondary"
+              onClick={() => setShiftAlertOpen(false)}
+            />
+            <Button
+              label="Open shift"
+              as={Link}
+              href="/shifts"
+              variant="primary"
+              onClick={() => setShiftAlertOpen(false)}
+            />
+          </HStack>
+        }
+      >
+        <VStack gap={3}>
+          <Banner
+            status="warning"
+            title="Open a cashier shift before making a bill."
+            collapsible={false}
+          />
+          <Text type="body">
+            Start a shift on this terminal first, then return to complete and
+            settle your orders.
+          </Text>
+        </VStack>
+      </AppDialog>
       <AppDialog
         isOpen={guestOpen}
         onOpenChange={setGuestOpen}
