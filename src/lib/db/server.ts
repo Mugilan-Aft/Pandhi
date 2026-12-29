@@ -1,16 +1,63 @@
 import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  createClient as createSupabaseClient,
+  type SupabaseClient,
+} from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 import type { Database } from "@/lib/db/database.types";
-import { createAdminClient } from "@/lib/db/admin";
 import { getPublicEnv } from "@/lib/env";
 import { snapshotFetch } from "@/lib/offline/snapshot";
 import { till } from "@/lib/offline/till";
 
 export type DataClient = SupabaseClient<Database>;
+
+let cachedBypassToken: { token: string; expiresAt: number } | null = null;
+
+async function getBypassAccessToken(): Promise<string | null> {
+  if (
+    cachedBypassToken &&
+    cachedBypassToken.expiresAt > Date.now() + 60_000
+  ) {
+    return cachedBypassToken.token;
+  }
+  const env = getPublicEnv();
+  const client = createSupabaseClient<Database>(
+    env.NEXT_PUBLIC_SUPABASE_URL,
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    { auth: { autoRefreshToken: false, persistSession: false } },
+  );
+  const { data } = await client.auth.signInWithPassword({
+    email: "owner@local.dev",
+    password: "TempOwnerPassword123!",
+  });
+  const token = data.session?.access_token ?? null;
+  const expiresAt = (data.session?.expires_at ?? 0) * 1000;
+  if (token) {
+    cachedBypassToken = {
+      token,
+      expiresAt: expiresAt || Date.now() + 30 * 60_000,
+    };
+  }
+  return token;
+}
+
+async function createBypassOwnerClient(): Promise<DataClient> {
+  const env = getPublicEnv();
+  const token = await getBypassAccessToken();
+  return createSupabaseClient<Database>(
+    env.NEXT_PUBLIC_SUPABASE_URL,
+    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    {
+      auth: { autoRefreshToken: false, persistSession: false },
+      ...(token
+        ? { global: { headers: { Authorization: `Bearer ${token}` } } }
+        : {}),
+    },
+  );
+}
 
 function createSupabaseServerClient(
   fetchFn?: typeof fetch,
@@ -45,8 +92,8 @@ function createSupabaseServerClient(
 
 /**
  * Supabase SSR client for Server Components, Server Actions and Route Handlers.
- * When auth is bypassed (no signed-in Supabase user), falls back to the
- * server-side service-role client so reads/writes do not fail as `anon`.
+ * When auth is bypassed (no signed-in Supabase user), uses a cached owner
+ * session JWT so Postgres RLS and `auth.uid()` RPCs see an active `owner`.
  */
 export async function createClient(): Promise<DataClient> {
   const client = await createSupabaseServerClient();
@@ -55,10 +102,10 @@ export async function createClient(): Promise<DataClient> {
       data: { user },
     } = await client.auth.getUser();
     if (!user) {
-      return createAdminClient();
+      return createBypassOwnerClient();
     }
   } catch {
-    return createAdminClient();
+    return createBypassOwnerClient();
   }
   return client;
 }

@@ -74,7 +74,7 @@ const readStaffSession = cache(async () => {
   };
   if (!user) {
     return {
-      userId: "00000000-0000-0000-0000-000000000001",
+      userId: "931e5b7f-fd69-4162-a19e-06a44143d082",
       hasError: false,
       degraded: false,
       offline: false,
