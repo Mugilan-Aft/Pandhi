@@ -328,7 +328,7 @@ async function PosContent({
               type: channel.type,
               label: channel.label,
               vpa: channel.vpa,
-              payeeName: config.payee_name ?? "Restaurant",
+              payeeName: config.payee_name ?? "Amudhen",
             };
           })}
       />

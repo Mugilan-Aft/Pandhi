@@ -109,7 +109,7 @@ export function FloorMap({
   role,
   onSettleBill,
   onOpenBill,
-  restaurantName = "Restaurant",
+  restaurantName = "Amudhen",
   showQrDownload = false,
 }: {
   rooms: FloorRoom[];

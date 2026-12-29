@@ -91,7 +91,7 @@ function titleFor(pathname: string) {
   if (pathname.startsWith("/admin/reports")) {
     return "Reports";
   }
-  return "Restaurant";
+  return "Amudhen";
 }
 
 const roleLabel: Record<StaffRole, string> = {

@@ -4,9 +4,10 @@ import { pwaThemeColor } from "@/themes/restaurant";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Restaurant POS",
-    short_name: "POS",
-    description: "Counter billing, tables and kitchen tickets.",
+    name: "Pandhi",
+    short_name: "Pandhi",
+    description:
+      "PANDHI is a modern restaurant management and POS platform inspired by traditional Tamil dining culture. It simplifies restaurant operations through seamless billing, order management, inventory tracking, and business insights — bringing tradition and technology together.",
     start_url: "/pos",
     scope: "/",
     display: "standalone",

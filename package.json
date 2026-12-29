@@ -1,6 +1,7 @@
 {
-  "name": "pos",
+  "name": "pandhi",
   "version": "0.5.2",
+  "description": "PANDHI is a modern restaurant management and POS platform inspired by traditional Tamil dining culture. It simplifies restaurant operations through seamless billing, order management, inventory tracking, and business insights — bringing tradition and technology together.",
   "private": true,
   "scripts": {
     "dev": "next dev",

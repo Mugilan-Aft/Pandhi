@@ -125,7 +125,9 @@ export function LoginForm({
             Cannot sign in? Check this PC&apos;s connection
           </Link>
         ) : null}
-        <Text type="supporting">{PRODUCT_CREDIT}</Text>
+        {PRODUCT_CREDIT ? (
+          <Text type="supporting">{PRODUCT_CREDIT}</Text>
+        ) : null}
       </VStack>
     </Center>
   );

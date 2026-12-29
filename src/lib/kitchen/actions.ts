@@ -185,7 +185,7 @@ async function buildSlipsForTickets(
       restaurantName:
         (bill?.restaurant_id
           ? restaurantName.get(bill.restaurant_id)?.trim()
-          : null) || "Restaurant",
+          : null) || "Amudhen",
       billNo: bill?.bill_no ?? "",
       tableName: bill?.table_id ? (tableName.get(bill.table_id) ?? null) : null,
       roomName: roomLabel,

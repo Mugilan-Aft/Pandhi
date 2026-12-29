@@ -61,7 +61,7 @@ async function StaffFrame({ children }: { children: ReactNode }) {
   return (
     <StaffShell
       restaurantId={staff.restaurantId}
-      restaurantName={restaurant?.name ?? "Restaurant"}
+      restaurantName={restaurant?.name ?? "Amudhen"}
       logo={brand.logo}
       primary={brand.primary}
       accent={brand.accent}

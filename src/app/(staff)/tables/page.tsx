@@ -133,7 +133,7 @@ async function TablesContent({
       initialTables={floor.tables}
       variants={floor.variants}
       initialRequests={requests}
-      restaurantName={restaurantRes.data?.name ?? "Restaurant"}
+      restaurantName={restaurantRes.data?.name ?? "Amudhen"}
     />
   );
 }

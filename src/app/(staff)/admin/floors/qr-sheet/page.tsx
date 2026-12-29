@@ -97,7 +97,7 @@ async function QrSheetContent() {
 
   return (
     <QrSheet
-      restaurantName={restaurant.data?.name ?? "Restaurant"}
+      restaurantName={restaurant.data?.name ?? "Amudhen"}
       logoSrc={logoUrl(restaurant.data?.logo_path)}
       isPublic={tableOrderUrl("check", origin).forPrint}
       cards={cards}

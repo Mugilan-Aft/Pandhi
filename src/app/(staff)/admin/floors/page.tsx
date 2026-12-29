@@ -81,7 +81,7 @@ async function AdminFloorsContent() {
 
   return (
     <FloorManager
-      restaurantName={restaurantRes.data?.name ?? "Restaurant"}
+      restaurantName={restaurantRes.data?.name ?? "Amudhen"}
       initialFloors={floors}
       initialTables={tables}
     />

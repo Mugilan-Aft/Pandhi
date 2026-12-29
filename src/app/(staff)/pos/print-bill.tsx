@@ -307,7 +307,9 @@ export function PrintBill({
             ? receipt.billFooter
             : "Thank You, Visit Again."}
         </p>
-        <p className="receipt-brand">{PRODUCT_CREDIT}</p>
+        {PRODUCT_CREDIT ? (
+          <p className="receipt-brand">{PRODUCT_CREDIT}</p>
+        ) : null}
       </footer>
     </article>
   );

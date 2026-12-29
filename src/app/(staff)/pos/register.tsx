@@ -3823,7 +3823,7 @@ export function Register({
                           {payment.vpa ? (
                             <UpiQr
                               vpa={payment.vpa}
-                              payeeName={payment.payee_name ?? "Restaurant"}
+                              payeeName={payment.payee_name ?? "Amudhen"}
                               amountPaise={payment.amount_paise}
                               billNo={payment.billNo}
                               label={payment.channel_label ?? "UPI"}

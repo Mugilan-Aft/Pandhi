@@ -93,7 +93,7 @@ describe("photo bill TC/2026-27/000023", () => {
     expect(slip).toContain("Rs. 150.00");
     expect(slip).toContain("Payment: Cash");
     expect(slip).toContain("Nandri! Meendum Varugha!");
-    expect(slip).toContain(PRODUCT_CREDIT);
+    expect(slip).not.toContain("Powered by The Plot Infotech");
     expect(slip).not.toMatch(/TAX INVOICE/);
     expect(slip).not.toMatch(/FreshTrack/);
     expect(slip).not.toMatch(/\bKOT\b/);

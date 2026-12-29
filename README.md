@@ -1,7 +1,6 @@
-# Annamithra POS
+# Pandhi
 
-Point-of-sale for a single restaurant, ready for more later: counter billing,
-tables and QR ordering, kitchen slips, shifts, inventory and reports.
+PANDHI is a modern restaurant management and POS platform inspired by traditional Tamil dining culture. It simplifies restaurant operations through seamless billing, order management, inventory tracking, and business insights — bringing tradition and technology together.
 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Astryx (staff UI) ·
 Neon (Postgres with RLS, Neon Auth, Data API, Realtime, Object Storage).

@@ -38,7 +38,7 @@ export function qrDownloadName(
   room?: string | null,
 ) {
   const restaurant =
-    restaurantName.replace(/[^A-Za-z0-9]+/g, "") || "Restaurant";
+    restaurantName.replace(/[^A-Za-z0-9]+/g, "") || "Amudhen";
   const part = (value: string) =>
     value
       .trim()

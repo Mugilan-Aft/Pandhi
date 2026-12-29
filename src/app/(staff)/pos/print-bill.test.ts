@@ -3,11 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { PrintBill } from "@/app/(staff)/pos/print-bill";
-import { PRODUCT_CREDIT } from "@/lib/brand";
 import type { Receipt } from "@/lib/pos/schema";
 
 const receipt: Receipt = {
-  restaurantName: "Annamithra",
+  restaurantName: "Amudhen",
   legalName: null,
   address: "123 Coffee Lane",
   phone: "9876543210",
@@ -120,9 +119,8 @@ describe("PrintBill Brahmins layout", () => {
     expect(html).toContain("Rs. 239.00");
     expect(html).toContain("Payment: Cash");
     expect(html).toContain("FSSAI Lic No. 12345678901234");
-    expect(html).toContain(PRODUCT_CREDIT);
-    expect(html).toContain("Powered by The Plot Infotech");
-    expect(html).toContain("Annamithra");
+    expect(html).not.toContain("Powered by The Plot Infotech");
+    expect(html).toContain("Amudhen");
     expect(html).toContain("receipt-grand");
     expect(html).not.toContain("The Plot Tech");
     expect(html).not.toContain("·");

@@ -467,7 +467,7 @@ export async function loadReceipt(billId: string) {
       }
     : null;
   const receipt = receiptSchema.safeParse({
-    restaurantName: restaurant.data?.name ?? "Restaurant",
+    restaurantName: restaurant.data?.name ?? "Amudhen",
     logoUrl: restaurant.data?.print_logo
       ? logoUrl(
           restaurant.data.logo_path,

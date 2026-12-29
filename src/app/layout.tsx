@@ -89,13 +89,14 @@ const notoTamil = localFont({
 });
 
 export const metadata: Metadata = {
-  applicationName: "Restaurant POS",
-  title: "POS",
-  description: "Restaurant point of sale",
+  applicationName: "Pandhi",
+  title: "Pandhi",
+  description:
+    "PANDHI is a modern restaurant management and POS platform inspired by traditional Tamil dining culture. It simplifies restaurant operations through seamless billing, order management, inventory tracking, and business insights — bringing tradition and technology together.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "POS",
+    title: "Pandhi",
     statusBarStyle: "default",
   },
   icons: {

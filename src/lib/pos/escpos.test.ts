@@ -74,7 +74,7 @@ describe("buildEscPosSlip", () => {
       "ANNAMITHRA",
       "------------------------------------------------",
       tamilFooterMarker(tamil),
-      "Powered by The Plot Infotech",
+      "Thank You, Visit Again.",
     ].join("\n");
     const bytes = await buildEscPosSlip(slip);
     // Never emit Tamil UTF-8 as plain text bytes in the job.

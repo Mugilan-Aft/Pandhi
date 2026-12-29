@@ -539,8 +539,10 @@ export function formatReceiptSlip(
       push(centerLine(line, cols));
     }
   }
-  for (const line of wrapWords(PRODUCT_CREDIT, cols)) {
-    push(centerLine(line, cols));
+  if (PRODUCT_CREDIT) {
+    for (const line of wrapWords(PRODUCT_CREDIT, cols)) {
+      push(centerLine(line, cols));
+    }
   }
 
   push("");

@@ -1,5 +1,5 @@
 /**
- * Footer credit on bills, the login screen and the guest menu.
- * Not editable in Settings.
+ * Optional footer credit on bills, the login screen and the guest menu.
+ * Empty string hides the credit line.
  */
-export const PRODUCT_CREDIT = "Powered by The Plot Infotech";
+export const PRODUCT_CREDIT = "";

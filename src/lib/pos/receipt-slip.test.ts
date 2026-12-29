@@ -153,8 +153,7 @@ describe("formatReceiptSlip", () => {
     expect(slip).toContain("Payment: Cash");
     expect(slip).toContain("FSSAI Lic No. 12345678901234");
     expect(slip).toContain("Thank You, Visit Again.");
-    expect(slip).toContain(PRODUCT_CREDIT);
-    expect(slip).toContain("Powered by The Plot Infotech");
+    expect(slip).not.toContain("Powered by The Plot Infotech");
     expect(slip).not.toContain("The Plot Tech");
     expect(slip).not.toContain("·");
     expect(slip).not.toMatch(/FreshTrack/);
