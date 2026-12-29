@@ -43,7 +43,8 @@ describe("themeForRestaurant", () => {
 
   it("uses the Cherry, Olive, and Butter PANDHI palette", () => {
     expect(staffPalette.primary).toBe("#76070D");
-    expect(staffPalette.confirm).toBe("#164e4a");
+    expect(staffPalette.confirm).toBe("#52677A");
+    expect(staffPalette.slateAccent).toBe("#91A9B7");
     expect(staffPalette.page).toBe("#F0E6DA");
     expect(staffPalette.surface).toBe("#FFFAF2");
     expect(staffPalette.accentTint).toBe("#FFEDAB");
