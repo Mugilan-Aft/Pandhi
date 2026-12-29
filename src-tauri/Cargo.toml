@@ -1,0 +1,33 @@
+[package]
+name = "annamithra-pos"
+version = "0.5.2"
+description = "Annamithra point of sale desktop shell"
+authors = ["Annamithra"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-shell = "2"
+
+# Native RAW printing (src/printing.rs): winspool OpenPrinter/WritePrinter.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_Threading"] }
+
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+tauri-plugin-updater = "2"
+
+[dev-dependencies]
+# Mock runtime for the updater endpoint tests in src/update.rs.
+tauri = { version = "2", features = ["test"] }

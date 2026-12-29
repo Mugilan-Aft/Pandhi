@@ -1,0 +1,12 @@
+.next
+.next-captain
+node_modules
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+blob-report
+AGENTS.md
+src/themes/built
+.superpowers
+.next-verify

@@ -1,0 +1,2134 @@
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "../themes/built/restaurant.css";
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 64rem) {
+  [data-astryx-theme="restaurant"] .pos-header {
+    padding-inline: var(--spacing-1);
+  }
+
+  [data-astryx-theme="restaurant"] .pos-search {
+    flex: 1 1 16rem;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+body {
+  background-color: var(--color-background-body);
+}
+
+[data-astryx-theme="restaurant"] {
+  background-color: var(--color-background-body);
+  color: var(--color-text-primary);
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Tamil glyphs in every field (Jakarta has no Tamil; Noto Sans Tamil does). */
+[data-astryx-theme="restaurant"]
+  :is(input, textarea, select, button, [contenteditable="true"]) {
+  font-family: var(--font-family-body);
+}
+
+[data-astryx-theme="restaurant"] .pos-category,
+[data-astryx-theme="restaurant"] .pos-item-card,
+[data-astryx-theme="restaurant"] .pos-item-row {
+  white-space: normal;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto;
+  border-radius: var(--radius-container);
+  border-style: solid;
+  border-width: var(--border-width);
+}
+
+[data-astryx-theme="restaurant"] .pos-header {
+  flex: 0 0 auto;
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-1);
+}
+
+[data-astryx-theme="restaurant"] .pos-header-row {
+  flex-wrap: wrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-header-copy {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-categories {
+  flex: 0 0 auto;
+  min-height: var(--size-element-md);
+}
+
+[data-astryx-theme="restaurant"] .pos-root {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .pos-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  align-items: stretch;
+}
+
+[data-astryx-theme="restaurant"] .pos-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-3);
+}
+
+@media (max-width: 79.9rem) {
+  [data-astryx-theme="restaurant"] .pos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-astryx-theme="restaurant"] .pos-screen {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+
+[data-astryx-theme="restaurant"] .pos-catalog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .pos-grid-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+[data-astryx-theme="restaurant"] .pos-actions > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame .pos-actions > .pos-continue {
+  flex-grow: 2;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame :is(.pos-hold, .pos-continue) {
+  height: 3rem;
+  min-height: 3rem;
+  border-radius: var(--radius-element);
+}
+
+/* Green confirm: the reference's go-ahead colour; text clears 5:1. */
+[data-astryx-theme="restaurant"] .staff-frame .pos-continue {
+  border-color: var(--color-confirm);
+  background-color: var(--color-confirm);
+  color: var(--color-on-confirm);
+}
+
+[data-astryx-theme="restaurant"]
+  .staff-frame
+  .pos-continue[aria-disabled="true"],
+[data-astryx-theme="restaurant"] .staff-frame .pos-continue:disabled {
+  opacity: 0.45;
+}
+
+[data-astryx-theme="restaurant"] .pos-shop-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+[data-astryx-theme="restaurant"] .pos-search {
+  flex: 0 0 16rem;
+  width: 16rem;
+  min-width: 16rem;
+  overflow: visible;
+}
+
+[data-astryx-theme="restaurant"] .pos-chip {
+  border-radius: var(--radius-element);
+}
+
+[data-astryx-theme="restaurant"] .pos-chip-selected {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Dish photos sit in a circle on the white card, as in the reference. */
+[data-astryx-theme="restaurant"] .pos-photo {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  padding-block: var(--spacing-2) 0;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-astryx-theme="restaurant"] .pos-detail {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-title {
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-heading {
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-number {
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+[data-astryx-theme="restaurant"] .pos-guest {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-guest-line {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-dialog {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-total {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  padding: var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-customer {
+  flex-wrap: wrap;
+  padding-block: var(--spacing-1);
+  border-bottom: var(--border-width) dashed var(--color-border);
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-actions {
+  flex: 0 0 auto;
+  border-top: var(--border-width) solid var(--color-border);
+  padding-top: var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-take {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-photo-status {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+}
+
+[data-astryx-theme="restaurant"] .pos-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-category {
+  width: 100%;
+  min-width: 0;
+  min-height: 7.7rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-category[data-tone="0"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+[data-astryx-theme="restaurant"] .pos-category[data-tone="1"] {
+  background-color: var(--color-salmon);
+  border-color: var(--color-salmon);
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .pos-category[data-tone="2"] {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .pos-on-fill {
+  color: var(--color-on-accent);
+}
+
+[data-astryx-theme="restaurant"] .pos-item-card,
+[data-astryx-theme="restaurant"] .pos-item-row {
+  background-color: var(--color-background-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .pos-unavailable {
+  opacity: 0.55;
+}
+
+[data-astryx-theme="restaurant"] .pos-item-card {
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-price-row {
+  min-height: var(--size-element-sm);
+}
+
+[data-astryx-theme="restaurant"] .pos-price-row .astryx-text,
+[data-astryx-theme="restaurant"] .pos-price-row > :first-child {
+  color: var(--color-accent-strong);
+}
+
+[data-astryx-theme="restaurant"] .pos-chip-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-photo-image {
+  display: block;
+  width: 6rem;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  box-shadow: 0 0.25rem 0.75rem
+    color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+
+/* No photo: the category's icon on a tinted circle, the same 96px as the
+   photos, so names, types and prices line up on every card. */
+[data-astryx-theme="restaurant"] .pos-photo-placeholder {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: none;
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 14%,
+    var(--color-background-surface)
+  );
+  color: var(--color-accent-strong, var(--color-text-primary));
+  box-shadow: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-photo-placeholder-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-photo-thumb .pos-photo-placeholder-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Compact rows: a small round thumbnail, photo or placeholder. */
+[data-astryx-theme="restaurant"] .pos-photo-thumb {
+  width: var(--size-element-lg, 2.75rem);
+  min-width: var(--size-element-lg, 2.75rem);
+  box-shadow: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-item-card > div {
+  align-items: center;
+  text-align: center;
+}
+
+[data-astryx-theme="restaurant"] .pos-price-row {
+  justify-content: center;
+  gap: var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"] .pos-bill {
+  width: 400px;
+  min-width: 400px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  padding: 0.75rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-head,
+[data-astryx-theme="restaurant"] .pos-order-types,
+[data-astryx-theme="restaurant"] .pos-guest,
+[data-astryx-theme="restaurant"] .pos-bill-foot {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-astryx-theme="restaurant"] .pos-order-list {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+
+[data-astryx-theme="restaurant"] .pos-bill-foot {
+  overflow: visible;
+  border-top: var(--border-width) dashed var(--color-border);
+  padding-top: var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"] .pos-summary {
+  padding-bottom: var(--spacing-1);
+}
+
+[data-astryx-theme="restaurant"] .pos-total {
+  border-top: var(--border-width) dashed var(--color-border);
+  padding-top: var(--spacing-1);
+}
+
+[data-astryx-theme="restaurant"] .pos-row > :last-child,
+[data-astryx-theme="restaurant"] .pos-order-line > :last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-icon svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-order-list {
+  border-style: solid;
+  border-width: var(--border-width);
+  border-color: var(--color-border);
+  border-radius: var(--radius-container);
+  min-width: 0;
+  padding: var(--spacing-1);
+}
+
+[data-astryx-theme="restaurant"] .pos-order-line {
+  flex: 0 0 auto;
+  min-width: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  padding: var(--spacing-1) var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"] .pos-line-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-line-name {
+  max-width: 100%;
+  font-size: 0.9375rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-line-price {
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-count {
+  flex: 0 0 auto;
+}
+
+[data-astryx-theme="restaurant"] .pos-review-items {
+  flex: 0 0 auto;
+  max-height: 10rem;
+  overflow-y: auto;
+}
+
+[data-astryx-theme="restaurant"] .pos-remove {
+  color: var(--color-error);
+}
+
+[data-astryx-theme="restaurant"] .staff-frame .pos-stepper button {
+  width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-qty-field {
+  flex: 0 0 auto;
+  width: 4rem;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-qty-input
+  input:not(#\#):not(#\#):not(#\#) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-astryx-theme="restaurant"] .dash-stat {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .dash-board {
+  margin-inline: -0.25rem;
+  margin-top: -0.1875rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-stats,
+[data-astryx-theme="restaurant"] .dash-mid,
+[data-astryx-theme="restaurant"] .dash-low {
+  display: grid;
+  width: 100%;
+  align-items: stretch;
+}
+
+[data-astryx-theme="restaurant"] .dash-stats {
+  grid-template-columns: 13.5rem repeat(4, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-mid {
+  grid-template-columns: minmax(0, 2.65fr) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-low {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.68fr);
+  gap: 0.5rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-stat-card {
+  height: 6.25rem;
+  min-height: 6.25rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-stack {
+  gap: 0.375rem;
+}
+
+[data-astryx-theme="restaurant"] .dash-chart.dash-fill,
+[data-astryx-theme="restaurant"] .dash-panel.dash-fill {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  align-self: start;
+}
+
+[data-astryx-theme="restaurant"] .dash-fill {
+  height: 100%;
+  overflow: visible;
+}
+
+[data-astryx-theme="restaurant"] .pos-tile {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-search-row {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-search-grow {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-search-compact {
+  flex: 0 1 16rem;
+  min-width: 12rem;
+}
+
+.staff-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 50;
+}
+
+[data-astryx-theme="restaurant"]
+  .staff-search-row
+  > :last-child:not(.staff-search-grow) {
+  flex: 0 0 auto;
+}
+
+[data-astryx-theme="restaurant"] .staff-search-row input {
+  min-height: 3rem;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--spacing-3);
+  background-color: var(--color-background-body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Top bar: brand and page title, search, then requests, alerts, account.
+   Fixed height; only the title side may shrink and truncate, so the count
+   badges on the right are never squeezed or clipped. */
+[data-astryx-theme="restaurant"] .staff-topbar {
+  flex: 0 0 auto;
+  height: 4rem;
+  min-width: 0;
+  overflow: visible;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-surface);
+}
+
+[data-astryx-theme="restaurant"] .staff-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .staff-brand-logo {
+  flex: 0 0 auto;
+}
+
+/* The restaurant name and the page name: one size, one weight, one
+   colour, split by a 1px divider. The restaurant name never shrinks; the
+   page name truncates when space is short.
+   Astryx sets the type on the element itself at a specificity plain
+   classes cannot beat, so the type rules repeat with :not(#\#). */
+[data-astryx-theme="restaurant"] .staff-brand-name {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .staff-title {
+  margin: 0;
+  padding-inline-start: var(--spacing-3);
+  border-inline-start: var(--border-width) solid var(--color-border);
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-astryx-theme="restaurant"] .staff-brand-name:not(#\#):not(#\#):not(#\#),
+[data-astryx-theme="restaurant"] .staff-title:not(#\#):not(#\#):not(#\#) {
+  --text-body-size: var(--type-header);
+  --text-heading-1-size: var(--type-header);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--type-header);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+[data-astryx-theme="restaurant"] .staff-actions {
+  /* Header controls are 40px; the rest of the app keeps 48px targets. */
+  --size-element-lg: 2.5rem;
+  flex: 0 0 auto;
+  gap: var(--spacing-2);
+  overflow: visible;
+}
+
+[data-astryx-theme="restaurant"] .staff-actions > * {
+  flex-shrink: 0;
+}
+
+/* A header button with a count on its top-right corner. */
+[data-astryx-theme="restaurant"] .staff-count-anchor {
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+[data-astryx-theme="restaurant"] .staff-count-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(35%, -35%);
+  box-sizing: border-box;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  justify-content: center;
+  border: 0.125rem solid var(--color-background-surface);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  pointer-events: none;
+}
+
+[data-astryx-theme="restaurant"] .staff-count-badge-error {
+  background-color: var(--color-error);
+  color: var(--color-on-error);
+}
+
+[data-astryx-theme="restaurant"] .staff-count-badge-warning {
+  background-color: var(--color-warning);
+  color: var(--color-on-warning);
+}
+
+[data-astryx-theme="restaurant"] .staff-requests-button {
+  height: var(--size-element-lg);
+}
+
+/* Account: one round avatar button; the menu holds name, role and email. */
+[data-astryx-theme="restaurant"] .staff-account-button {
+  width: var(--size-element-lg);
+  height: var(--size-element-lg);
+  min-width: var(--size-element-lg);
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+[data-astryx-theme="restaurant"] .staff-account-header {
+  min-width: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* Rail and main sit side by side as two white cards on the grey page. */
+[data-astryx-theme="restaurant"] .staff-window {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--spacing-3);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .staff-window.is-collapsed {
+  grid-template-columns: 4rem minmax(0, 1fr);
+}
+
+[data-astryx-theme="restaurant"] .staff-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-surface);
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .staff-body {
+  /* The content PageLoader fills .staff-page, not this box, so the section
+     tabs above the page stay clickable while a route is loading. */
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-4);
+}
+
+[data-astryx-theme="restaurant"] .staff-page {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-body-pos {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-3);
+}
+
+/* Only the register fills the height; banners and tabs above it keep their
+   own height (they used to grow too and leave a blank band). */
+[data-astryx-theme="restaurant"] .staff-body-pos > * {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-body-pos > :last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-body-pos .staff-page {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-astryx-theme="restaurant"] .staff-body-pos .staff-page > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  padding: var(--spacing-2) 0;
+  box-sizing: border-box;
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-secondary);
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-3);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--spacing-2);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: transparent;
+  color: inherit;
+}
+
+/* Icon over a small label, the way the counter reference stacks them. */
+[data-astryx-theme="restaurant"] .staff-rail-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  flex: 0 0 auto;
+  min-height: 3.5rem;
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-2) var(--spacing-1);
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--radius-container);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-link:hover {
+  background-color: var(--color-background-muted);
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-link:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: calc(var(--focus-outline-width) * -1);
+}
+
+[data-astryx-theme="restaurant"] .staff-rail.is-collapsed .staff-rail-link {
+  min-height: 3rem;
+  padding: 0;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-label {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-pin {
+  margin-top: auto;
+}
+
+/* Current page: tint, an inset bar and bold text, never colour alone. */
+[data-astryx-theme="restaurant"] .staff-rail-link[aria-current="page"] {
+  background-color: var(--color-accent-tint);
+  box-shadow: inset 3px 0 0 var(--color-accent-strong);
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-link[aria-current="page"] svg {
+  color: var(--color-accent-strong);
+}
+
+[data-astryx-theme="restaurant"] .staff-rail-signout {
+  color: var(--color-text-error);
+}
+
+@media (max-width: 64rem) {
+  [data-astryx-theme="restaurant"] .staff-topbar {
+    padding-inline: var(--spacing-3);
+  }
+}
+
+[data-astryx-theme="restaurant"] .staff-frame :is(button, input, select) {
+  min-height: 2.25rem;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame :is(p, label, a, button, input) {
+  line-height: 1.4;
+}
+
+[data-astryx-theme="restaurant"] .pos-icon {
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .pos-order-types > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-order-types > div > button {
+  width: 100%;
+  min-width: 0;
+  height: 2.25rem;
+  min-height: 2.25rem;
+  padding-inline: 0.25rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+dialog[open] > div {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Checkout popup: bill summary left, payment right (single step). */
+[data-astryx-theme="restaurant"] .pos-checkout-summary {
+  min-width: 0;
+  padding: var(--spacing-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-body);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-checkout-heading {
+  margin: 0;
+  font-size: var(--type-section);
+  font-weight: 600;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-pay {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-payable {
+  color: var(--color-confirm);
+}
+
+[data-astryx-theme="restaurant"] .pos-kinds > div {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-keypad button {
+  width: 100%;
+  min-height: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-element);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-astryx-theme="restaurant"] .pos-split-row {
+  padding: var(--spacing-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+}
+
+[data-astryx-theme="restaurant"] .pos-pay-result:empty {
+  display: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-done .pos-continue {
+  flex: 1 1 auto;
+}
+
+/* Table tiles: a table block, status pill, and a status bar along the
+   bottom as in the reference. The pill keeps the word and icon. */
+[data-astryx-theme="restaurant"] .pos-tile {
+  border-bottom-width: 0.375rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-tile[data-status="free"] {
+  border-bottom-color: var(--color-success);
+}
+
+[data-astryx-theme="restaurant"] .pos-tile[data-status="reserved"] {
+  border-bottom-color: var(--color-text-secondary);
+}
+
+/* The button's label wrapper shrinks to its content; let it fill the tile. */
+[data-astryx-theme="restaurant"] .pos-tile > span:first-child,
+[data-astryx-theme="restaurant"] .pos-tile > span:first-child > span {
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-tile .pos-table-shape,
+[data-astryx-theme="restaurant"] .pos-tile .pos-table-shape + * {
+  align-self: center;
+}
+
+[data-astryx-theme="restaurant"] .pos-tile[data-status="occupied"] {
+  border-bottom-color: var(--color-error);
+}
+
+[data-astryx-theme="restaurant"] .pos-tile[data-status="bill_requested"] {
+  border-bottom-color: var(--color-warning);
+}
+
+[data-astryx-theme="restaurant"] .pos-table-shape {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-muted);
+  color: var(--color-text-primary);
+}
+
+/* PageLoader: one centred indicator for pages and route changes.
+   The attribute selector outranks the stack's own display rule. */
+.page-loader[data-page-loader] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  /* Shown only after 150ms, so fast loads never flash it. */
+  animation: page-loader-reveal 1ms linear 150ms forwards;
+}
+
+/* The screen loader shows at once. It only covers a fresh page load, where
+   a blank screen is no better, and nested layouts swap one screen loader for
+   another while the page streams: a delay would restart on each swap and
+   make the spinner blink. */
+.page-loader[data-page-loader="screen"] {
+  opacity: 1;
+  animation: none;
+}
+
+/* Position, centring and background are inline in PageLoader, so they
+   hold even before this stylesheet applies. Only stacking lives here. */
+.page-loader[data-page-loader="screen"] {
+  z-index: 1;
+}
+
+.page-loader[data-page-loader="content"] {
+  z-index: 2;
+}
+
+@keyframes page-loader-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ChoiceButtons / ChoiceLinks: separate bordered buttons, 8px apart.
+   Selected is a solid fill with a check; nothing slides or animates. */
+.choice-buttons .choice-button {
+  transition: none;
+  animation: none;
+}
+
+.choice-buttons-pos .choice-button {
+  height: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.choice-buttons-default .choice-button {
+  height: 2.25rem;
+  min-height: 2.25rem;
+}
+
+.choice-buttons .choice-button[aria-checked="false"],
+.choice-buttons .choice-button[aria-pressed="false"],
+.choice-buttons
+  .choice-button:not([aria-current]):not([aria-checked]):not([aria-pressed]) {
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-primary);
+}
+
+/* Disabled choices, tabs and the split toggle: faded, no hover, and a
+   not-allowed cursor. The reason is in the button's tooltip. */
+.choice-buttons .choice-button[aria-disabled="true"],
+.nav-tabs .nav-tab[aria-disabled="true"],
+.pos-split-toggle[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.choice-buttons .choice-button[aria-disabled="true"]:hover,
+.nav-tabs .nav-tab[aria-disabled="true"]:hover,
+.pos-split-toggle[aria-disabled="true"]:hover {
+  background-color: var(--color-background-surface);
+}
+
+/* Equal columns that share the row; labels never wrap or clip. */
+.choice-buttons-fill {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.choice-buttons-fill > .choice-button {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Split payment on: the same solid fill as a selected choice. */
+[data-astryx-theme="restaurant"] .pos-split-toggle {
+  width: 100%;
+  min-height: 2.75rem;
+  transition: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-split-toggle[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Product cards: the whole card is one button. */
+[data-astryx-theme="restaurant"] .pos-item-card {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding: var(--spacing-3);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* The button's label wrappers shrink to content; let the card body fill. */
+[data-astryx-theme="restaurant"] .pos-item-card > span:first-child,
+[data-astryx-theme="restaurant"] .pos-item-card > span:first-child > span,
+[data-astryx-theme="restaurant"] .pos-item-row > span:first-child,
+[data-astryx-theme="restaurant"] .pos-item-row > span:first-child > span {
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-item-card:hover:not([aria-disabled="true"]) {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-item-card:active:not([aria-disabled="true"]) {
+  background-color: color-mix(in srgb, var(--color-accent) 22%, white);
+}
+
+[data-astryx-theme="restaurant"]
+  :is(.pos-item-card, .pos-item-row):focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* While searching, the card Enter adds carries an orange ring. */
+[data-astryx-theme="restaurant"]
+  :is(.pos-item-card, .pos-item-row)[data-highlighted="true"] {
+  border-color: var(--color-accent-strong);
+  box-shadow: 0 0 0 2px var(--color-accent-strong);
+}
+
+[data-astryx-theme="restaurant"] .pos-qty {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+[data-astryx-theme="restaurant"] .pos-qty-badge {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+[data-astryx-theme="restaurant"] .pos-sold-out {
+  color: var(--color-error);
+}
+
+/* A short wash of orange when an item is added. */
+[data-astryx-theme="restaurant"] .pos-card-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--color-accent);
+  opacity: 0;
+  animation: pos-card-flash 450ms ease-out;
+}
+
+@keyframes pos-card-flash {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-astryx-theme="restaurant"] .pos-card-flash {
+    animation: none;
+  }
+}
+
+[data-astryx-theme="restaurant"] .pos-search-hint {
+  align-self: flex-end;
+  margin-top: calc(var(--spacing-1) * -1);
+}
+
+/* Checkout: three columns — bill summary, order details, payment. */
+[data-astryx-theme="restaurant"] .pos-checkout-grid {
+  grid-template-columns: minmax(0, 28fr) minmax(0, 34fr) minmax(0, 38fr);
+  align-items: stretch;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-details,
+[data-astryx-theme="restaurant"] .pos-checkout-pay {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-details {
+  padding: var(--spacing-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+[data-astryx-theme="restaurant"] .pos-customer-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Full-width choices fit three to a narrow column, check icon included:
+   a tighter icon gap and side padding keep "Takeaway" whole at 1366px. */
+.choice-buttons-fill > .choice-button {
+  padding-inline: var(--spacing-1);
+  gap: var(--spacing-1);
+}
+
+.choice-buttons-fill > .choice-button > * {
+  gap: var(--spacing-1);
+}
+
+/* Split payment off: an outlined button like an unselected choice. */
+[data-astryx-theme="restaurant"] .pos-split-toggle[aria-pressed="false"] {
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+  background-color: var(--color-background-surface);
+}
+
+/* Checkout fits 1366x650 without scrolling: slimmer rows in the popup. */
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  .choice-buttons-pos
+  .choice-button,
+[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
+  height: 2.5rem;
+  min-height: 2.5rem;
+}
+
+/* Keyboard and numpad: the amount row they type into is highlighted. */
+[data-astryx-theme="restaurant"] .pos-split-row.pos-amount-active {
+  border-color: var(--color-accent-strong);
+  box-shadow: 0 0 0 1px var(--color-accent-strong);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout:focus {
+  outline: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-numlock {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* Workspace tabs across the top of the POS, browser style. Tabs share a
+   baseline; the active one takes the page colour and covers the line, so
+   it joins the content below. Inactive tabs sit a shade darker. */
+[data-astryx-theme="restaurant"] .pos-workspace {
+  flex: 0 0 auto;
+  min-width: 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding-top: var(--spacing-1);
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each tab (inside its right-click area) is 120 to 200px wide. */
+[data-astryx-theme="restaurant"] .pos-ws-scroll > :not(.pos-ws-new) {
+  flex: 0 1 12.5rem;
+  min-width: 7.5rem;
+  max-width: 12.5rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.5rem;
+  margin-bottom: calc(var(--border-width) * -1);
+  padding-inline-end: var(--spacing-1);
+  border: var(--border-width) solid var(--color-border);
+  border-bottom: none;
+  border-radius: var(--radius-element) var(--radius-element) 0 0;
+  background-color: var(--color-background-muted);
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab[data-active="true"] {
+  z-index: 1;
+  height: calc(2.5rem + var(--border-width));
+  background-color: var(--color-background-surface);
+  box-shadow: inset 0 0.125rem 0 var(--color-accent);
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab .pos-ws-tab-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  justify-content: flex-start;
+  gap: var(--spacing-2);
+  padding-inline: var(--spacing-3) var(--spacing-1);
+  border: none;
+  border-radius: var(--radius-element) var(--radius-element) 0 0;
+  background-color: transparent;
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab-label {
+  flex-wrap: nowrap;
+  min-width: 0;
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-ws-tab[data-active="true"]
+  .pos-ws-tab-title {
+  font-weight: 600;
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-tab-count {
+  flex: 0 0 auto;
+}
+
+/* Close: always on the active tab; on hover or focus for the others. It
+   keeps its space, so tabs never shift. */
+[data-astryx-theme="restaurant"] .pos-ws-tab .pos-ws-tab-close {
+  flex: 0 0 auto;
+  opacity: 0;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-ws-tab[data-active="true"]
+  .pos-ws-tab-close,
+[data-astryx-theme="restaurant"] .pos-ws-tab:hover .pos-ws-tab-close,
+[data-astryx-theme="restaurant"] .pos-ws-tab:focus-within .pos-ws-tab-close {
+  opacity: 1;
+}
+
+[data-astryx-theme="restaurant"] .pos-ws-new,
+[data-astryx-theme="restaurant"] .pos-ws-arrow {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+/* ---------------------------------------------------------------------
+   Layout guardrails (UI audit, Dec 2026)
+   --------------------------------------------------------------------- */
+
+/* Short screens (1366x768 and below): keep a little air between icons,
+   but stay compact enough that Collapse and Sign out still fit. */
+@media (max-height: 50rem) {
+  [data-astryx-theme="restaurant"] .staff-rail {
+    gap: var(--spacing-2);
+  }
+
+  [data-astryx-theme="restaurant"] .staff-rail-link {
+    min-height: 3rem;
+    gap: var(--spacing-1);
+    padding-block: var(--spacing-1);
+  }
+}
+
+/* Checkout: three columns on a desktop; payment drops below the summary
+   and details when the popup is narrower, and everything stacks on a
+   phone, in reading order: bill summary, order details, payment. */
+@media (max-width: 75rem) {
+  [data-astryx-theme="restaurant"] .pos-checkout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-astryx-theme="restaurant"] .pos-checkout-grid > .pos-checkout-pay {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 45rem) {
+  [data-astryx-theme="restaurant"] .pos-checkout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones and narrow windows: the page title gives way to the actions,
+   the rail shows icons only (labels stay for screen readers), and the POS
+   stacks the catalog above the order. */
+@media (max-width: 40rem) {
+  [data-astryx-theme="restaurant"] .staff-title {
+    display: none;
+  }
+
+  [data-astryx-theme="restaurant"] .staff-window,
+  [data-astryx-theme="restaurant"] .staff-window.is-collapsed {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  [data-astryx-theme="restaurant"] .staff-rail {
+    padding-inline: var(--spacing-1);
+  }
+
+  [data-astryx-theme="restaurant"] .staff-rail-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-astryx-theme="restaurant"] .staff-body {
+    padding: var(--spacing-2);
+  }
+}
+
+@media (max-width: 56rem) {
+  [data-astryx-theme="restaurant"] .staff-body-pos {
+    overflow-y: auto;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-root {
+    height: auto;
+    overflow: visible;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-screen {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  }
+
+  [data-astryx-theme="restaurant"] .pos-catalog,
+  [data-astryx-theme="restaurant"] .pos-grid-scroll {
+    overflow: visible;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-bill {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 28rem;
+  }
+}
+
+/* Narrow screens: a data table keeps readable columns and scrolls inside
+   its own box (Astryx's scroll wrapper) instead of squeezing every column
+   until words break letter by letter. The page itself never scrolls
+   sideways. */
+@media (max-width: 56rem) {
+  [data-astryx-theme="restaurant"] .astryx-table-scroll-wrapper .astryx-table {
+    min-width: 44rem;
+  }
+}
+
+/* Buttons in table rows wrap to a new line rather than cutting their
+   label short. */
+[data-astryx-theme="restaurant"] td .astryx-stack > button {
+  flex-shrink: 0;
+}
+
+/* Dashboard on narrower screens: stat cards wrap two or three to a row,
+   the charts and lists stack. */
+@media (max-width: 75rem) {
+  [data-astryx-theme="restaurant"] .dash-stats {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  }
+
+  [data-astryx-theme="restaurant"] .dash-mid,
+  [data-astryx-theme="restaurant"] .dash-low {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: the top bar wraps, search takes its own full-width row. */
+@media (max-width: 40rem) {
+  [data-astryx-theme="restaurant"] .staff-topbar {
+    flex-wrap: wrap;
+    row-gap: var(--spacing-2);
+  }
+
+  [data-astryx-theme="restaurant"] .staff-search-compact {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* POS stacked (see above): the order sits below the catalog at its
+   natural height instead of shrinking over it. */
+@media (max-width: 56rem) {
+  [data-astryx-theme="restaurant"] .staff-body-pos > *,
+  [data-astryx-theme="restaurant"] .pos-screen {
+    flex: 0 0 auto;
+  }
+}
+
+/* POS on phones: category chips on one row, search on the next. */
+@media (max-width: 40rem) {
+  [data-astryx-theme="restaurant"] .pos-categories {
+    flex-wrap: wrap;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-chip-row {
+    flex: 1 1 100%;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-search {
+    flex: 1 1 100%;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-search-hint {
+    align-self: flex-start;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Type scale: one size and weight per kind of text, on every page and
+   popup. Same kind of text, same look.
+   --------------------------------------------------------------------- */
+[data-astryx-theme="restaurant"] {
+  /* docs/ui-hierarchy.md. Page title in the top bar; popup titles. */
+  --type-page-title: 1.25rem;
+  /* The top bar: restaurant name and page name, 18/600. */
+  --type-header: 1.125rem;
+  /* Section headings: card titles, Current order, Bill summary. */
+  --type-section: 1rem;
+  /* Body: item names, table cells (Astryx --text-body-size matches). */
+  --type-body: 0.875rem;
+  /* Table column headers. */
+  --type-table-header: 0.75rem;
+  /* Prices and amounts in lists, cards and the bill. */
+  --type-price: 1rem;
+  /* Secondary labels and captions: never smaller than this. */
+  --type-caption: 0.8125rem;
+  /* Checkout popup scale. */
+  --type-dialog-title: 1.25rem;
+  --type-heading: 1rem;
+  --type-label: 0.8125rem;
+  --type-helper: 0.75rem;
+  --type-value: 0.875rem;
+  --type-button: 0.9375rem;
+  --type-result: 1.125rem;
+  --type-total: 1.5rem;
+  --type-payable: 2rem;
+}
+
+/* The restaurant name sits beside the page title, one step down. */
+/* Section headings: cards on every page (SectionCard and Card titles). */
+[data-astryx-theme="restaurant"] .staff-body h2 {
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[data-astryx-theme="restaurant"] .staff-body h3 {
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Popup titles match the page title. (dialog[open] outranks the
+   .staff-body rule above: popups sit inside the page body in the DOM.) */
+[data-astryx-theme="restaurant"] dialog[open] h2 {
+  font-size: var(--type-page-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Prices: semibold and the same size on product cards, order lines and
+   the checkout bill. Totals keep their larger emphasis. */
+[data-astryx-theme="restaurant"] .pos-price-row .astryx-text,
+[data-astryx-theme="restaurant"] .pos-line-price,
+[data-astryx-theme="restaurant"] .pos-review-items .pos-row > :last-child,
+[data-astryx-theme="restaurant"]
+  .pos-summary
+  .pos-row:not(.pos-total)
+  > :last-child {
+  font-size: var(--type-price);
+  font-weight: 600;
+}
+
+/* Rail labels: the caption size, the smallest text in the app. */
+[data-astryx-theme="restaurant"] .staff-rail-link {
+  font-size: var(--type-caption);
+}
+
+/* Checkout stacked: Back and Complete payment stay pinned to the bottom
+   of the popup while its content scrolls. On phones they stack, so the
+   full "Complete payment (Enter)" label always shows. */
+@media (max-width: 75rem) {
+  [data-astryx-theme="restaurant"] .pos-checkout-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-block: var(--spacing-2);
+    background-color: var(--color-background-surface);
+  }
+}
+
+@media (max-width: 30rem) {
+  [data-astryx-theme="restaurant"] .pos-checkout-actions {
+    flex-direction: column-reverse;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-checkout-actions > * {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Checkout popup. On a desktop it never scrolls: title, three columns,
+   then a pinned footer. Only the bill items scroll, past eight lines, and
+   the keypad shrinks (or hides) to fit the height that is left.
+   --------------------------------------------------------------------- */
+[data-astryx-theme="restaurant"] .pos-checkout {
+  box-sizing: border-box;
+  font-size: var(--type-value);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-head {
+  padding: var(--spacing-4) var(--spacing-6) 0;
+}
+
+[data-astryx-theme="restaurant"] dialog[open] .pos-checkout-head h2 {
+  font-size: var(--type-dialog-title);
+  font-weight: 600;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-grid {
+  padding: var(--spacing-4) var(--spacing-6);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-col {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-checkout-heading {
+  font-size: var(--type-heading);
+  font-weight: 600;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout label,
+[data-astryx-theme="restaurant"] .pos-checkout .pos-field-label {
+  font-size: var(--type-label);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-helper,
+[data-astryx-theme="restaurant"] .pos-checkout .pos-keypad-hint {
+  font-size: var(--type-helper);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout button {
+  font-size: var(--type-button);
+  font-weight: 600;
+}
+
+/* Bill summary: values at body size; the total is the big number. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-row .astryx-text {
+  font-size: var(--type-value);
+  font-weight: 400;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-row.pos-total .astryx-text {
+  font-size: var(--type-total);
+  font-weight: 700;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-review-items {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-review-items.is-scrollable {
+  overflow-y: auto;
+}
+
+/* Payable amount card. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-total {
+  flex: 0 0 auto;
+  padding: var(--spacing-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-total-label {
+  font-size: var(--type-label);
+  color: var(--color-text-secondary);
+}
+
+/* Split payment needs the room: the card becomes one line. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-total.is-compact {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--spacing-2);
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  .pos-pay-total.is-compact
+  .pos-payable {
+  font-size: var(--type-total);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-payable {
+  font-size: var(--type-payable);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-confirm);
+}
+
+/* Method choices on the left, Split payment on the right of one row. */
+[data-astryx-theme="restaurant"] .pos-method-row {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-method-row .pos-method-choices {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-method-row .pos-method-split-note {
+  flex: 1 1 auto;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
+  flex: 0 0 auto;
+  width: auto;
+  margin-left: auto;
+  padding-inline: var(--spacing-3);
+}
+
+/* The table choice: a grid of table-name buttons under each floor name. */
+[data-astryx-theme="restaurant"] .pos-table-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+}
+
+/* "No table" comes first, on its own row. */
+[data-astryx-theme="restaurant"] .pos-table-choices.has-none > :first-child {
+  grid-column: 1 / -1;
+}
+
+/* Payment details between the method row and the keypad. Split payment
+   with UPI is the tallest case; on a short screen this region (not the
+   popup) scrolls, so the footer stays put. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-details {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-details:empty {
+  display: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-split-methods {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+[data-astryx-theme="restaurant"] .pos-split-row > .astryx-stack > :last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-upi-fields > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Keypad: fills what is left of the payment column. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-keypad-area,
+[data-astryx-theme="restaurant"] .pos-checkout .pos-keypad-space {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-keypad {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: repeat(4, minmax(2.25rem, 1fr));
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-keypad button {
+  height: 100%;
+  min-height: 0;
+  font-size: var(--type-result);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pending-upi {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Result line: change in green, a shortfall in red, both with words. */
+[data-astryx-theme="restaurant"] .pos-checkout .pos-pay-result {
+  flex: 0 0 auto;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  .pos-row.pos-result-change
+  .astryx-text {
+  font-size: var(--type-result);
+  font-weight: 600;
+  color: var(--color-confirm);
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  .pos-row.pos-result-short
+  .astryx-text {
+  font-size: var(--type-result);
+  font-weight: 600;
+  color: var(--color-text-error);
+}
+
+/* Footer: Back on the left; the reason and Complete payment on the right. */
+[data-astryx-theme="restaurant"] .pos-checkout-footer {
+  box-sizing: border-box;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-top: var(--border-width) solid var(--color-border);
+  background-color: var(--color-background-surface);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-footer button {
+  height: 3.25rem;
+  min-height: 3.25rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-footer .pos-complete {
+  min-width: 16rem;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout-complete {
+  min-width: 0;
+}
+
+[data-astryx-theme="restaurant"] .pos-block-reason {
+  font-size: var(--type-label);
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+@media (min-width: 75rem) {
+  [data-astryx-theme="restaurant"] dialog[open] > div:has(> .pos-checkout) {
+    overflow: hidden;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-checkout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: min(92dvh, 820px);
+  }
+
+  [data-astryx-theme="restaurant"] .pos-checkout-grid {
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-checkout-col {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Totals sit at the foot of the bill summary. */
+  [data-astryx-theme="restaurant"] .pos-checkout-summary .pos-summary {
+    margin-top: auto;
+  }
+}
+
+/* Table headers: 12/600 on every staff table (docs/ui-hierarchy.md). */
+[data-astryx-theme="restaurant"] .staff-body th {
+  font-size: var(--type-table-header);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Section tabs: one equal width each. The current tab uses the same tint
+   and bar as the selected sidebar item (Reports, Inventory, Menu, …). */
+[data-astryx-theme="restaurant"] .nav-tabs {
+  gap: var(--spacing-1);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+[data-astryx-theme="restaurant"] .nav-tabs .nav-tab:not(#\#):not(#\#):not(#\#) {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 9rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  margin-bottom: calc(var(--border-width) * -1);
+  padding-inline: var(--spacing-3);
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-element) var(--radius-element) 0 0;
+  background-color: transparent;
+  box-shadow: inset 0 -0.125rem 0 transparent;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: none;
+}
+
+[data-astryx-theme="restaurant"]
+  .nav-tabs
+  .nav-tab:hover:not(#\#):not(#\#):not(#\#) {
+  background-color: var(--color-background-muted);
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"]
+  .nav-tabs
+  .nav-tab[aria-current="page"]:not(#\#):not(#\#):not(#\#),
+[data-astryx-theme="restaurant"]
+  .nav-tabs
+  .nav-tab[aria-checked="true"]:not(#\#):not(#\#):not(#\#) {
+  background-color: var(--color-accent-tint);
+  box-shadow: inset 0 -0.125rem 0 var(--color-accent-strong);
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+/* Tables: the floor and request tabs share a line with Manage tables. */
+[data-astryx-theme="restaurant"] .tables-hub-tabs {
+  flex: 1 1 auto;
+}
+
+/* Table tile: the name leads (18/700); details stay muted. */
+[data-astryx-theme="restaurant"] .pos-tile .pos-tile-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Reports: the four filters share the row in equal widths. Run report
+   keeps its own width. */
+[data-astryx-theme="restaurant"]
+  .report-toolbar
+  > :not(button):not(#\#):not(#\#):not(#\#) {
+  flex: 1 1 0;
+  min-width: 11rem;
+  width: auto;
+}
+
+[data-astryx-theme="restaurant"]
+  .report-toolbar
+  > button:not(#\#):not(#\#):not(#\#) {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: auto;
+}
+
+/* The selected floor: a tint and bold text, not a second filled button
+   beside the card's one primary action. */
+[data-astryx-theme="restaurant"] .floor-pick[aria-current="true"] {
+  border-color: var(--color-accent-strong);
+  background-color: var(--color-accent-tint);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   Field sizes on admin pages. A field is only as wide as what goes in it:
+   text 360px, select 280px, date 180px, number 160px, text area 480px,
+   all 40px tall. Nothing is wider than 480px. Forms lay fields out with
+   FormGrid (src/components/staff/form-grid.tsx).
+   --------------------------------------------------------------------- */
+[data-astryx-theme="restaurant"] {
+  --field-height: 2.5rem;
+  --field-text-max: 22.5rem;
+  --field-select-max: 17.5rem;
+  --field-date-max: 11.25rem;
+  --field-number-max: 10rem;
+  --field-textarea-max: 30rem;
+}
+
+[data-astryx-theme="restaurant"] .staff-body-admin .astryx-text-input,
+[data-astryx-theme="restaurant"] .staff-body-admin .astryx-typeahead {
+  max-width: var(--field-text-max);
+  min-height: var(--field-height);
+}
+
+/* The audit amount hint sits under the field. The field is wide enough
+   for that sentence, not the short number width. */
+[data-astryx-theme="restaurant"] .audit-amount {
+  flex: 0 0 auto;
+  width: 18rem;
+  max-width: 100%;
+}
+
+[data-astryx-theme="restaurant"]
+  .staff-body-admin
+  .audit-amount
+  .astryx-text-input:not(#\#):not(#\#):not(#\#) {
+  width: 100%;
+  max-width: none;
+}
+
+[data-astryx-theme="restaurant"]
+  .staff-body-admin
+  .astryx-text-input:has(
+    input[inputmode="numeric"],
+    input[inputmode="decimal"]
+  ) {
+  max-width: var(--field-number-max);
+}
+
+[data-astryx-theme="restaurant"] .staff-body-admin .astryx-selector {
+  max-width: var(--field-select-max);
+  min-height: var(--field-height);
+}
+
+[data-astryx-theme="restaurant"] .staff-body-admin .astryx-date-input {
+  max-width: var(--field-date-max);
+}
+
+[data-astryx-theme="restaurant"] .staff-body-admin .astryx-text-area {
+  max-width: var(--field-textarea-max);
+}
+
+[data-astryx-theme="restaurant"]
+  .staff-body-admin
+  :is(.astryx-text-input, .astryx-selector, .astryx-date-input)
+  :is(input, button) {
+  min-height: 0;
+}
+
+/* The POS app's own logo: a blue tile, like its Windows icon. */
+.pos-app-logo {
+  display: block;
+  flex: none;
+  border-radius: 22%;
+}

@@ -1,0 +1,4 @@
+Noto Sans Tamil (Regular + Bold) is licensed under the SIL Open Font License, Version 1.1.
+See https://scripts.sil.org/OFL
+Bundled for offline ESC/POS Tamil raster rendering and UI input fallbacks —
+never downloaded at print time.

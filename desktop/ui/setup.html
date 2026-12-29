@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annamithra POS · Set up</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f5f7;
+        color: #1c1c1c;
+      }
+      main {
+        min-height: 100%;
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      form {
+        width: min(720px, 100%);
+        display: grid;
+        gap: 12px;
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      img {
+        border-radius: 22%;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      p {
+        margin: 0;
+        color: #5e6468;
+      }
+      label {
+        font-weight: 600;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 14rem;
+        padding: 10px;
+        font:
+          0.875rem / 1.4 Consolas,
+          "Cascadia Mono",
+          monospace;
+        color: inherit;
+        background: #ffffff;
+        border: 1px solid #8a9096;
+        border-radius: 6px;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid #1c1c1c;
+        background: #ffffff;
+        color: #1c1c1c;
+        cursor: pointer;
+      }
+      button[type="submit"] {
+        background: #1c1c1c;
+        color: #ffffff;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: progress;
+      }
+      button:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #1d5fd6;
+        outline-offset: 2px;
+      }
+      .notice {
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border-left: 4px solid #b3261e;
+        background: #fdecea;
+        color: #1c1c1c;
+      }
+      .notice[hidden],
+      #status:empty {
+        display: none;
+      }
+      .notice strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font:
+          0.8125rem / 1.4 Consolas,
+          "Cascadia Mono",
+          monospace;
+      }
+      details {
+        color: #5e6468;
+        font-size: 0.875rem;
+      }
+      code {
+        font-family: Consolas, "Cascadia Mono", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <form id="setup" novalidate>
+        <div class="title">
+          <img src="pos-logo.png" alt="" width="48" height="48" />
+          <h1>Set up Annamithra POS</h1>
+        </div>
+        <p>
+          This PC has no usable POS settings yet. Paste the contents of the POS
+          <code>.env</code> file (the same keys as the web app), or choose the
+          file. It is checked, then saved only on this PC<span
+            id="target"
+          ></span
+          >.
+        </p>
+
+        <section id="found" class="notice" hidden aria-labelledby="found-title">
+          <strong id="found-title"
+            >Error: the settings file on this PC is not usable</strong
+          >
+          <pre id="found-text"></pre>
+        </section>
+
+        <label for="env">Settings (.env)</label>
+        <textarea
+          id="env"
+          autofocus
+          name="env"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          aria-describedby="help"
+          required
+        ></textarea>
+        <p id="help">
+          Problems are listed by key name only; values are never shown or
+          logged.
+        </p>
+
+        <input id="file" type="file" hidden />
+        <div class="actions">
+          <button type="button" id="choose">Choose .env file</button>
+          <button type="submit" id="save">Save and start</button>
+        </div>
+
+        <p id="status" role="status" aria-live="polite"></p>
+        <section
+          id="error"
+          class="notice"
+          hidden
+          role="alert"
+          aria-labelledby="error-title"
+        >
+          <strong id="error-title">Error: not saved</strong>
+          <pre id="error-text"></pre>
+        </section>
+
+        <details id="paths" hidden>
+          <summary>Where the POS looked for settings</summary>
+          <pre id="paths-text"></pre>
+        </details>
+      </form>
+    </main>
+    <script>
+      (function () {
+        const tauri = window.__TAURI__;
+        const form = document.getElementById("setup");
+        const env = document.getElementById("env");
+        const file = document.getElementById("file");
+        const choose = document.getElementById("choose");
+        const save = document.getElementById("save");
+        const status = document.getElementById("status");
+        const error = document.getElementById("error");
+        const errorText = document.getElementById("error-text");
+
+        function showError(message) {
+          errorText.textContent = message;
+          error.hidden = false;
+        }
+
+        function setBusy(busy) {
+          save.disabled = busy;
+          choose.disabled = busy;
+          env.readOnly = busy;
+          form.setAttribute("aria-busy", busy ? "true" : "false");
+        }
+
+        if (!tauri) {
+          showError("This screen only works inside the Annamithra POS app.");
+          setBusy(true);
+          return;
+        }
+
+        tauri.core
+          .invoke("desktop_status")
+          .then(function (info) {
+            if (info.phase !== "setup") {
+              location.replace("index.html");
+              return;
+            }
+            if (info.savePath) {
+              document.getElementById("target").textContent =
+                " in " + info.savePath;
+            }
+            if (info.problems) {
+              document.getElementById("found-text").textContent = info.problems;
+              document.getElementById("found").hidden = false;
+            }
+            if (info.checked && info.checked.length) {
+              document.getElementById("paths-text").textContent =
+                info.checked.join("\n");
+              document.getElementById("paths").hidden = false;
+            }
+          })
+          .catch(function () {});
+
+        env.focus();
+
+        choose.addEventListener("click", function () {
+          file.value = "";
+          file.click();
+        });
+
+        file.addEventListener("change", function () {
+          const picked = file.files && file.files[0];
+          if (!picked) return;
+          // readAsText honours a UTF-16 BOM (Notepad's "Unicode");
+          // Blob.text() would always decode as UTF-8.
+          const reader = new FileReader();
+          reader.onload = function () {
+            env.value = String(reader.result || "");
+            error.hidden = true;
+            status.textContent =
+              "Loaded " + picked.name + ". Check it, then save.";
+            save.focus();
+          };
+          reader.onerror = function () {
+            showError("That file could not be read.");
+          };
+          reader.readAsText(picked);
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          error.hidden = true;
+          if (!env.value.trim()) {
+            showError("Paste the settings or choose the .env file first.");
+            env.focus();
+            return;
+          }
+          setBusy(true);
+          status.textContent =
+            "Checking and starting the POS. This can take up to a minute.";
+          tauri.core.invoke("save_env", { contents: env.value }).then(
+            function () {
+              status.textContent = "Saved. Opening the till.";
+            },
+            function (message) {
+              setBusy(false);
+              status.textContent = "";
+              showError(String(message));
+              env.focus();
+            },
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>

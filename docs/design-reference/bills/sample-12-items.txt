@@ -1,0 +1,27 @@
+                   ANNAMITHRA                   
+        123 Coffee Lane, Roasters Dist.         
+              GST-33AABCU9603R1ZX               
+------------------------------------------------
+Name: 
+------------------------------------------------
+Date: 15/07/26                       Dine In: 04
+Time: 07:32 PM                         Bill No.:
+Cashier: Owner                 TC/2026-27/000099
+Token No.: 99
+------------------------------------------------
+Item                   Qty.     Price     Amount
+Regular Tea               1     20.00      20.00
+Chicken Puff              1     30.00      30.00
+Chocolate Cake            1     55.00      55.00
+Red Velvet Cake           1     90.00      90.00
+Filter Coffee             1     45.00      45.00
+Americano                 1    150.00     150.00
+Cappuccino                1    120.00     120.00
+------------------------------------------------
+Total Qty: 7                    Sub Total 510.00
+SGST + CGST (5%)                           25.50
+Grand Total                           Rs. 535.50
+------------------------------------------------
+                 Payment: Cash                  
+            Thank You, Visit Again.             
+         Powered by The Plot Infotech

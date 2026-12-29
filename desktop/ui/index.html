@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annamithra POS</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f5f7;
+        color: #1c1c1c;
+      }
+      main {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+      }
+      img {
+        border-radius: 22%;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.25rem;
+      }
+      p {
+        margin: 0;
+        color: #5e6468;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <img src="pos-logo.png" alt="" width="72" height="72" />
+        <h1>Annamithra POS</h1>
+        <p role="status">Starting the counter…</p>
+      </div>
+    </main>
+    <script>
+      // The shell decides at launch whether a usable settings file exists.
+      // Without one it waits on the first-run screen instead of failing.
+      (function () {
+        const tauri = window.__TAURI__;
+        if (!tauri) return;
+        function check() {
+          tauri.core
+            .invoke("desktop_status")
+            .then(function (status) {
+              if (status.phase === "setup") {
+                location.replace("setup.html");
+              } else if (status.phase === "starting") {
+                setTimeout(check, 1000);
+              }
+            })
+            .catch(function () {});
+        }
+        check();
+      })();
+    </script>
+  </body>
+</html>

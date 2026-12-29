@@ -1,0 +1,41 @@
+.pos-print-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .bulk-print,
+  .bulk-print *,
+  .pos-print-root,
+  .pos-print-root * {
+    visibility: visible;
+  }
+
+  .bulk-print .bulk-no-print,
+  .bulk-print .bulk-no-print * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .bulk-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .pos-print-root {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+}

@@ -1,0 +1,126 @@
+name: release
+
+# Builds a DRAFT desktop release (docs/desktop-updates.md). Only version tags
+# vX.Y.Z start it; pushes to main and the pre-* restore tags never do. The
+# draft goes to the public releases repository; publishing it there is what
+# makes tills offer it.
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      TAG: ${{ github.ref_name }}
+      RELEASES_REPO: ${{ vars.RELEASES_REPO }}
+      UPDATER_ENDPOINT: ${{ vars.UPDATER_ENDPOINT }}
+      TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+      # Public build-time settings only. Server secrets (DATABASE_URL, Neon
+      # Auth admin, storage keys…) are never given to this workflow: each till
+      # keeps its own .env, and scripts/desktop/release-config.mjs refuses to
+      # run if one is present.
+      NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+      NEXT_PUBLIC_NEON_DATA_API_URL: ${{ vars.NEXT_PUBLIC_NEON_DATA_API_URL }}
+      NEXT_PUBLIC_NEON_REALTIME_URL: ${{ vars.NEXT_PUBLIC_NEON_REALTIME_URL }}
+      NEXT_PUBLIC_NEON_STORAGE_URL: ${{ vars.NEXT_PUBLIC_NEON_STORAGE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history and tags: the tag's message holds the notes, and the
+          # tagged commit must be on main.
+          fetch-depth: 0
+
+      - name: Tag is a release of main
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$TAG is not vX.Y.Z"; exit 1; }
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$TAG is not on main"; exit 1; }
+
+      - name: Secrets are present
+        shell: bash
+        env:
+          HAS_SIGNING_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+          HAS_RELEASES_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN != '' }}
+        run: |
+          missing=()
+          [[ "$HAS_SIGNING_KEY" == "true" ]] || missing+=(TAURI_SIGNING_PRIVATE_KEY)
+          [[ "$HAS_RELEASES_TOKEN" == "true" ]] || missing+=(RELEASES_REPO_TOKEN)
+          [[ -n "$RELEASES_REPO" ]] || missing+=("RELEASES_REPO (variable)")
+          if (( ${#missing[@]} )); then echo "::error::Missing: ${missing[*]}"; exit 1; fi
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Versions match the tag
+        run: node scripts/desktop/check-version.mjs ${{ github.ref_name }}
+
+      - name: Updater config (fails on a missing public variable)
+        run: node scripts/desktop/release-config.mjs
+
+      - name: Release notes and target repository
+        id: notes
+        shell: bash
+        run: |
+          node scripts/desktop/release-notes.mjs "$TAG" release-body.md | tee -a "$GITHUB_OUTPUT"
+          { echo "body<<EOF_RELEASE_NOTES"; cat release-body.md; echo "EOF_RELEASE_NOTES"; } >> "$GITHUB_OUTPUT"
+          echo "owner=${RELEASES_REPO%%/*}" >> "$GITHUB_OUTPUT"
+          echo "name=${RELEASES_REPO#*/}" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Shell tests
+        working-directory: src-tauri
+        shell: bash
+        run: mkdir -p resources/server && cargo test --quiet
+
+      - name: Build, sign and upload the draft
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          owner: ${{ steps.notes.outputs.owner }}
+          repo: ${{ steps.notes.outputs.name }}
+          # The tag is created in the releases repo, on its main, when you
+          # press Publish.
+          releaseCommitish: main
+          tagName: ${{ github.ref_name }}
+          releaseName: Annamithra POS ${{ github.ref_name }}
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: true
+          prerelease: false
+          updaterJsonPreferNsis: true
+          tauriScript: pnpm tauri
+          args: --config src-tauri/tauri.release.generated.conf.json
+
+      - name: Add requiredSchema and mandatory to latest.json
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN }}
+        run: |
+          mkdir -p manifest
+          gh release download "$TAG" --repo "$RELEASES_REPO" --pattern latest.json --dir manifest
+          node scripts/desktop/patch-latest-json.mjs manifest/latest.json "$TAG" "$RELEASES_REPO" "${{ steps.notes.outputs.mandatory }}"
+          gh release upload "$TAG" manifest/latest.json --repo "$RELEASES_REPO" --clobber

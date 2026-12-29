@@ -1,0 +1,76 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.next-captain/
+/.next-theme/
+/.next-verify/
+/.next-neon/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# signing keys and local installers (release artifacts come from GitHub Actions)
+*.key
+*.exe
+*.msi
+*.log
+
+# signing keys and local installers (release artifacts come from GitHub Actions)
+*.key
+*.exe
+*.msi
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# tests
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# local agent state
+.serena/
+
+# vercel
+.vercel
+
+# Tauri desktop shell (do not commit built .exe / Node sidecar / staged server)
+/src-tauri/target/
+/src-tauri/binaries/
+/src-tauri/resources/server/
+/desktop/staging/
+/backups/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+.neon
+/src-tauri/tauri.release.generated.conf.json

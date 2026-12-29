@@ -1,0 +1,39 @@
+.pos-print-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  /* The app shell is a full-height, scroll-locked frame on screen. In print
+     the page must be only as tall as the bill. */
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white;
+  }
+
+  body > :not(.pos-print-root) {
+    display: none !important;
+  }
+
+  .pos-print-root {
+    position: static;
+    width: 80mm;
+    max-width: 80mm;
+    height: auto;
+    overflow: visible;
+  }
+}

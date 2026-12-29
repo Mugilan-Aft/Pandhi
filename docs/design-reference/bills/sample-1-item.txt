@@ -1,0 +1,21 @@
+                   ANNAMITHRA                   
+                 1 Fixture Lane                 
+              GST-33AABCU9603R1ZX               
+------------------------------------------------
+Name: 
+------------------------------------------------
+Date: 05/12/26                       Dine In: T1
+Time: 03:30 PM                         Bill No.:
+Cashier: Owner                 TC/2026-27/000023
+Token No.: 23
+------------------------------------------------
+Item                   Qty.     Price     Amount
+Chicken Biryani           1    150.00     150.00
+------------------------------------------------
+Total Qty: 1                    Sub Total 150.00
+SGST + CGST (5%)                            7.50
+Grand Total                           Rs. 157.50
+------------------------------------------------
+                 Payment: Cash                  
+            Thank You, Visit Again.             
+         Powered by The Plot Infotech

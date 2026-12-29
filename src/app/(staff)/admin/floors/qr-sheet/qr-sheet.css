@@ -1,0 +1,108 @@
+/* Table QR codes: A4 pages of 3 x 4 cards. Sizes are physical (mm) so
+   the printed cards come out the same on every printer. */
+
+.qr-print-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.qr-sheet-page {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4mm;
+  width: 190mm;
+  height: 273mm;
+  box-sizing: border-box;
+}
+
+.qr-sheet-preview .qr-sheet-page {
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-surface);
+}
+
+.qr-card {
+  justify-content: center;
+  border: 0.3mm dashed var(--color-text-secondary);
+  border-radius: var(--radius-container);
+  padding: 3mm;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.qr-card-logo {
+  width: 8mm;
+  height: 8mm;
+  object-fit: contain;
+}
+
+.qr-card-restaurant {
+  font-size: var(--font-size-sm);
+}
+
+.qr-card-table {
+  font-size: var(--font-size-xl);
+  margin: 0;
+}
+
+.qr-card-room {
+  font-size: var(--font-size-sm);
+}
+
+.qr-card-code {
+  width: 38mm;
+  height: 38mm;
+}
+
+.qr-card-hint {
+  font-size: var(--font-size-xs);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    /* The theme paints the page grey; paper is white. */
+    background: white !important;
+  }
+
+  body > :not(.qr-print-root) {
+    display: none !important;
+  }
+
+  .qr-print-root {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    color: black;
+    background: white;
+  }
+
+  .qr-print-root .qr-sheet-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .qr-print-root .qr-sheet-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .qr-card {
+    border-color: black;
+  }
+}

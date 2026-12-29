@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+      E2E_ENV: ${{ secrets.E2E_ENV }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: pnpm audit --audit-level=high
+
+      - name: Lint and format check
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests (Vitest)
+        run: pnpm test
+
+      # pgTAP runs on a throwaway Neon branch (scripts/db-test.mjs). Needs the
+      # NEON_API_KEY secret and the NEON_PROJECT_ID variable; skipped without.
+      - name: Database tests (pgTAP on a Neon branch)
+        if: ${{ env.NEON_API_KEY != '' }}
+        run: |
+          npm install --global neon@latest
+          node scripts/db-test.mjs
+
+      # The e2e specs need a seeded Neon test branch; store its settings
+      # (the contents of .env.e2e) in the E2E_ENV secret. Without it they skip.
+      - name: Write e2e branch settings
+        if: ${{ env.E2E_ENV != '' }}
+        run: echo "$E2E_ENV" > .env.e2e
+
+      - name: Build Next.js app
+        run: node e2e/with-test-env.mjs pnpm build
+
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E tests (Playwright)
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

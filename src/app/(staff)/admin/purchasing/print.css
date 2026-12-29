@@ -1,0 +1,28 @@
+.po-print-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body > :not(.po-print-root) {
+    display: none !important;
+  }
+
+  .po-print-root {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    color: canvastext;
+    background: canvas;
+  }
+}

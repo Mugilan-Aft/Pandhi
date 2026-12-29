@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Least privilege for the Annamithra POS shell. Only the bundled local pages (index.html, setup.html) in the main window get IPC, and only the two first-run commands. The till itself loads from http://127.0.0.1, a remote origin with no capability. The Node sidecar is spawned from Rust, which needs no shell permission here.",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-desktop-status", "allow-save-env"]
+}
