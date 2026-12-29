@@ -382,8 +382,8 @@ export function Register({
   // a type without its own price list uses the base prices.
   const orderType =
     requestedOrderType === "dine_in" ||
-    requestedOrderType === "takeaway" ||
-    enabledOrderTypes.includes(requestedOrderType)
+      requestedOrderType === "takeaway" ||
+      enabledOrderTypes.includes(requestedOrderType)
       ? requestedOrderType
       : (enabledOrderTypes[0] ?? requestedOrderType);
   const nonAcRoomIds = new Set(
@@ -447,7 +447,6 @@ export function Register({
     billIds: string[];
   } | null>(null);
   const [settlingBill, setSettlingBill] = useState<SettlingBill | null>(null);
-  const [shiftAlertOpen, setShiftAlertOpen] = useState(false);
   // A printed bill being revised before payment, same number and token:
   // its items are in the cart until the revision is saved or cancelled.
   const [editing, setEditing] = useState<{
@@ -550,7 +549,7 @@ export function Register({
   const highlightedId =
     search.trim().length > 0
       ? (visible.find((item) => item.available && item.variants.length > 0)
-          ?.id ?? null)
+        ?.id ?? null)
       : null;
   const [flash, setFlash] = useState<{ itemId: string; nonce: number } | null>(
     null,
@@ -610,24 +609,24 @@ export function Register({
     isOffline: false,
     linesCount: lines.length,
     paymentsCount: 0,
-    openCheckout: () => {},
-    settleOpenBill: () => {},
-    proceed: () => {},
-    confirm: () => {},
-    sendRequest: () => {},
-    pay: () => {},
-    startCash: () => {},
-    newTab: () => {},
-    closeTab: () => {},
+    openCheckout: () => { },
+    settleOpenBill: () => { },
+    proceed: () => { },
+    confirm: () => { },
+    sendRequest: () => { },
+    pay: () => { },
+    startCash: () => { },
+    newTab: () => { },
+    closeTab: () => { },
     switchTabNumber: (position: number) => {
       void position;
     },
-    newOrder: () => {},
-    reprint: () => {},
+    newOrder: () => { },
+    reprint: () => { },
     chooseItem: (item: RegisterItem) => {
       void item;
     },
-    clearSearch: () => {},
+    clearSearch: () => { },
     hasSearchText: false,
   });
   latest.current.visible = visible;
@@ -1225,10 +1224,6 @@ export function Register({
   }
 
   function openCheckout() {
-    if (!hasOpenShift) {
-      setShiftAlertOpen(true);
-      return;
-    }
     if (editing) {
       setMessage("Save the changes or cancel the edit first.");
       return;
@@ -1308,12 +1303,12 @@ export function Register({
       current.map((row, rowIndex) =>
         rowIndex === index
           ? {
-              ...emptyPayRow(
-                method,
-                method === "upi" ? defaultUpiChannelId : null,
-              ),
-              amount: row.amount,
-            }
+            ...emptyPayRow(
+              method,
+              method === "upi" ? defaultUpiChannelId : null,
+            ),
+            amount: row.amount,
+          }
           : row,
       ),
     );
@@ -1693,14 +1688,14 @@ export function Register({
       totalPaise: first.totalPaise,
       lines: isOnlyBill
         ? lines.map((line, index) => ({
-            key: line.key,
-            itemName: quotedItems[index]?.item_name || line.itemName,
-            variantName: quotedItems[index]?.variant_name || line.variantName,
-            qty: line.qty,
-            note: line.note,
-            preTaxPaise: quotedItems[index]?.pre_tax_paise ?? 0,
-            imageUrl: line.imageUrl,
-          }))
+          key: line.key,
+          itemName: quotedItems[index]?.item_name || line.itemName,
+          variantName: quotedItems[index]?.variant_name || line.variantName,
+          qty: line.qty,
+          note: line.note,
+          preTaxPaise: quotedItems[index]?.pre_tax_paise ?? 0,
+          imageUrl: line.imageUrl,
+        }))
         : [],
     });
     if (!isOnlyBill) {
@@ -2213,10 +2208,10 @@ export function Register({
       const outcome =
         settled.bill && typeof settled.bill === "object"
           ? (settled.bill as {
-              status?: string;
-              bill_no?: string;
-              payments?: OpenPayment[];
-            })
+            status?: string;
+            bill_no?: string;
+            payments?: OpenPayment[];
+          })
           : null;
       if (outcome?.status === "open") {
         waiting.push({
@@ -2342,6 +2337,7 @@ export function Register({
   const canPay =
     !busy &&
     !isOffline &&
+    hasOpenShift &&
     (savedBillPayable || (!showingSaved && lines.length > 0));
   const canProceed = canPay && Boolean(quote) && !quoteLoading;
   latest.current.canPay = canPay;
@@ -2611,7 +2607,7 @@ export function Register({
   const beginSettlement = useCallback(
     (bill: RegisterOpenBill): boolean => {
       if (!hasOpenShift) {
-        setShiftAlertOpen(true);
+        setMessage("Open a shift before settling.");
         return false;
       }
       setSettlingBill({
@@ -2803,13 +2799,14 @@ export function Register({
         <Banner
           status="warning"
           title="Open a shift before settling."
+          className="pos-shift-banner"
           collapsible={false}
           endContent={
             <Button
               label="Open shift"
               as={Link}
               href="/shifts"
-              variant="secondary"
+              variant="primary"
               size="sm"
             />
           }
@@ -2838,9 +2835,9 @@ export function Register({
           onToggleDensity={
             menu
               ? () =>
-                  menu.setDensity(
-                    menu.density === "photo" ? "compact" : "photo",
-                  )
+                menu.setDensity(
+                  menu.density === "photo" ? "compact" : "photo",
+                )
               : null
           }
           priceLabel={(item) =>
@@ -2926,40 +2923,6 @@ export function Register({
           />
         )}
       </HStack>
-      <AppDialog
-        isOpen={shiftAlertOpen}
-        onOpenChange={setShiftAlertOpen}
-        title="Open a shift first"
-        bodyLabel="Open shift required"
-        footer={
-          <HStack gap={2} justify="end">
-            <Button
-              label="Cancel"
-              variant="secondary"
-              onClick={() => setShiftAlertOpen(false)}
-            />
-            <Button
-              label="Open shift"
-              as={Link}
-              href="/shifts"
-              variant="primary"
-              onClick={() => setShiftAlertOpen(false)}
-            />
-          </HStack>
-        }
-      >
-        <VStack gap={3}>
-          <Banner
-            status="warning"
-            title="Open a cashier shift before making a bill."
-            collapsible={false}
-          />
-          <Text type="body">
-            Start a shift on this terminal first, then return to complete and
-            settle your orders.
-          </Text>
-        </VStack>
-      </AppDialog>
       <AppDialog
         isOpen={guestOpen}
         onOpenChange={setGuestOpen}
@@ -3179,11 +3142,10 @@ export function Register({
           }
         }}
         title="Close the other orders?"
-        description={`${
-          closingOthersOf
-            ? otherTabsWithItems(tabsView, closingOthersOf).length
-            : 0
-        } of them still have items. They will be removed from this computer. Nothing is billed.`}
+        description={`${closingOthersOf
+          ? otherTabsWithItems(tabsView, closingOthersOf).length
+          : 0
+          } of them still have items. They will be removed from this computer. Nothing is billed.`}
         actionLabel="Close others"
         onAction={() => {
           if (closingOthersOf) {
@@ -3298,7 +3260,7 @@ export function Register({
                           </Text>
                           <Text hasTabularNumbers>
                             {priced?.pre_tax_paise !== undefined &&
-                            !quoteLoading
+                              !quoteLoading
                               ? formatRupees(priced.pre_tax_paise)
                               : "…"}
                           </Text>
@@ -3334,30 +3296,30 @@ export function Register({
                 {settlingBill
                   ? null
                   : askedDiscounts.map(({ rule, state }) => (
-                      <HStack
-                        key={rule.id}
-                        gap={2}
-                        vAlign="center"
-                        hAlign="between"
-                        width="100%"
-                        className="pos-row"
-                        aria-live="polite"
-                      >
-                        <Text>
-                          {rule.name}: {requestNote[state]}
-                        </Text>
-                        {state === "approved" ? (
-                          <Button
-                            label={`Add ${rule.name}`}
-                            variant="primary"
-                            size="sm"
-                            onClick={() => toggleDiscount(rule)}
-                          >
-                            Add
-                          </Button>
-                        ) : null}
-                      </HStack>
-                    ))}
+                    <HStack
+                      key={rule.id}
+                      gap={2}
+                      vAlign="center"
+                      hAlign="between"
+                      width="100%"
+                      className="pos-row"
+                      aria-live="polite"
+                    >
+                      <Text>
+                        {rule.name}: {requestNote[state]}
+                      </Text>
+                      {state === "approved" ? (
+                        <Button
+                          label={`Add ${rule.name}`}
+                          variant="primary"
+                          size="sm"
+                          onClick={() => toggleDiscount(rule)}
+                        >
+                          Add
+                        </Button>
+                      ) : null}
+                    </HStack>
+                  ))}
                 {settlingBill ? (
                   <HStack
                     hAlign="between"
@@ -3480,13 +3442,12 @@ export function Register({
                               table.status === "free" ||
                               table.status === "reserved";
                             return {
-                              label: `${table.name} · ${room.name}, ${
-                                selectable
-                                  ? table.status === "reserved"
-                                    ? "Reserved"
-                                    : "Free"
-                                  : "In use"
-                              }`,
+                              label: `${table.name} · ${room.name}, ${selectable
+                                ? table.status === "reserved"
+                                  ? "Reserved"
+                                  : "Free"
+                                : "In use"
+                                }`,
                               disabled: !selectable,
                             };
                           },
@@ -3948,8 +3909,8 @@ export function Register({
                     </HStack>
                   ) : null}
                   {payments.length === 2 &&
-                  remainder !== null &&
-                  remainder > 0 ? (
+                    remainder !== null &&
+                    remainder > 0 ? (
                     <HStack hAlign="between" width="100%" className="pos-row">
                       <Text>Remaining</Text>
                       <Text hasTabularNumbers>{formatPaise(remainder)}</Text>
@@ -3991,9 +3952,9 @@ export function Register({
                   />
                 ) : null}
                 {settlingBill &&
-                !openBill &&
-                settlingBill.bills.length === 1 &&
-                settlingBill.print !== "checking" ? (
+                  !openBill &&
+                  settlingBill.bills.length === 1 &&
+                  settlingBill.print !== "checking" ? (
                   <Button
                     label={
                       (settlingBill.bills[0]?.revisionNo ?? 1) > 1
@@ -4077,19 +4038,19 @@ export function Register({
 
       {receipts.length > 0
         ? createPortal(
-            <VStack className="pos-print-root" gap={2}>
-              {receipts.map((bill) => (
-                <PrintBill
-                  key={bill.billId}
-                  receipt={bill}
-                  cashTender={receipts.length === 1 ? tillCash : null}
-                  isProvisional={!receiptOpen}
-                  isPrinting
-                />
-              ))}
-            </VStack>,
-            document.body,
-          )
+          <VStack className="pos-print-root" gap={2}>
+            {receipts.map((bill) => (
+              <PrintBill
+                key={bill.billId}
+                receipt={bill}
+                cashTender={receipts.length === 1 ? tillCash : null}
+                isProvisional={!receiptOpen}
+                isPrinting
+              />
+            ))}
+          </VStack>,
+          document.body,
+        )
         : null}
       {receipts[0] && receiptOpen ? (
         <AppDialog

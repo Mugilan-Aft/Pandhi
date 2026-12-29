@@ -107,10 +107,11 @@ export function MenuItemCard({
       className={classes}
       width="100%"
       data-catalog-index={index}
+      data-selected={qty > 0 ? "true" : undefined}
       data-highlighted={isHighlighted ? "true" : undefined}
       onClick={onAdd}
     >
-      <VStack gap={1} width="100%" hAlign="center" className="pos-card-body">
+      <VStack gap={2} width="100%" hAlign="start" className="pos-card-body">
         {flash}
         <HStack width="100%" hAlign="center" className="pos-photo">
           {low && available ? (
@@ -121,7 +122,7 @@ export function MenuItemCard({
           <DishPhoto src={photo} icon={categoryIcon(categoryName)} />
           {qtyBadge ? <HStack className="pos-qty">{qtyBadge}</HStack> : null}
         </HStack>
-        <Text weight="bold" maxLines={2}>
+        <Text weight="semibold" maxLines={2} className="pos-item-name">
           {name}
         </Text>
         {detail ? (
@@ -129,7 +130,7 @@ export function MenuItemCard({
             {detail}
           </Text>
         ) : null}
-        <HStack hAlign="center" vAlign="center" className="pos-price-row">
+        <HStack hAlign="start" vAlign="center" className="pos-price-row">
           {available ? (
             <Text weight="bold">{priceLabel}</Text>
           ) : (

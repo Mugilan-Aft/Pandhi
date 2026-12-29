@@ -4,34 +4,33 @@ import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
 /**
- * PANDHI colour palette:
- * - Signature (Cherry): #76070D (Primary navigation, primary buttons, sidebar)
- * - Supporting (Smoky Slate Blue): #52677A (Secondary buttons, confirm actions), Slate Blue accent #91A9B7
- * - Restrained Highlight (Butter): #FFEDAB (Highlights, dark-mode accent)
- * - Light Neutrals: Main background #F0E6DA, Cards/surfaces #FFFAF2,
- *   Primary text #302522, Borders #DED1C1
- * - Dark Neutrals: Main background #1F1918, Cards #302522,
- *   Primary text #F0E6DA, Secondary text #C9BDB0
+ * PANDHI Maroon Design System:
+ * - Primary Maroon: #77050F (buttons, active tab, active category, active sidebar)
+ * - Maroon Hover: #5E040C, Soft Maroon Tint: #F8E9E9
+ * - Warm Cream Page: #F3EBE1, Panels: #FFFBF5, Borders: #E6D8C8
+ * - Text: #2B1B1B, Secondary Text: #6B5B57
+ * - Shift Warning Amber: #F3D675
+ * - Secondary buttons: white (#FFFBF5) with border (#E6D8C8) and dark text (#2B1B1B)
  */
 export const staffPalette = {
-  page: "#F0E6DA",
-  surface: "#FFFAF2",
-  primary: "#76070D",
-  accentStrong: "#76070D",
-  accentTint: "#FFEDAB",
-  confirm: "#52677A",
-  slateAccent: "#91A9B7",
-  text: "#302522",
-  muted: "#302522",
-  line: "#DED1C1",
-  coral: "#76070D",
-  salmon: "#FFEDAB",
-  ochre: "#FFEDAB",
-  chartYellow: "#FFEDAB",
-  gaugeLime: "#52677A",
+  page: "#F3EBE1",
+  surface: "#FFFBF5",
+  primary: "#77050F",
+  primaryHover: "#5E040C",
+  accentStrong: "#77050F",
+  accentTint: "#F8E9E9",
+  confirm: "#77050F",
+  text: "#2B1B1B",
+  muted: "#6B5B57",
+  line: "#E6D8C8",
+  coral: "#B91C1C",
+  salmon: "#F8E9E9",
+  ochre: "#F3D675",
+  chartYellow: "#F3D675",
+  gaugeLime: "#77050F",
   darkPage: "#1F1918",
   darkSurface: "#302522",
-  darkText: "#F0E6DA",
+  darkText: "#F3EBE1",
   darkMuted: "#C9BDB0",
   /** Earlier sample brands. Treated as unset so the PANDHI palette stays. */
   retiredPrimary: "#8C3A2F",
@@ -92,26 +91,25 @@ const shapeTokens = {
   // Controls are slightly rounded rectangles, not pills; cards and dialogs
   // a step rounder. Only avatars, count badges, the spinner and radio or
   // checkbox marks stay fully round (they use --radius-full).
-  "--radius-element": "8px",
-  "--radius-control": "8px",
-  "--radius-inner": "6px",
-  "--radius-container": "12px",
-  "--radius-page": "12px",
+  "--radius-element": "12px",
+  "--radius-control": "12px",
+  "--radius-inner": "8px",
+  "--radius-container": "16px",
+  "--radius-page": "16px",
   "--size-element-md": "44px",
   "--size-element-lg": "48px",
-  "--shadow-low": "none",
-  "--shadow-med": "none",
-  "--shadow-high": "none",
+  "--shadow-low": "0 1px 2px rgba(43, 27, 27, 0.05)",
+  "--shadow-med": "0 4px 12px rgba(43, 27, 27, 0.06)",
+  "--shadow-high": "0 8px 24px rgba(43, 27, 27, 0.08)",
   "--focus-outline-width": "2px",
   "--focus-outline-offset": "2px",
   ...fontTokens,
-  // Type scale (docs/ui-hierarchy.md): body 14, field label 13/500, helper
-  // text 12, section title 16/600. Nothing below 12px.
-  "--text-body-size": "0.875rem",
-  "--text-label-size": "0.8125rem",
-  "--text-supporting-size": "0.75rem",
-  "--text-heading-2-size": "1rem",
-  "--text-heading-3-size": "0.875rem",
+  // 16px body, 14px+ labels, readable scale.
+  "--text-body-size": "1rem",
+  "--text-label-size": "0.875rem",
+  "--text-supporting-size": "0.8125rem",
+  "--text-heading-2-size": "1.125rem",
+  "--text-heading-3-size": "1.0625rem",
 } as const;
 
 function pair(light: string, dark: string): [string, string] {
@@ -148,6 +146,7 @@ function themeFields(brand: RestaurantBrandSettings) {
       "--color-on-confirm": `light-dark(${staffPalette.surface}, ${dark("--color-on-accent")})`,
       "--color-accent-tint": `light-dark(${staffPalette.accentTint}, ${dark("--color-accent-muted")})`,
       "--color-accent-strong": `light-dark(${staffPalette.accentStrong}, ${dark("--color-accent")})`,
+      "--color-primary-hover": `light-dark(${staffPalette.primaryHover}, ${dark("--color-accent")})`,
     },
     tokens: {
       ...shapeTokens,
@@ -198,10 +197,10 @@ function themeFields(brand: RestaurantBrandSettings) {
       ),
       "--color-error": pair(brand.accent, dark("--color-error")),
       "--color-warning": pair(staffPalette.ochre, dark("--color-warning")),
-      "--color-success": pair(staffPalette.confirm, staffPalette.slateAccent),
+      "--color-success": pair(staffPalette.confirm, dark("--color-success")),
       "--focus-outline-color": pair(
         staffPalette.accentStrong,
-        staffPalette.slateAccent,
+        dark("--color-accent"),
       ),
     },
     typography: {
@@ -223,9 +222,9 @@ function themeFields(brand: RestaurantBrandSettings) {
         "variant:secondary": {
           borderWidth: "var(--border-width)",
           borderStyle: "solid",
-          borderColor: "var(--color-confirm)",
-          backgroundColor: "var(--color-confirm)",
-          color: "var(--color-on-confirm)",
+          borderColor: "var(--color-border)",
+          backgroundColor: "var(--color-background-surface)",
+          color: "var(--color-text-primary)",
         },
       },
       badge: {

@@ -23,10 +23,10 @@ describe("themeForRestaurant", () => {
     expect(light["--color-error"]).toBe(staffPalette.coral);
     // Square-ish corners: 8px controls, 12px cards and dialogs, round only
     // where --radius-full is asked for.
-    expect(light["--radius-element"]).toBe("8px");
-    expect(light["--radius-control"]).toBe("8px");
-    expect(light["--radius-container"]).toBe("12px");
-    expect(light["--radius-page"]).toBe("12px");
+    expect(light["--radius-element"]).toBe("12px");
+    expect(light["--radius-control"]).toBe("12px");
+    expect(light["--radius-container"]).toBe("16px");
+    expect(light["--radius-page"]).toBe("16px");
     expect(light["--radius-full"]).toBe("9999px");
     expect(light["--border-width"]).toBe("1px");
     expect(light["--color-on-accent"]).toBe(staffPalette.surface);
@@ -41,19 +41,16 @@ describe("themeForRestaurant", () => {
     expect(dark["--color-on-accent"]).toMatch(/^#/);
   });
 
-  it("uses the Cherry, Olive, and Butter PANDHI palette", () => {
-    expect(staffPalette.primary).toBe("#76070D");
-    expect(staffPalette.confirm).toBe("#52677A");
-    expect(staffPalette.slateAccent).toBe("#91A9B7");
-    expect(staffPalette.page).toBe("#F0E6DA");
-    expect(staffPalette.surface).toBe("#FFFAF2");
-    expect(staffPalette.accentTint).toBe("#FFEDAB");
-    expect(staffPalette.text).toBe("#302522");
-    expect(staffPalette.line).toBe("#DED1C1");
-    expect(staffPalette.darkPage).toBe("#1F1918");
-    expect(staffPalette.darkSurface).toBe("#302522");
-    expect(staffPalette.darkText).toBe("#F0E6DA");
-    expect(staffPalette.darkMuted).toBe("#C9BDB0");
+  it("uses the Maroon PANDHI design system palette", () => {
+    expect(staffPalette.primary).toBe("#77050F");
+    expect(staffPalette.primaryHover).toBe("#5E040C");
+    expect(staffPalette.accentTint).toBe("#F8E9E9");
+    expect(staffPalette.page).toBe("#F3EBE1");
+    expect(staffPalette.surface).toBe("#FFFBF5");
+    expect(staffPalette.text).toBe("#2B1B1B");
+    expect(staffPalette.muted).toBe("#6B5B57");
+    expect(staffPalette.line).toBe("#E6D8C8");
+    expect(staffPalette.ochre).toBe("#F3D675");
     expect(restaurantBrand.primary).toBe(staffPalette.primary);
     expect(restaurantTheme.localTokens?.["--color-confirm"]).toContain(
       staffPalette.confirm,
