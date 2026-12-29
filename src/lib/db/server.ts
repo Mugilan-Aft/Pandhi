@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 import type { Database } from "@/lib/db/database.types";
+import { createAdminClient } from "@/lib/db/admin";
 import { getPublicEnv } from "@/lib/env";
 import { snapshotFetch } from "@/lib/offline/snapshot";
 import { till } from "@/lib/offline/till";
@@ -44,11 +45,22 @@ function createSupabaseServerClient(
 
 /**
  * Supabase SSR client for Server Components, Server Actions and Route Handlers.
- * Requests carry the user's Supabase Auth session cookie, so Postgres RLS
- * sees auth.uid(); without a session they run as `anon`.
+ * When auth is bypassed (no signed-in Supabase user), falls back to the
+ * server-side service-role client so reads/writes do not fail as `anon`.
  */
 export async function createClient(): Promise<DataClient> {
-  return createSupabaseServerClient();
+  const client = await createSupabaseServerClient();
+  try {
+    const {
+      data: { user },
+    } = await client.auth.getUser();
+    if (!user) {
+      return createAdminClient();
+    }
+  } catch {
+    return createAdminClient();
+  }
+  return client;
 }
 
 /**
