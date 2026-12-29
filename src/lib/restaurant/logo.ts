@@ -1,4 +1,4 @@
-import { browserStorageBase } from "@/lib/storage/public-proxy";
+import { browserStorageBase } from "../storage/public-proxy";
 
 /**
  * Shop logo rules, shared by the browser (before upload) and the server

@@ -4,34 +4,32 @@ import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
 /**
- * Staff palette, eyed from the counter-POS reference: light-grey page,
- * white surfaces, orange primary actions and green confirm/pay actions.
- * Dark values come from `themePalette` (astryx-oklch-v2), not from a second
- * hand-picked set.
- *
- * Contrast notes (WCAG 2.2, measured):
- * - text on primary orange 6.25:1, so on-accent text is dark, not white;
- * - accentStrong is the darker orange used for focus rings and orange text
- *   on white (4.54:1);
- * - white on confirm green 5.25:1.
+ * PANDHI colour palette:
+ * - Primary / brand: Olive Green #6B8E5A, Deep Olive #526B45
+ * - Neutrals (light): Warm Ivory #FBF8F2, Soft Beige #F4E9D9, Warm Beige #EADCC8,
+ *   Sandstone Border #D9C9B5, Chocolate Brown #5B3A2E, Espresso Ink #30251F
+ * - Neutrals (dark): Dark Background #211B18, Dark Surface #302722, Dark Chocolate #493027
+ * - Alert / accent: Burnt Rust #B85E2E
  */
 export const staffPalette = {
-  page: "#F4F5F7",
-  surface: "#FFFFFF",
-  primary: "#F47B20",
-  accentStrong: "#C2560A",
-  accentTint: "#FFF1E6",
-  confirm: "#0F7D34",
-  text: "#1C1C1C",
-  /** Darker than the reference's light grey so body text clears 4.5:1. */
-  muted: "#5E6468",
-  line: "#ECEDEF",
-  coral: "#E5484D",
-  salmon: "#F8A99A",
-  ochre: "#C99A46",
-  chartYellow: "#F5C531",
-  gaugeLime: "#8ED937",
-  /** Earlier sample brands. Treated as unset so the reference palette stays. */
+  page: "#F4E9D9",
+  surface: "#FBF8F2",
+  primary: "#6B8E5A",
+  accentStrong: "#526B45",
+  accentTint: "#EADCC8",
+  confirm: "#526B45",
+  text: "#30251F",
+  muted: "#5B3A2E",
+  line: "#D9C9B5",
+  coral: "#B85E2E",
+  salmon: "#EADCC8",
+  ochre: "#B85E2E",
+  chartYellow: "#B85E2E",
+  gaugeLime: "#6B8E5A",
+  darkPage: "#211B18",
+  darkSurface: "#302722",
+  darkChocolate: "#493027",
+  /** Earlier sample brands. Treated as unset so the PANDHI palette stays. */
   retiredPrimary: "#8C3A2F",
   retiredForest: "#075A2E",
   retiredLime: "#8ED937",
@@ -151,38 +149,38 @@ function themeFields(brand: RestaurantBrandSettings) {
       ...shapeTokens,
       "--color-background-body": pair(
         staffPalette.page,
-        dark("--color-background-body"),
+        staffPalette.darkPage,
       ),
       "--color-background-surface": pair(
         staffPalette.surface,
-        dark("--color-background-surface"),
+        staffPalette.darkSurface,
       ),
       "--color-background-card": pair(
         staffPalette.surface,
-        dark("--color-background-surface"),
+        staffPalette.darkSurface,
       ),
       "--color-text-primary": pair(
         staffPalette.text,
-        dark("--color-text-primary"),
+        staffPalette.surface,
       ),
       "--color-text-secondary": pair(
         staffPalette.muted,
-        dark("--color-text-secondary"),
+        staffPalette.accentTint,
       ),
       "--color-icon-primary": pair(
         staffPalette.text,
-        dark("--color-icon-primary"),
+        staffPalette.surface,
       ),
       "--color-icon-secondary": pair(
         staffPalette.muted,
-        dark("--color-icon-secondary"),
+        staffPalette.accentTint,
       ),
       "--color-accent": pair(brand.primary, dark("--color-accent")),
-      "--color-on-accent": pair(staffPalette.text, dark("--color-on-accent")),
-      "--color-border": pair(staffPalette.line, dark("--color-border")),
+      "--color-on-accent": pair(staffPalette.surface, dark("--color-on-accent")),
+      "--color-border": pair(staffPalette.line, staffPalette.darkChocolate),
       "--color-border-emphasized": pair(
         staffPalette.text,
-        dark("--color-border-emphasized"),
+        staffPalette.accentTint,
       ),
       "--color-error": pair(brand.accent, dark("--color-error")),
       "--color-warning": pair(staffPalette.ochre, dark("--color-warning")),

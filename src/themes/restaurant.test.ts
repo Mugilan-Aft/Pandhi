@@ -29,7 +29,7 @@ describe("themeForRestaurant", () => {
     expect(light["--radius-page"]).toBe("12px");
     expect(light["--radius-full"]).toBe("9999px");
     expect(light["--border-width"]).toBe("1px");
-    expect(light["--color-on-accent"]).toBe(staffPalette.text);
+    expect(light["--color-on-accent"]).toBe(staffPalette.surface);
     expect(light["--color-success"]).toBe(staffPalette.confirm);
     expect(light["--focus-outline-color"]).toBe(staffPalette.accentStrong);
     expect(JSON.stringify(restaurantTheme.tokens)).toContain("--font-jakarta");
@@ -41,9 +41,18 @@ describe("themeForRestaurant", () => {
     expect(dark["--color-on-accent"]).toMatch(/^#/);
   });
 
-  it("uses the orange and green reference palette", () => {
-    expect(staffPalette.primary).toBe("#F47B20");
-    expect(staffPalette.confirm).toBe("#0F7D34");
+  it("uses the PANDHI olive, beige, and burnt rust palette", () => {
+    expect(staffPalette.primary).toBe("#6B8E5A");
+    expect(staffPalette.confirm).toBe("#526B45");
+    expect(staffPalette.page).toBe("#F4E9D9");
+    expect(staffPalette.surface).toBe("#FBF8F2");
+    expect(staffPalette.text).toBe("#30251F");
+    expect(staffPalette.muted).toBe("#5B3A2E");
+    expect(staffPalette.line).toBe("#D9C9B5");
+    expect(staffPalette.coral).toBe("#B85E2E");
+    expect(staffPalette.darkPage).toBe("#211B18");
+    expect(staffPalette.darkSurface).toBe("#302722");
+    expect(staffPalette.darkChocolate).toBe("#493027");
     expect(restaurantBrand.primary).toBe(staffPalette.primary);
     expect(restaurantTheme.localTokens?.["--color-confirm"]).toContain(
       staffPalette.confirm,
@@ -94,7 +103,7 @@ describe("themeForRestaurant", () => {
   });
 
   it("points an uploaded logo at Object Storage", () => {
-    vi.stubEnv("NEXT_PUBLIC_NEON_STORAGE_URL", "https://storage.example.test");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     const path = "11111111-1111-4111-8111-111111111111/logo-1796241897699.png";
     expect(brandFromSettings(null, path).logo).toMatch(
       new RegExp(`/menu/${path}$`),
