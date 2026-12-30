@@ -4,34 +4,32 @@ import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
 /**
- * PANDHI colour palette:
- * - Signature (Cherry): #76070D (Primary navigation, primary buttons, sidebar)
- * - Supporting (Smoky Slate Blue): #52677A (Secondary buttons, confirm actions), Slate Blue accent #91A9B7
- * - Restrained Highlight (Butter): #FFEDAB (Highlights, dark-mode accent)
- * - Light Neutrals: Main background #F0E6DA, Cards/surfaces #FFFAF2,
- *   Primary text #302522, Borders #DED1C1
- * - Dark Neutrals: Main background #1F1918, Cards #302522,
- *   Primary text #F0E6DA, Secondary text #C9BDB0
+ * PANDHI Maroon colour palette (colors only, original layout & sizing preserved):
+ * - Primary Maroon: #77050F, Hover: #5E040C, Soft Tint: #F8E9E9
+ * - Warm Cream Page: #F3EBE1, Panels: #FFFBF5, Borders: #E6D8C8
+ * - Text: #2B1B1B, Secondary Text: #6B5B57
+ * - Shift Warning Amber: #F3D675
+ * - Secondary buttons: white (#FFFBF5) with border (#E6D8C8) and dark text (#2B1B1B)
  */
 export const staffPalette = {
-  page: "#F0E6DA",
-  surface: "#FFFAF2",
-  primary: "#76070D",
-  accentStrong: "#76070D",
-  accentTint: "#FFEDAB",
-  confirm: "#52677A",
-  slateAccent: "#91A9B7",
-  text: "#302522",
-  muted: "#302522",
-  line: "#DED1C1",
-  coral: "#76070D",
-  salmon: "#FFEDAB",
-  ochre: "#FFEDAB",
-  chartYellow: "#FFEDAB",
-  gaugeLime: "#52677A",
+  page: "#F3EBE1",
+  surface: "#FFFBF5",
+  primary: "#77050F",
+  primaryHover: "#5E040C",
+  accentStrong: "#77050F",
+  accentTint: "#F8E9E9",
+  confirm: "#77050F",
+  text: "#2B1B1B",
+  muted: "#6B5B57",
+  line: "#E6D8C8",
+  coral: "#B91C1C",
+  salmon: "#F8E9E9",
+  ochre: "#F3D675",
+  chartYellow: "#F3D675",
+  gaugeLime: "#77050F",
   darkPage: "#1F1918",
   darkSurface: "#302522",
-  darkText: "#F0E6DA",
+  darkText: "#F3EBE1",
   darkMuted: "#C9BDB0",
   /** Earlier sample brands. Treated as unset so the PANDHI palette stays. */
   retiredPrimary: "#8C3A2F",
@@ -198,10 +196,10 @@ function themeFields(brand: RestaurantBrandSettings) {
       ),
       "--color-error": pair(brand.accent, dark("--color-error")),
       "--color-warning": pair(staffPalette.ochre, dark("--color-warning")),
-      "--color-success": pair(staffPalette.confirm, staffPalette.slateAccent),
+      "--color-success": pair(staffPalette.confirm, dark("--color-success")),
       "--focus-outline-color": pair(
         staffPalette.accentStrong,
-        staffPalette.slateAccent,
+        dark("--color-accent"),
       ),
     },
     typography: {
@@ -223,9 +221,9 @@ function themeFields(brand: RestaurantBrandSettings) {
         "variant:secondary": {
           borderWidth: "var(--border-width)",
           borderStyle: "solid",
-          borderColor: "var(--color-confirm)",
-          backgroundColor: "var(--color-confirm)",
-          color: "var(--color-on-confirm)",
+          borderColor: "var(--color-border)",
+          backgroundColor: "var(--color-background-surface)",
+          color: "var(--color-text-primary)",
         },
       },
       badge: {
