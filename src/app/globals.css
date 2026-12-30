@@ -1081,7 +1081,9 @@ dialog[open] > div {
 
 /* Give standalone status/category pills comfortable height, while keeping inline count badges compact. */
 [data-astryx-theme="restaurant"]
-  [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge):not(.pos-ws-tab-count) {
+  [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge):not(
+    .pos-ws-tab-count
+  ):not(.pos-chip-count) {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -1092,11 +1094,10 @@ dialog[open] > div {
   border: 1px solid var(--color-border);
 }
 
-[data-astryx-theme="restaurant"] :is(.pos-chip, .pos-ws-tab) [class*="badge"],
-[data-astryx-theme="restaurant"] .pos-ws-tab-count {
+[data-astryx-theme="restaurant"] :is(.pos-chip-count, .pos-ws-tab-count) {
   min-height: 20px;
-  height: auto;
-  padding: 2px 8px;
+  height: 20px;
+  padding: 0 7px;
   font-size: 0.75rem;
   line-height: 1.2;
   border: none;

@@ -116,7 +116,11 @@ export function RegisterCatalog({
               categoryId === "" ? "pos-chip pos-chip-selected" : "pos-chip"
             }
             endContent={
-              <Badge label={String(items.length)} variant="neutral" />
+              <Badge
+                label={String(items.length)}
+                variant="neutral"
+                className="pos-chip-count"
+              />
             }
             onClick={() => onCategory("")}
           >
@@ -139,7 +143,13 @@ export function RegisterCatalog({
                 variant="secondary"
                 size="sm"
                 className={selected ? "pos-chip pos-chip-selected" : "pos-chip"}
-                endContent={<Badge label={String(count)} variant="neutral" />}
+                endContent={
+                  <Badge
+                    label={String(count)}
+                    variant="neutral"
+                    className="pos-chip-count"
+                  />
+                }
                 onClick={() => onCategory(category.id)}
               >
                 {category.name}
