@@ -2,7 +2,6 @@
 
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
-import { Center } from "@astryxdesign/core/Center";
 import { HStack, VStack } from "@astryxdesign/core/Layout";
 import { Link } from "@astryxdesign/core/Link";
 import { Heading, Text } from "@astryxdesign/core/Text";
@@ -16,7 +15,6 @@ import {
 } from "react";
 
 import { PosLogo } from "@/components/staff/pos-logo";
-import { SectionCard } from "@/components/staff/section-card";
 import { ShopLogo } from "@/components/staff/shop-logo";
 import { signIn } from "@/lib/auth/actions";
 import { rememberedEmail, rememberEmail } from "@/lib/auth/last-email";
@@ -72,64 +70,84 @@ export function LoginForm({
   }
 
   return (
-    <Center role="main" axis="both" padding={6}>
-      <VStack gap={4}>
-        {shop ? (
-          <HStack gap={3} vAlign="center">
-            <ShopLogo name={shop.name} logo={shop.logoUrl} size={48} />
-            <Text weight="semibold" size="lg">
-              {shop.name}
-            </Text>
-          </HStack>
-        ) : null}
-        <HStack gap={3} vAlign="center">
-          <PosLogo size={48} />
-          <Heading level={1}>Staff sign in</Heading>
-        </HStack>
-        {reason === "expired" ? (
-          <Banner
-            status="warning"
-            title="Your session expired. Sign in again."
-            collapsible={false}
-          />
-        ) : null}
-        <SectionCard title="Email and password">
-          <TextInput
-            ref={emailRef}
-            label="Email"
-            type="email"
-            placeholder="pandhi123@gmail.com"
-            value={email}
-            onChange={setEmail}
-            onKeyDown={onKeyDown}
-            autoComplete="username"
-          />
-          <TextInput
-            ref={passwordRef}
-            label="Password"
-            type="password"
-            value={password}
-            onChange={setPassword}
-            onKeyDown={onKeyDown}
-            autoComplete="current-password"
-            status={error ? { type: "error", message: error } : undefined}
-          />
-          <Button
-            label="Sign in"
-            variant="primary"
-            isLoading={isSigningIn}
-            onClick={submit}
-          />
-        </SectionCard>
+    <main className="login-shell">
+      <VStack gap={4} className="login-container">
+        <div className="login-card">
+          <VStack gap={4}>
+            <VStack gap={2} className="login-header">
+              <HStack gap={3} vAlign="center">
+                <PosLogo size={48} />
+                <VStack gap={0.5}>
+                  <Heading level={1} className="login-title">
+                    {shop?.name || "Amudhen"}
+                  </Heading>
+                  <Text type="supporting" className="login-subtitle">
+                    Pandhi Point of Sale
+                  </Text>
+                </VStack>
+                {shop ? (
+                  <div className="login-shop-badge">
+                    <ShopLogo name={shop.name} logo={shop.logoUrl} size={32} />
+                  </div>
+                ) : null}
+              </HStack>
+            </VStack>
+
+            {reason === "expired" ? (
+              <Banner
+                status="warning"
+                title="Your session expired. Sign in again."
+                collapsible={false}
+              />
+            ) : null}
+
+            <VStack gap={3} className="login-fields">
+              <TextInput
+                ref={emailRef}
+                label="Email"
+                type="email"
+                size="lg"
+                placeholder="pandhi123@gmail.com"
+                value={email}
+                onChange={setEmail}
+                onKeyDown={onKeyDown}
+                autoComplete="username"
+              />
+              <TextInput
+                ref={passwordRef}
+                label="Password"
+                type="password"
+                size="lg"
+                placeholder="Enter your password"
+                value={password}
+                onChange={setPassword}
+                onKeyDown={onKeyDown}
+                autoComplete="current-password"
+                status={error ? { type: "error", message: error } : undefined}
+              />
+              <Button
+                label="Sign in"
+                variant="primary"
+                size="lg"
+                className="login-submit"
+                isLoading={isSigningIn}
+                onClick={submit}
+              />
+            </VStack>
+          </VStack>
+        </div>
+
         {process.env.NEXT_PUBLIC_DATA_API_PROXY === "1" ? (
           <Link href="/connection">
             Cannot sign in? Check this PC&apos;s connection
           </Link>
         ) : null}
         {PRODUCT_CREDIT ? (
-          <Text type="supporting">{PRODUCT_CREDIT}</Text>
+          <Text type="supporting" className="login-credit">
+            {PRODUCT_CREDIT}
+          </Text>
         ) : null}
       </VStack>
-    </Center>
+    </main>
   );
 }

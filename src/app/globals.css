@@ -1328,6 +1328,66 @@ dialog[open] > div {
   color: var(--color-error);
 }
 
+/* Sign-in screen: centered, spacious card matching Pandhi's maroon & cream palette. */
+[data-astryx-theme="restaurant"] .login-shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--color-background-body);
+}
+
+[data-astryx-theme="restaurant"] .login-container {
+  width: 100%;
+  max-width: 440px;
+  align-items: stretch;
+}
+
+[data-astryx-theme="restaurant"] .login-card {
+  width: 100%;
+  background-color: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+[data-astryx-theme="restaurant"] .login-header {
+  padding-bottom: 12px;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+[data-astryx-theme="restaurant"] .login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+[data-astryx-theme="restaurant"] .login-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+[data-astryx-theme="restaurant"] .login-shop-badge {
+  margin-left: auto;
+}
+
+[data-astryx-theme="restaurant"] .login-fields input {
+  min-height: 48px;
+}
+
+[data-astryx-theme="restaurant"] .login-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+[data-astryx-theme="restaurant"] .login-credit {
+  text-align: center;
+}
+
 /* A short wash of orange when an item is added. */
 [data-astryx-theme="restaurant"] .pos-card-flash {
   position: absolute;
