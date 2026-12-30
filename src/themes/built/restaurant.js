@@ -241,7 +241,9 @@ export const restaurantTheme = {
     "--color-on-confirm": "light-dark(#FFFBF5, #150f0e)",
     "--color-accent-tint": "light-dark(#F8E9E9, #7e1f1f)",
     "--color-accent-strong": "light-dark(#77050F, #f28980)",
-    "--color-primary-hover": "light-dark(#5E040C, #f28980)"
+    "--color-primary-hover": "light-dark(#5E040C, #f28980)",
+    "--color-disabled-bg": "light-dark(#E9E1D8, #302522)",
+    "--color-disabled-text": "light-dark(#6B5B57, #C9BDB0)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
@@ -253,7 +255,9 @@ export const restaurantTheme = {
     "--color-on-confirm": "restaurant",
     "--color-accent-tint": "restaurant",
     "--color-accent-strong": "restaurant",
-    "--color-primary-hover": "restaurant"
+    "--color-primary-hover": "restaurant",
+    "--color-disabled-bg": "restaurant",
+    "--color-disabled-text": "restaurant"
   },
   __localTokenLineage: ["neutral","restaurant"],
   components: {
