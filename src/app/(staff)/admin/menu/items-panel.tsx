@@ -680,8 +680,15 @@ export function ItemsPanel({
       ) : null}
 
       {selected.length > 0 ? (
-        <HStack gap={2} vAlign="end" wrap="wrap">
-          <Text weight="medium">{selected.length} selected</Text>
+        <HStack
+          gap={3}
+          vAlign="end"
+          wrap="wrap"
+          className="menu-toolbar menu-room-bar"
+        >
+          <Text weight="semibold" className="menu-selected-count">
+            {selected.length} selected
+          </Text>
           <Selector
             label="Change category"
             hasClear

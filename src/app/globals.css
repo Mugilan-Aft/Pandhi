@@ -1041,12 +1041,25 @@ dialog[open] > div {
   min-height: 156px;
 }
 
-/* Admin Menu toolbar: clean card surface with aligned controls. */
+/* Admin Menu toolbar: clean card surface with aligned 44px controls. */
 [data-astryx-theme="restaurant"] .menu-toolbar {
   padding: 12px 16px;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-container);
   background-color: var(--color-background-surface);
+}
+
+[data-astryx-theme="restaurant"]
+  .menu-toolbar
+  :is(button, [role="combobox"]) {
+  min-height: 44px;
+}
+
+[data-astryx-theme="restaurant"] .menu-selected-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
 }
 
 [data-astryx-theme="restaurant"] .menu-room-bar {
