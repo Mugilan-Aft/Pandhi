@@ -470,13 +470,12 @@ export const restaurantTheme = {
       "base": {
         "display": "inline-flex",
         "alignItems": "center",
-        "minHeight": "36px",
-        "fontSize": "0.875rem",
+        "fontSize": "0.75rem",
         "fontWeight": "var(--font-weight-semibold)",
-        "paddingBlock": "8px",
-        "paddingInline": "16px",
-        "gap": "6px",
-        "lineHeight": "1.25"
+        "paddingBlock": "3px",
+        "paddingInline": "9px",
+        "gap": "4px",
+        "lineHeight": "1.2"
       }
     },
     "segmented-control": {

@@ -800,13 +800,12 @@
   .astryx-badge {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: var(--font-weight-semibold);
-    padding-block: 8px;
-    padding-inline: 16px;
-    gap: 6px;
-    line-height: 1.25;
+    padding-block: 3px;
+    padding-inline: 9px;
+    gap: 4px;
+    line-height: 1.2;
   }
 
   .astryx-segmented-control {
