@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ["127.0.0.1"],
+  allowedDevOrigins: ["127.0.0.1", "10.241.86.62"],
   // The dev-only route badge sat over the staff rail's Sign out. Errors
   // still open the Next.js overlay with this off.
   devIndicators: false,
