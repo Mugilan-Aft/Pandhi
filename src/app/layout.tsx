@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import { SerwistProvider } from "@serwist/turbopack/react";
 
+import { SwDevCleanup } from "@/components/staff/sw-dev-cleanup";
+
 import { Providers, type ColorMode } from "@/app/providers";
 import { pwaThemeColor } from "@/themes/restaurant";
 
@@ -121,11 +123,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         suppressHydrationWarning
         className={`${jakarta.className} ${jakarta.variable} ${manrope.variable} ${sora.variable} ${figtree.variable} ${notoTamil.variable}`}
       >
-        <SerwistProvider swUrl="/serwist/sw.js" reloadOnOnline={false}>
-          <Suspense fallback={<PageLoader variant="screen" />}>
-            <ThemedDocument>{children}</ThemedDocument>
-          </Suspense>
-        </SerwistProvider>
+        {process.env.NODE_ENV === "production" ? (
+          <SerwistProvider swUrl="/serwist/sw.js" reloadOnOnline={false}>
+            <Suspense fallback={<PageLoader variant="screen" />}>
+              <ThemedDocument>{children}</ThemedDocument>
+            </Suspense>
+          </SerwistProvider>
+        ) : (
+          <>
+            <SwDevCleanup />
+            <Suspense fallback={<PageLoader variant="screen" />}>
+              <ThemedDocument>{children}</ThemedDocument>
+            </Suspense>
+          </>
+        )}
       </body>
     </html>
   );
