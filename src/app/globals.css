@@ -1041,6 +1041,18 @@ dialog[open] > div {
   min-height: 156px;
 }
 
+/* Admin Menu toolbar: clean card surface with aligned controls. */
+[data-astryx-theme="restaurant"] .menu-toolbar {
+  padding: 12px 16px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-surface);
+}
+
+[data-astryx-theme="restaurant"] .menu-room-bar {
+  background-color: var(--color-background-body);
+}
+
 /* Give status pills, badges, and tokens comfortable height & breathing space across all screens. */
 [data-astryx-theme="restaurant"]
   [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge) {

@@ -45,6 +45,7 @@ async function MenuContent() {
       .select(
         "id, name, station_id, category_id, diet, sku, hsn_code, tax_rate_bp, tax_inclusive, active, available, image_path",
       )
+      .eq("active", true)
       .order("name"),
     db.from("stations").select("id, name").order("name"),
     db.from("menu_categories").select("id, name").order("name"),

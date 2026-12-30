@@ -21,6 +21,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
+import { AppIcon } from "@/components/icons/app-icon";
 import { PhotoPreview } from "@/app/(staff)/admin/menu/photo-preview";
 
 import { MoneyInput } from "@/components/staff/money-input";
@@ -33,6 +34,7 @@ import {
 } from "@/lib/forms/units";
 import {
   checkGuestPhotos,
+  deleteMenuItem,
   removeMenuImage,
   saveAddon,
   saveAddonGroup,
@@ -181,12 +183,19 @@ export function ItemsPanel({
   const [drawerMessage, setDrawerMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [onlyNoPhoto, setOnlyNoPhoto] = useState(false);
+  const [filterCategory, setFilterCategory] = useState<string | null>(null);
+  const [roomPricingOpen, setRoomPricingOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<MenuItemDraft | null>(null);
   const [guestProblem, setGuestProblem] = useState<string | null>(null);
   const photoInput = useRef<HTMLInputElement>(null);
   const photoItem = useRef<MenuItemDraft | null>(null);
 
   const withoutPhoto = drafts.filter((item) => !item.imagePath);
-  const shown = onlyNoPhoto ? withoutPhoto : drafts;
+  const shown = drafts.filter((item) => {
+    if (onlyNoPhoto && item.imagePath) return false;
+    if (filterCategory && item.categoryId !== filterCategory) return false;
+    return true;
+  });
 
   // After the page is shown: the guest menu is another site and may be slow.
   useEffect(() => {
@@ -527,48 +536,46 @@ export function ItemsPanel({
     });
   }
 
+  function confirmDelete(item: MenuItemDraft) {
+    startTransition(async () => {
+      const result = await deleteMenuItem(item.id);
+      if (result.error) {
+        setMessage(result.error);
+        return;
+      }
+      setDeleteTarget(null);
+      setSelected((current) => current.filter((id) => id !== item.id));
+      setMessage(`${item.name} removed.`);
+      router.refresh();
+    });
+  }
+
   return (
     <VStack gap={3}>
-      <HStack gap={2} vAlign="center" hAlign="between">
-        <HStack gap={2} vAlign="end" wrap="wrap">
+      <HStack
+        gap={3}
+        vAlign="center"
+        hAlign="between"
+        wrap="wrap"
+        className="menu-toolbar"
+      >
+        <HStack gap={2} vAlign="center" wrap="wrap">
           <Button label="Add item" variant="primary" onClick={openNew} />
-          {rooms.length > 0 ? (
-            <HStack gap={2} vAlign="end" wrap="wrap">
-              <Selector
-                label="Set prices for a room"
-                options={rooms.map((room) => ({
-                  value: room.id,
-                  label: room.name,
-                }))}
-                value={percentRoomId ?? undefined}
-                onChange={(value) => setPercentRoomId(value)}
-              />
-              <PercentInput
-                label="Price + %"
-                value={roomPercent}
-                onChange={setRoomPercent}
-                description="For every item. 10 adds 10%."
-              />
-              <Button
-                label="Set room prices"
-                variant="secondary"
-                isDisabled={isPending || !percentRoomId || !roomPercent.trim()}
-                onClick={() =>
-                  typedCount > 0 ? setIsReplacing(true) : applyRoomPercent()
-                }
-              />
-              <AlertDialog
-                isOpen={isReplacing}
-                onOpenChange={setIsReplacing}
-                title={`Replace the prices in ${percentRoom?.name ?? "this room"}?`}
-                description={`${typedCount} ${
-                  typedCount === 1 ? "item has its" : "items have their"
-                } own price there. It will be replaced by Price + ${roomPercent.trim()}%.`}
-                actionLabel="Replace prices"
-                onAction={applyRoomPercent}
-              />
-            </HStack>
-          ) : null}
+          <Selector
+            label="Filter by category"
+            isLabelHidden
+            placeholder="All categories"
+            hasClear
+            options={categories.map((category) => ({
+              value: category.id,
+              label: category.name,
+            }))}
+            value={filterCategory}
+            onChange={setFilterCategory}
+          />
+          <Text type="supporting">
+            {shown.length} {shown.length === 1 ? "item" : "items"}
+          </Text>
         </HStack>
         <HStack gap={3} vAlign="center" wrap="wrap">
           <CheckboxInput
@@ -577,7 +584,7 @@ export function ItemsPanel({
             onChange={setOnlyNoPhoto}
           />
           <CheckboxInput
-            label="Select all items"
+            label="Select all"
             value={
               shown.length > 0 &&
               shown.every((item) => selected.includes(item.id))
@@ -586,8 +593,69 @@ export function ItemsPanel({
               setSelected(checked ? shown.map((item) => item.id) : [])
             }
           />
+          {rooms.length > 0 ? (
+            <Button
+              label="Room pricing"
+              variant="secondary"
+              onClick={() => setRoomPricingOpen((current) => !current)}
+            />
+          ) : null}
         </HStack>
       </HStack>
+      {roomPricingOpen && rooms.length > 0 ? (
+        <HStack
+          gap={3}
+          vAlign="end"
+          wrap="wrap"
+          className="menu-toolbar menu-room-bar"
+        >
+          <Selector
+            label="Set prices for a room"
+            options={rooms.map((room) => ({
+              value: room.id,
+              label: room.name,
+            }))}
+            value={percentRoomId ?? undefined}
+            onChange={(value) => setPercentRoomId(value)}
+          />
+          <PercentInput
+            label="Price + %"
+            value={roomPercent}
+            onChange={setRoomPercent}
+            description="10 adds 10%."
+          />
+          <Button
+            label="Apply room prices"
+            variant="secondary"
+            isDisabled={isPending || !percentRoomId || !roomPercent.trim()}
+            onClick={() =>
+              typedCount > 0 ? setIsReplacing(true) : applyRoomPercent()
+            }
+          />
+          <AlertDialog
+            isOpen={isReplacing}
+            onOpenChange={setIsReplacing}
+            title={`Replace the prices in ${percentRoom?.name ?? "this room"}?`}
+            description={`${typedCount} ${
+              typedCount === 1 ? "item has its" : "items have their"
+            } own price there. It will be replaced by Price + ${roomPercent.trim()}%.`}
+            actionLabel="Replace prices"
+            onAction={applyRoomPercent}
+          />
+        </HStack>
+      ) : null}
+      <AlertDialog
+        isOpen={deleteTarget !== null}
+        onOpenChange={(next) => {
+          if (!next) setDeleteTarget(null);
+        }}
+        title={`Remove ${deleteTarget?.name ?? "item"}?`}
+        description="This removes the item from your menu and the POS register."
+        actionLabel="Remove"
+        onAction={() => {
+          if (deleteTarget) confirmDelete(deleteTarget);
+        }}
+      />
       <input
         ref={photoInput}
         type="file"
@@ -737,6 +805,25 @@ export function ItemsPanel({
               })
             }
           />
+          <Button
+            label="Remove selected"
+            variant="secondary"
+            isDisabled={isPending}
+            onClick={() =>
+              startTransition(async () => {
+                for (const itemId of selected) {
+                  const result = await deleteMenuItem(itemId);
+                  if (result.error) {
+                    setMessage(result.error);
+                    return;
+                  }
+                }
+                setMessage(`${selected.length} items removed.`);
+                setSelected([]);
+                router.refresh();
+              })
+            }
+          />
         </HStack>
       ) : null}
 
@@ -840,14 +927,27 @@ export function ItemsPanel({
           {
             key: "active",
             header: "Actions",
-            width: pixel(88),
+            width: pixel(152),
             renderCell: (row) => (
-              <Button
-                label="Edit"
-                variant="secondary"
-                size="sm"
-                onClick={() => openEdit(row)}
-              />
+              <HStack gap={1} vAlign="center">
+                <Button
+                  label="Edit"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => openEdit(row)}
+                />
+                <Button
+                  label={`Remove ${row.name}`}
+                  tooltip={`Remove ${row.name}`}
+                  isIconOnly
+                  variant="secondary"
+                  size="sm"
+                  className="pos-remove"
+                  icon={<AppIcon name="delete" />}
+                  isDisabled={isPending}
+                  onClick={() => setDeleteTarget(row)}
+                />
+              </HStack>
             ),
           },
         ]}

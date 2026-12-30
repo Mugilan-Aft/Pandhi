@@ -517,6 +517,44 @@ export async function removeMenuImage(itemId: string) {
   return { error: null };
 }
 
+export async function deleteMenuItem(itemId: string) {
+  const db = await menuClient();
+  const parsedId = z.uuid().safeParse(itemId);
+  if (!parsedId.success) {
+    return { error: "Item was not found." };
+  }
+  const { data: item, error: readError } = await db
+    .from("menu_items")
+    .select(
+      "id, name, category_id, station_id, diet, hsn_code, tax_rate_bp, tax_inclusive, image_path, available, sku",
+    )
+    .eq("id", parsedId.data)
+    .maybeSingle();
+  if (readError || !item) {
+    return { error: failure(readError) ?? "Item was not found." };
+  }
+  const { error } = await db.schema("app").rpc("save_menu_item", {
+    p_id: item.id,
+    p_name: item.name,
+    p_category_id: item.category_id ?? "",
+    p_station_id: item.station_id,
+    p_diet: item.diet,
+    p_hsn_code: item.hsn_code ?? "",
+    p_tax_rate_bp: item.tax_rate_bp,
+    p_tax_inclusive: item.tax_inclusive,
+    p_image_path: item.image_path ?? "",
+    p_active: false,
+    p_available: item.available,
+    p_sku: item.sku ?? "",
+  });
+  if (error) {
+    return { error: failure(error) ?? "Item could not be removed." };
+  }
+  revalidatePath("/admin/menu");
+  revalidatePath("/pos");
+  return { error: null };
+}
+
 function readTotal(value: Json | null): number | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     return null;
