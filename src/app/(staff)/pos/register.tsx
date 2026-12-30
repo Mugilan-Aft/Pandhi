@@ -3572,7 +3572,7 @@ export function Register({
 
                 <VStack gap={1}>
                   <Text className="pos-field-label">Payment method</Text>
-                  <HStack gap={2} vAlign="center" className="pos-method-row">
+                  <VStack gap={2} width="100%" className="pos-method-row">
                     {payments.length === 2 ? (
                       <Text className="pos-helper pos-method-split-note">
                         Two payments, below
@@ -3581,6 +3581,7 @@ export function Register({
                       <ChoiceButtons
                         label="Payment method"
                         size="pos"
+                        isFill
                         value={payments[0]?.method ?? "cash"}
                         onChange={(value) =>
                           chooseMethod(value as TenderMethod)
@@ -3603,7 +3604,7 @@ export function Register({
                     >
                       Split payment
                     </ToggleButton>
-                  </HStack>
+                  </VStack>
                 </VStack>
 
                 <VStack gap={2} className="pos-pay-details">

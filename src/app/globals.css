@@ -1298,7 +1298,7 @@ dialog[open] > div {
 
 [data-astryx-theme="restaurant"]
   .pos-checkout
-  :is(input, select, [role="combobox"], button.choice-button, .pos-split-toggle) {
+  :is([role="combobox"], button.choice-button, .pos-split-toggle) {
   min-height: 48px;
   height: 48px;
   border-radius: 10px;
@@ -1307,21 +1307,38 @@ dialog[open] > div {
   font-size: 1rem;
 }
 
+[data-astryx-theme="restaurant"] .pos-checkout input {
+  min-height: 46px;
+  height: 46px;
+  font-size: 1rem;
+}
+
 [data-astryx-theme="restaurant"]
   .pos-checkout
-  :is(input, select, [role="combobox"]):focus,
+  :is([role="combobox"]):focus,
 [data-astryx-theme="restaurant"]
   .pos-checkout
-  :is(input, select, [role="combobox"]):focus-visible,
+  :is([role="combobox"]):focus-visible,
 [data-astryx-theme="restaurant"]
   .pos-checkout
   :is(button.choice-button[aria-checked="true"], .pos-split-toggle[aria-pressed="true"]) {
   border-color: var(--color-accent);
 }
 
-[data-astryx-theme="restaurant"] .pos-method-choices,
-[data-astryx-theme="restaurant"] .pos-split-methods {
+[data-astryx-theme="restaurant"] .pos-method-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-astryx-theme="restaurant"] .pos-method-choices {
+  flex: 1 1 100%;
   width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-method-choices .choice-button,
+[data-astryx-theme="restaurant"] .pos-split-methods .choice-button {
+  padding-inline: 8px;
+  white-space: nowrap;
 }
 
 [data-astryx-theme="restaurant"] .pos-method-choices > div,
@@ -1330,6 +1347,12 @@ dialog[open] > div {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
+  width: 100%;
+  align-self: stretch;
+  justify-content: center;
 }
 
 [data-astryx-theme="restaurant"] .pos-upi-fields {
