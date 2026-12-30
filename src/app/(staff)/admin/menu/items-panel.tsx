@@ -382,11 +382,7 @@ export function ItemsPanel({
       setDrawerMessage("Choose a GST rate.");
       return;
     }
-    const station = stationId ?? stationForCategory(categoryId);
-    if (!station) {
-      setDrawerMessage("Choose a station in Advanced.");
-      return;
-    }
+    const station = stationId ?? stationForCategory(categoryId) ?? "";
 
     const typedRooms = readRoomPrices(rooms, roomPrices);
     if (typedRooms.error) {
@@ -923,17 +919,6 @@ export function ItemsPanel({
                       onChange={setHsnCode}
                     />
                     <TextInput label="SKU" value={sku} onChange={setSku} />
-                    <Selector
-                      label="Station"
-                      hasClear
-                      options={stations.map((station) => ({
-                        value: station.id,
-                        label: station.name,
-                      }))}
-                      value={stationId}
-                      onChange={setStationId}
-                      description="Defaults from the category."
-                    />
                     <Switch
                       label="Active"
                       value={active}

@@ -4,7 +4,6 @@ import { Banner } from "@astryxdesign/core/Banner";
 
 import { VStack } from "@astryxdesign/core/Stack";
 
-import { KitchenPrinterSettings } from "@/app/(staff)/admin/restaurant/kitchen-printer-settings";
 import { KitchenSettingsCard } from "@/app/(staff)/admin/restaurant/kitchen-settings";
 import { PrinterSettingsCard } from "@/app/(staff)/admin/restaurant/printer-settings";
 import { RestaurantProfileForm } from "@/app/(staff)/admin/restaurant/profile-form";
@@ -81,9 +80,6 @@ async function RestaurantProfileContent() {
           initial={{ receiptCols: data.receipt_cols ?? 48 }}
           printers={printers}
         />
-        {printers.canChoose ? (
-          <KitchenPrinterSettings printers={printers} />
-        ) : null}
         {dataProxyEnabled() ? <ConnectionReport /> : null}
         <KitchenSettingsCard
           initial={{

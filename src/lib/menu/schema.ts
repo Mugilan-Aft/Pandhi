@@ -97,7 +97,7 @@ export const orderPriceSchema = z.object({
  * for rooms without their own price; a null room price means it has none.
  */
 export const dishSchema = menuItemSchema.extend({
-  stationId: z.uuid("Choose a station."),
+  stationId: z.string().nullable().optional(),
   pricePaise: z.number().int().nonnegative(),
   roomPrices: z
     .array(

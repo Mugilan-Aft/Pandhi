@@ -1214,8 +1214,7 @@ export function Register({
   }
 
   function openDiscountPicker() {
-    setMoreDiscounts(false);
-    setDiscountOpen(true);
+    // Discount feature disabled
   }
 
   function closeDiscountPicker() {
@@ -3307,30 +3306,6 @@ export function Register({
                     })
                   )}
                 </VStack>
-                {settlingBill ? null : (
-                  <HStack
-                    gap={2}
-                    vAlign="center"
-                    hAlign="between"
-                    width="100%"
-                    className="pos-row"
-                  >
-                    <Text>
-                      Discount:{" "}
-                      {appliedDiscounts.length > 0
-                        ? appliedDiscounts.map((rule) => rule.name).join(", ")
-                        : "None"}
-                    </Text>
-                    <Button
-                      label="Change discount (F4)"
-                      variant="secondary"
-                      size="sm"
-                      onClick={openDiscountPicker}
-                    >
-                      Change
-                    </Button>
-                  </HStack>
-                )}
                 {settlingBill
                   ? null
                   : askedDiscounts.map(({ rule, state }) => (

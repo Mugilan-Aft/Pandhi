@@ -72,16 +72,37 @@ export async function saveCategory(input: { id: string | null; name: string }) {
   return { error: null };
 }
 
+async function resolveStationId(
+  db: Awaited<ReturnType<typeof menuClient>>,
+  stationId: string | null | undefined,
+): Promise<string | null> {
+  if (stationId && z.uuid().safeParse(stationId).success) {
+    return stationId;
+  }
+  const { data: existing } = await db
+    .from("stations")
+    .select("id")
+    .order("name")
+    .limit(1);
+  if (existing?.[0]?.id) {
+    return existing[0].id;
+  }
+  const { data: created } = await db
+    .schema("app")
+    .rpc("save_station", { p_id: null as unknown as string, p_name: "Main" });
+  return typeof created === "string" ? created : null;
+}
+
 export async function saveMenuItem(input: z.input<typeof menuItemSchema>) {
   const db = await menuClient();
-  if (!input.stationId) {
-    return { error: "Choose a station." };
-  }
   const parsed = menuItemSchema.safeParse(input);
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Item was not saved." };
   }
-  const stationId = input.stationId;
+  const stationId = await resolveStationId(db, input.stationId);
+  if (!stationId) {
+    return { error: "Item was not saved." };
+  }
   const { data, error } = await db.schema("app").rpc("save_menu_item", {
     p_id: parsed.data.id as string,
     p_name: parsed.data.name,
@@ -196,11 +217,15 @@ export async function saveDish(
     return { error: parsed.error.issues[0]?.message ?? "Item was not saved." };
   }
   const dish = parsed.data;
+  const stationId = await resolveStationId(db, dish.stationId);
+  if (!stationId) {
+    return { error: "Item was not saved." };
+  }
   const { data, error } = await db.schema("app").rpc("save_dish", {
     p_id: dish.id as string,
     p_name: dish.name,
     p_category_id: dish.categoryId as string,
-    p_station_id: dish.stationId,
+    p_station_id: stationId,
     p_diet: dish.diet,
     p_hsn_code: dish.hsnCode,
     p_tax_rate_bp: dish.taxRateBp,
