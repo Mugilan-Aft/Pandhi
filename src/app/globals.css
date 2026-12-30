@@ -1023,11 +1023,16 @@ dialog[open] > div {
   border-bottom-width: 0.375rem;
 }
 
-/* Give status pills and badges comfortable breathing space. */
+/* Give status pills, badges, and tokens comfortable breathing space across all screens. */
 [data-astryx-theme="restaurant"]
-  .staff-body
   [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge) {
   padding: 5px 12px;
+  gap: 6px;
+  line-height: 1.25;
+}
+
+[data-astryx-theme="restaurant"] [class*="token"] {
+  padding: 4px 10px;
   gap: 6px;
   line-height: 1.25;
 }
