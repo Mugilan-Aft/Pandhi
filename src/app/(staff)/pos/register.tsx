@@ -2341,7 +2341,7 @@ export function Register({
   });
   const payDue = settlingBill
     ? settlingBill.totalPaise
-    : quote && !quoteLoading
+    : quote
       ? quote.total_paise
       : null;
 
@@ -3215,8 +3215,7 @@ export function Register({
                             {variantName ? `, ${variantName}` : ""} × {line.qty}
                           </Text>
                           <Text hasTabularNumbers>
-                            {priced?.pre_tax_paise !== undefined &&
-                            !quoteLoading
+                            {priced?.pre_tax_paise !== undefined
                               ? formatRupees(priced.pre_tax_paise)
                               : "…"}
                           </Text>
@@ -3318,9 +3317,7 @@ export function Register({
                     >
                       <Text className="pos-total-label">Total</Text>
                       <Text className="pos-total-amount" hasTabularNumbers>
-                        {quoteLoading
-                          ? "Updating…"
-                          : formatRupees(quote.total_paise)}
+                        {formatRupees(quote.total_paise)}
                       </Text>
                     </HStack>
                   </VStack>
