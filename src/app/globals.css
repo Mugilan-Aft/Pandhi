@@ -78,7 +78,7 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 452px;
+  grid-template-columns: minmax(0, 1fr) 432px;
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   flex: 1 1 0;
@@ -375,8 +375,8 @@ body {
 }
 
 [data-astryx-theme="restaurant"] .pos-bill {
-  width: 452px;
-  min-width: 452px;
+  width: 432px;
+  min-width: 432px;
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -457,7 +457,7 @@ body {
   border-color: var(--color-border);
   border-radius: var(--radius-container);
   min-width: 0;
-  padding: 10px;
+  padding: 8px;
 }
 
 [data-astryx-theme="restaurant"] .pos-order-line {
