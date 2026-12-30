@@ -40,14 +40,12 @@ import {
   saveAddonGroup,
   saveDish,
   saveMenuItem,
-  saveVariant,
   setOrderPrice,
   setRoomPricesFromBase,
   uploadMenuImage,
 } from "@/lib/menu/actions";
 import { PHOTO_SOURCE_MAX_BYTES, preparePhoto } from "@/lib/menu/photo";
 import {
-  changedPrice,
   defaultStationForCategory,
   menuImageUrl,
   readRoomPrices,
@@ -149,9 +147,6 @@ export function ItemsPanel({
   rooms?: { id: string; name: string }[];
 }) {
   const router = useRouter();
-  const [selected, setSelected] = useState<string[]>([]);
-  const [bulkCategory, setBulkCategory] = useState<string | null>(null);
-  const [bulkPercent, setBulkPercent] = useState("");
   const [optimisticAvailable, setOptimisticAvailable] = useState<
     Record<string, boolean>
   >({});
@@ -341,11 +336,6 @@ export function ItemsPanel({
     setOpen(true);
   }
 
-  function toggleSelected(id: string, checked: boolean) {
-    setSelected((current) =>
-      checked ? [...current, id] : current.filter((item) => item !== id),
-    );
-  }
 
   async function saveAvailability(draft: MenuItemDraft, next: boolean) {
     setOptimisticAvailable((current) => ({ ...current, [draft.id]: next }));
@@ -544,7 +534,6 @@ export function ItemsPanel({
         return;
       }
       setDeleteTarget(null);
-      setSelected((current) => current.filter((id) => id !== item.id));
       setMessage(`${item.name} removed.`);
       router.refresh();
     });
@@ -582,16 +571,6 @@ export function ItemsPanel({
             label={`No photo (${withoutPhoto.length} of ${drafts.length})`}
             value={onlyNoPhoto}
             onChange={setOnlyNoPhoto}
-          />
-          <CheckboxInput
-            label="Select all"
-            value={
-              shown.length > 0 &&
-              shown.every((item) => selected.includes(item.id))
-            }
-            onChange={(checked) =>
-              setSelected(checked ? shown.map((item) => item.id) : [])
-            }
           />
           {rooms.length > 0 ? (
             <Button
@@ -679,161 +658,6 @@ export function ItemsPanel({
         <Text>Every item has a photo.</Text>
       ) : null}
 
-      {selected.length > 0 ? (
-        <HStack
-          gap={3}
-          vAlign="end"
-          wrap="wrap"
-          className="menu-toolbar menu-room-bar"
-        >
-          <Text weight="semibold" className="menu-selected-count">
-            {selected.length} selected
-          </Text>
-          <Selector
-            label="Change category"
-            hasClear
-            options={categories.map((category) => ({
-              value: category.id,
-              label: category.name,
-            }))}
-            value={bulkCategory}
-            onChange={setBulkCategory}
-          />
-          <Button
-            label="Apply category"
-            variant="secondary"
-            isDisabled={!bulkCategory || isPending}
-            onClick={() =>
-              startTransition(async () => {
-                const chosen = drafts.filter((item) =>
-                  selected.includes(item.id),
-                );
-                for (const item of chosen) {
-                  const result = await saveMenuItem({
-                    id: item.id,
-                    name: item.name,
-                    categoryId: bulkCategory,
-                    stationId: item.stationId,
-                    diet: item.diet,
-                    hsnCode: item.hsnCode,
-                    taxRateBp: item.taxRateBp,
-                    taxInclusive: item.taxInclusive,
-                    imagePath: item.imagePath ?? "",
-                    active: item.active,
-                    available: item.available,
-                    sku: item.sku,
-                  });
-                  if (result.error) {
-                    setMessage(result.error);
-                    return;
-                  }
-                }
-                setMessage("Category updated.");
-                setSelected([]);
-                router.refresh();
-              })
-            }
-          />
-          <Button
-            label="Mark unavailable"
-            variant="secondary"
-            isDisabled={isPending}
-            onClick={() =>
-              startTransition(async () => {
-                const chosen = drafts.filter((item) =>
-                  selected.includes(item.id),
-                );
-                for (const item of chosen) {
-                  const result = await saveMenuItem({
-                    id: item.id,
-                    name: item.name,
-                    categoryId: item.categoryId,
-                    stationId: item.stationId,
-                    diet: item.diet,
-                    hsnCode: item.hsnCode,
-                    taxRateBp: item.taxRateBp,
-                    taxInclusive: item.taxInclusive,
-                    imagePath: item.imagePath ?? "",
-                    active: item.active,
-                    available: false,
-                    sku: item.sku,
-                  });
-                  if (result.error) {
-                    setMessage(result.error);
-                    return;
-                  }
-                }
-                setMessage("Selected items marked unavailable.");
-                setSelected([]);
-                router.refresh();
-              })
-            }
-          />
-          <PercentInput
-            label="% price change"
-            value={bulkPercent}
-            onChange={setBulkPercent}
-            description="10 raises by 10%. Use -10 to lower."
-          />
-          <Button
-            label="Apply price change"
-            variant="secondary"
-            isDisabled={isPending}
-            onClick={() =>
-              startTransition(async () => {
-                const chosen = drafts.filter((item) =>
-                  selected.includes(item.id),
-                );
-                for (const item of chosen) {
-                  for (const variant of item.variants) {
-                    const next = changedPrice(variant.pricePaise, bulkPercent);
-                    if (next === null) {
-                      setMessage(
-                        "Enter a price change percent, such as 10 or -10.",
-                      );
-                      return;
-                    }
-                    const result = await saveVariant({
-                      id: variant.id,
-                      itemId: item.id,
-                      name: variant.name,
-                      pricePaise: next,
-                      sku: "",
-                    });
-                    if (result.error) {
-                      setMessage(result.error);
-                      return;
-                    }
-                  }
-                }
-                setMessage("Prices updated.");
-                setSelected([]);
-                router.refresh();
-              })
-            }
-          />
-          <Button
-            label="Remove selected"
-            variant="secondary"
-            isDisabled={isPending}
-            onClick={() =>
-              startTransition(async () => {
-                for (const itemId of selected) {
-                  const result = await deleteMenuItem(itemId);
-                  if (result.error) {
-                    setMessage(result.error);
-                    return;
-                  }
-                }
-                setMessage(`${selected.length} items removed.`);
-                setSelected([]);
-                router.refresh();
-              })
-            }
-          />
-        </HStack>
-      ) : null}
-
       {message ? <Text>{message}</Text> : null}
 
       <Table
@@ -841,19 +665,6 @@ export function ItemsPanel({
         idKey="id"
         hasHover
         columns={[
-          {
-            key: "id",
-            header: "Select",
-            width: pixel(76),
-            renderCell: (row) => (
-              <CheckboxInput
-                label={`Select ${row.name}`}
-                isLabelHidden
-                value={selected.includes(row.id)}
-                onChange={(checked) => toggleSelected(row.id, checked)}
-              />
-            ),
-          },
           {
             key: "imagePath",
             header: "Photo",
