@@ -32,9 +32,12 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  // Playwright loads the test branch env. Do not spool a real page there.
-  if (process.env.E2E_STAFF_PASSWORD) {
-    return NextResponse.json({ ok: true });
+  // In development or E2E, skip physical printer spooling for bills/KOTs.
+  if (
+    process.env.E2E_STAFF_PASSWORD ||
+    (process.env.NODE_ENV !== "production" && !isTest)
+  ) {
+    return NextResponse.json({ ok: true, printer: "dev-noop" });
   }
   try {
     const printed = await printSlip(slip, kind, { isTest });
