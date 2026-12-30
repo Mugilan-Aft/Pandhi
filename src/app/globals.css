@@ -1284,7 +1284,11 @@ dialog[open] > div {
 
 [data-astryx-theme="restaurant"]
   .pos-item-card:active:not([aria-disabled="true"]) {
-  background-color: color-mix(in srgb, var(--color-accent) 22%, white);
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 22%,
+    var(--color-background-surface)
+  );
 }
 
 [data-astryx-theme="restaurant"]

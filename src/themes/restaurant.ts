@@ -29,6 +29,11 @@ export const staffPalette = {
   gaugeLime: "#77050F",
   darkPage: "#1F1918",
   darkSurface: "#302522",
+  darkBorder: "#4B3B36",
+  darkFieldBorder: "#5C4943",
+  darkAccent: "#8F111D",
+  darkAccentTint: "#3F1C1E",
+  darkDisabledBg: "#261E1C",
   darkText: "#F3EBE1",
   darkMuted: "#C9BDB0",
   fieldBorder: "#D8C7BC",
@@ -145,11 +150,11 @@ function themeFields(brand: RestaurantBrandSettings) {
       "--color-chart-yellow": `light-dark(${staffPalette.chartYellow}, ${dark("--color-warning")})`,
       "--color-gauge-lime": `light-dark(${staffPalette.gaugeLime}, ${dark("--color-success")})`,
       "--color-confirm": `light-dark(${staffPalette.confirm}, ${dark("--color-success")})`,
-      "--color-on-confirm": `light-dark(${staffPalette.surface}, ${dark("--color-on-accent")})`,
-      "--color-accent-tint": `light-dark(${staffPalette.accentTint}, ${dark("--color-accent-muted")})`,
-      "--color-accent-strong": `light-dark(${staffPalette.accentStrong}, ${dark("--color-accent")})`,
-      "--color-field-border": `light-dark(${staffPalette.fieldBorder}, ${staffPalette.darkSurface})`,
-      "--color-disabled-bg": `light-dark(${staffPalette.disabledBg}, ${staffPalette.darkSurface})`,
+      "--color-on-confirm": `light-dark(${staffPalette.surface}, ${staffPalette.surface})`,
+      "--color-accent-tint": `light-dark(${staffPalette.accentTint}, ${staffPalette.darkAccentTint})`,
+      "--color-accent-strong": `light-dark(${staffPalette.accentStrong}, ${staffPalette.darkAccent})`,
+      "--color-field-border": `light-dark(${staffPalette.fieldBorder}, ${staffPalette.darkFieldBorder})`,
+      "--color-disabled-bg": `light-dark(${staffPalette.disabledBg}, ${staffPalette.darkDisabledBg})`,
       "--color-disabled-text": `light-dark(${staffPalette.muted}, ${staffPalette.darkMuted})`,
     },
     tokens: {
@@ -185,16 +190,16 @@ function themeFields(brand: RestaurantBrandSettings) {
       "--color-accent": pair(
         brand.primary,
         brand.primary === staffPalette.primary
-          ? staffPalette.accentTint
+          ? staffPalette.darkAccent
           : dark("--color-accent"),
       ),
       "--color-on-accent": pair(
         staffPalette.surface,
         brand.primary === staffPalette.primary
-          ? staffPalette.text
+          ? staffPalette.surface
           : dark("--color-on-accent"),
       ),
-      "--color-border": pair(staffPalette.line, staffPalette.darkSurface),
+      "--color-border": pair(staffPalette.line, staffPalette.darkBorder),
       "--color-border-emphasized": pair(
         staffPalette.text,
         staffPalette.darkMuted,
