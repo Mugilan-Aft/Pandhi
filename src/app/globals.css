@@ -1248,6 +1248,14 @@ dialog[open] > div {
 [data-astryx-theme="restaurant"] .pos-qty-badge {
   font-size: 0.875rem;
   font-weight: 700;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: fit-content;
+  overflow: visible;
+}
+
+[data-astryx-theme="restaurant"] .pos-qty {
+  flex: 0 0 auto;
 }
 
 [data-astryx-theme="restaurant"] .pos-sold-out {
