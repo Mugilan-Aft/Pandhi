@@ -78,7 +78,7 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-columns: minmax(0, 1fr) 440px;
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   flex: 1 1 0;
@@ -375,8 +375,8 @@ body {
 }
 
 [data-astryx-theme="restaurant"] .pos-bill {
-  width: 372px;
-  min-width: 372px;
+  width: 440px;
+  min-width: 440px;
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -463,15 +463,18 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-order-line {
   flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 10px;
   min-width: 0;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-container);
-  padding: var(--spacing-1) var(--spacing-2);
+  padding: 10px 12px;
 }
 
 [data-astryx-theme="restaurant"] .pos-line-main {
   flex: 1 1 0;
   min-width: 0;
+  gap: 6px;
 }
 
 [data-astryx-theme="restaurant"] .pos-line-name {
@@ -480,6 +483,7 @@ body {
 }
 
 [data-astryx-theme="restaurant"] .pos-line-price {
+  flex: 0 0 auto;
   white-space: nowrap;
 }
 
@@ -517,7 +521,7 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-qty-field {
   flex: 0 0 auto;
-  width: 4rem;
+  width: 3.25rem;
 }
 
 [data-astryx-theme="restaurant"]
