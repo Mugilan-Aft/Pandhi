@@ -276,11 +276,7 @@ export function OrderPanel({
                 className="pos-row pos-total"
               >
                 <Text weight="bold">Payable amount</Text>
-                <Text
-                  weight="bold"
-                  className="pos-total-amount"
-                  hasTabularNumbers
-                >
+                <Text weight="bold" size="lg" hasTabularNumbers>
                   {formatRupees(quote.total_paise)}
                 </Text>
               </HStack>
@@ -300,7 +296,7 @@ export function OrderPanel({
             className="pos-row pos-total"
           >
             <Text weight="bold">Payable amount</Text>
-            <Text weight="bold" className="pos-total-amount" hasTabularNumbers>
+            <Text weight="bold" size="lg" hasTabularNumbers>
               {formatRupees(savedBill.totalPaise)}
             </Text>
           </HStack>
@@ -361,7 +357,6 @@ function LineQty({
         label={`Decrease ${label}`}
         tooltip={`Decrease ${label}`}
         isIconOnly
-        variant="secondary"
         size="sm"
         className="pos-icon"
         icon={<AppIcon name="remove" />}
@@ -397,7 +392,7 @@ function LineQty({
         label={`Increase ${label}`}
         tooltip={`Increase ${label}`}
         isIconOnly
-        variant="secondary"
+        variant="primary"
         size="sm"
         className="pos-icon"
         icon={<AppIcon name="add" />}
