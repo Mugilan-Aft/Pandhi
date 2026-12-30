@@ -435,7 +435,7 @@ export function FloorMap({
                     table.qrToken,
                     window.location.origin,
                   );
-                  if (!link.forPrint) {
+                  if (!link.forPrint && process.env.NODE_ENV === "production") {
                     setSavedQr({ error: QR_NOT_PUBLIC, message: null });
                     return;
                   }

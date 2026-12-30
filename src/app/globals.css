@@ -1038,20 +1038,30 @@ dialog[open] > div {
    bottom as in the reference. The pill keeps the word and icon. */
 [data-astryx-theme="restaurant"] .pos-tile {
   border-bottom-width: 0.375rem;
+  min-height: 156px;
 }
 
-/* Give status pills, badges, and tokens comfortable breathing space across all screens. */
+/* Give status pills, badges, and tokens comfortable height & breathing space across all screens. */
 [data-astryx-theme="restaurant"]
   [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge) {
-  padding: 5px 12px;
+  padding: 7px 14px;
+  min-height: 30px;
+  font-size: 0.875rem;
   gap: 6px;
   line-height: 1.25;
 }
 
 [data-astryx-theme="restaurant"] [class*="token"] {
-  padding: 4px 10px;
+  padding: 5px 12px;
   gap: 6px;
   line-height: 1.25;
+}
+
+/* Keep select dropdowns and adjacent action buttons uniform height in dialogs. */
+[data-astryx-theme="restaurant"]
+  dialog[open]
+  :is([role="combobox"], button:not([is-icon-only])) {
+  min-height: 44px;
 }
 
 [data-astryx-theme="restaurant"] .pos-tile[data-status="free"] {

@@ -233,10 +233,10 @@ function themeFields(brand: RestaurantBrandSettings) {
       },
       badge: {
         base: {
-          fontSize: "0.8125rem",
+          fontSize: "0.875rem",
           fontWeight: "var(--font-weight-semibold)",
-          paddingBlock: "5px",
-          paddingInline: "12px",
+          paddingBlock: "7px",
+          paddingInline: "14px",
           gap: "6px",
           lineHeight: "1.25",
         },
