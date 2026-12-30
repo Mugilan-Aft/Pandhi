@@ -98,6 +98,7 @@ export function LoginForm({
             ref={emailRef}
             label="Email"
             type="email"
+            placeholder="pandhi123@gmail.com"
             value={email}
             onChange={setEmail}
             onKeyDown={onKeyDown}

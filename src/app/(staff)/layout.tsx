@@ -4,10 +4,8 @@ import { connection } from "next/server";
 
 import { StaffShell } from "@/app/(staff)/staff-shell";
 import { isOfflineSession, requireStaff } from "@/lib/auth/dal";
-import { degradedDescription } from "@/lib/auth/resilience";
-import { getSessionUser } from "@/lib/auth/session";
+import { SINGLE_LOGIN_EMAIL } from "@/lib/auth/single-login";
 import { createReadClient } from "@/lib/db/server";
-import { networkCauseForBanner } from "@/lib/network-self-test";
 import { schemaCheckSnapshot } from "@/lib/schema-status";
 import { ServerUpdatePending } from "@/components/staff/server-update-pending";
 import { brandFromSettings } from "@/themes/restaurant";
@@ -37,7 +35,7 @@ async function StaffFrame({ children }: { children: ReactNode }) {
     );
   }
   const db = await createReadClient(staff.userId);
-  const [{ data: restaurant }, { data: terminals }, session] =
+  const [{ data: restaurant }, { data: terminals }, cookieStore, offline] =
     await Promise.all([
       db
         .from("restaurants")
@@ -49,9 +47,9 @@ async function StaffFrame({ children }: { children: ReactNode }) {
         .select("id, name")
         .eq("restaurant_id", staff.restaurantId)
         .order("name"),
-      getSessionUser(),
+      cookies(),
+      isOfflineSession(),
     ]);
-  const cookieStore = await cookies();
   const selectedTerminalId = cookieStore.get("pos-terminal")?.value ?? null;
   const brand = brandFromSettings(
     restaurant?.brand,
@@ -68,14 +66,10 @@ async function StaffFrame({ children }: { children: ReactNode }) {
       role={staff.role}
       userId={staff.userId}
       staffName={staff.displayName}
-      staffEmail={session.user?.email ?? null}
-      startsOffline={await isOfflineSession()}
-      authDegraded={session.degraded}
-      authDegradedDescription={
-        session.degraded
-          ? degradedDescription(networkCauseForBanner(process.env))
-          : undefined
-      }
+      staffEmail={SINGLE_LOGIN_EMAIL}
+      startsOffline={offline}
+      authDegraded={false}
+      authDegradedDescription={undefined}
       terminals={terminals ?? []}
       selectedTerminalId={selectedTerminalId}
       navCollapsed={cookieStore.get("pos-nav")?.value === "collapsed"}

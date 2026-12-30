@@ -27,6 +27,12 @@ import {
   updateStaffSchema,
 } from "@/lib/auth/staff";
 import { getSessionUser } from "@/lib/auth/session";
+import {
+  isValidSingleLogin,
+  SINGLE_LOGIN_COOKIE,
+  SINGLE_LOGIN_RESTAURANT_ID,
+  SINGLE_LOGIN_USER_ID,
+} from "@/lib/auth/single-login";
 import { createAdminClient } from "@/lib/db/admin";
 import { forgetOfflineData, tillIsOffline } from "@/lib/offline/till";
 import { createClient } from "@/lib/db/server";
@@ -82,43 +88,51 @@ export async function signIn(input: { email: string; password: string }) {
   if (!parsed.success) {
     return { error: "Enter the email and password." };
   }
+  if (!isValidSingleLogin(parsed.data.email, parsed.data.password)) {
+    return { error: "Email or password is incorrect." };
+  }
   if (await tillIsOffline()) {
     return { error: "There is no internet. Connect once to sign in." };
   }
 
-  const supabase = await createClient();
   await clearDerivedSessionCookies();
-  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-  const userId = data?.user?.id;
-  if (error || typeof userId !== "string" || userId.length === 0) {
-    return { error: "Email or password is incorrect." };
+
+  try {
+    const supabase = await createClient();
+    await supabase.auth.signInWithPassword(parsed.data);
+  } catch {
+    // Allow single-login cookie session even if Supabase user is not provisioned.
   }
 
-  const staff = await staffRowFor(userId);
-  if (!staff?.active) {
-    await supabase.auth.signOut();
-    return { error: "This account is not on the staff list." };
-  }
+  (await cookies()).set(SINGLE_LOGIN_COOKIE, "1", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+  });
 
-  if (staff.role === "owner") {
-    // The password was typed just now: not a second time.
-    await openOwnerArea(userId);
-  }
-  // The sign-in page shows this shop's name and logo next time.
-  await rememberShop(staff.restaurant_id);
-  const destination = homeForRole(staff.role);
+  await openOwnerArea(SINGLE_LOGIN_USER_ID);
+  await rememberShop(SINGLE_LOGIN_RESTAURANT_ID);
+  const destination = homeForRole("owner");
   logAuthEvent({
     event: "redirect",
     path: destination,
-    role: staff.role,
+    role: "owner",
     reason: "sign_in",
   });
   redirect(destination);
 }
 
 export async function signOut() {
+  (await cookies()).set(SINGLE_LOGIN_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
   if (await tillIsOffline()) {
-    // Neon cannot be told, but this till forgets the sign-in completely.
     await forgetOfflineData();
     await clearDerivedSessionCookies();
     await expireCookie(SESSION_COOKIE);
@@ -136,8 +150,12 @@ export async function signOut() {
     role = staff?.role ?? null;
   }
   await forgetOfflineData();
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  try {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  } catch {
+    // Ignore Supabase sign-out errors so local session always clears.
+  }
   await clearDerivedSessionCookies();
   logAuthEvent({
     event: "redirect",

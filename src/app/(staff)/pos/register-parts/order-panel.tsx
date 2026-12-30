@@ -229,7 +229,7 @@ export function OrderPanel({
         {lines.length === 0 && !showingSaved ? (
           <Text type="supporting">Add an item to see the total.</Text>
         ) : lines.length > 0 && !showingSaved ? (
-          quote && !quoteLoading ? (
+          quote ? (
             <VStack gap={1} className="pos-summary">
               <HStack hAlign="between" width="100%" className="pos-row">
                 <Text>Subtotal</Text>

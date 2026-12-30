@@ -7,6 +7,7 @@ import {
 } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
+import { SINGLE_LOGIN_COOKIE } from "@/lib/auth/single-login";
 import type { Database } from "@/lib/db/database.types";
 import { getPublicEnv } from "@/lib/env";
 import { snapshotFetch } from "@/lib/offline/snapshot";
@@ -44,10 +45,19 @@ async function getBypassAccessToken(): Promise<string | null> {
   return token;
 }
 
+let cachedBypassClient: { client: DataClient; expiresAt: number } | null =
+  null;
+
 async function createBypassOwnerClient(): Promise<DataClient> {
+  if (
+    cachedBypassClient &&
+    cachedBypassClient.expiresAt > Date.now() + 60_000
+  ) {
+    return cachedBypassClient.client;
+  }
   const env = getPublicEnv();
   const token = await getBypassAccessToken();
-  return createSupabaseClient<Database>(
+  const client = createSupabaseClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     {
@@ -57,6 +67,10 @@ async function createBypassOwnerClient(): Promise<DataClient> {
         : {}),
     },
   );
+  if (token && cachedBypassToken) {
+    cachedBypassClient = { client, expiresAt: cachedBypassToken.expiresAt };
+  }
+  return client;
 }
 
 function createSupabaseServerClient(
@@ -96,6 +110,10 @@ function createSupabaseServerClient(
  * session JWT so Postgres RLS and `auth.uid()` RPCs see an active `owner`.
  */
 export async function createClient(): Promise<DataClient> {
+  const cookieStore = await cookies();
+  if (cookieStore.get(SINGLE_LOGIN_COOKIE)?.value === "1") {
+    return createBypassOwnerClient();
+  }
   const client = await createSupabaseServerClient();
   try {
     const {

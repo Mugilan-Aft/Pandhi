@@ -9,6 +9,11 @@ import { homeForRole, type StaffRole } from "@/lib/auth/nav";
 import { staffDisplayLabel } from "@/lib/auth/staff";
 import { SESSION_COOKIE } from "@/lib/auth/data-token";
 import { getSessionUser } from "@/lib/auth/session";
+import {
+  SINGLE_LOGIN_COOKIE,
+  SINGLE_LOGIN_RESTAURANT_ID,
+  SINGLE_LOGIN_USER_ID,
+} from "@/lib/auth/single-login";
 import { AuthUnavailableError } from "@/lib/auth/unavailable";
 import { createAdminClient } from "@/lib/db/admin";
 import type { OfflineStaff } from "@/lib/offline/identity";
@@ -65,20 +70,32 @@ const readStaffSession = cache(async () => {
           row: null,
         };
   }
-  const { user } = await getSessionUser();
+  const cookieStore = await cookies();
+  const hasSingleSession =
+    cookieStore.get(SINGLE_LOGIN_COOKIE)?.value === "1";
   const bypassRow = {
-    restaurant_id: "00000000-0000-0000-0000-000000000001",
+    restaurant_id: SINGLE_LOGIN_RESTAURANT_ID,
     role: "owner" as StaffRole,
     active: true,
     display_name: "Owner",
   };
-  if (!user) {
+  if (hasSingleSession) {
     return {
-      userId: "931e5b7f-fd69-4162-a19e-06a44143d082",
+      userId: SINGLE_LOGIN_USER_ID,
       hasError: false,
       degraded: false,
       offline: false,
       row: bypassRow,
+    };
+  }
+  const { user } = await getSessionUser();
+  if (!user) {
+    return {
+      userId: null,
+      hasError: false,
+      degraded: false,
+      offline: false,
+      row: null,
     };
   }
   const userId = user.id;

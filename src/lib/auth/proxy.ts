@@ -1,9 +1,6 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
-import { logAuthEvent } from "@/lib/auth/log";
-import { isTransientError } from "@/lib/auth/resilience";
-import { getPublicEnv } from "@/lib/env";
+import { SINGLE_LOGIN_COOKIE } from "@/lib/auth/single-login";
 import { tillIsOffline } from "@/lib/offline/till";
 
 /** Set on requests let through while Supabase Auth could not be reached. */
@@ -42,53 +39,19 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  let response = NextResponse.next({ request: { headers: requestHeaders } });
-  const env = getPublicEnv();
+  const hasSingleSession =
+    request.cookies.get(SINGLE_LOGIN_COOKIE)?.value === "1";
 
-  const supabase = createServerClient(
-    env.NEXT_PUBLIC_SUPABASE_URL,
-    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
-          response = NextResponse.next({
-            request: { headers: requestHeaders },
-          });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options),
-          );
-        },
-      },
-    },
-  );
-
-  try {
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser();
-
-    if (error && isTransientError(error)) {
-      requestHeaders.set(AUTH_DEGRADED_HEADER, "1");
-      return NextResponse.next({ request: { headers: requestHeaders } });
+  if (hasSingleSession) {
+    if (request.nextUrl.pathname === "/login") {
+      return NextResponse.redirect(new URL("/pos", request.url));
     }
-
-    // Auth bypass enabled: do not redirect unauthenticated requests to /login.
-    if (!user && !isPublicRoute(request.nextUrl.pathname)) {
-      return response;
-    }
-  } catch (error) {
-    if (isTransientError(error)) {
-      requestHeaders.set(AUTH_DEGRADED_HEADER, "1");
-      return NextResponse.next({ request: { headers: requestHeaders } });
-    }
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  return response;
+  if (!isPublicRoute(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
