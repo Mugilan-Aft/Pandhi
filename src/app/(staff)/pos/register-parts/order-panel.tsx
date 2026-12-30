@@ -81,16 +81,12 @@ export function OrderPanel({
           <Text type="supporting" maxLines={1} className="pos-bill-number">
             {billTitle}
           </Text>
-          {cartCount > 0 ? (
-            <Text type="supporting" className="pos-count">
-              · {cartCount} {cartCount === 1 ? "item" : "items"}
-            </Text>
-          ) : null}
         </HStack>
         <HStack gap={1} vAlign="center">
           <Button
-            label="Clear"
-            tooltip="Clear order"
+            label="Reset order"
+            tooltip="Reset order"
+            isIconOnly
             variant="secondary"
             size="sm"
             icon={<AppIcon name="delete" />}
@@ -123,37 +119,42 @@ export function OrderPanel({
               <Text>No items yet.</Text>
             ) : (
               savedBill.lines.map((line) => (
-              <div key={line.key} className="pos-order-line">
-                <DishPhoto src={line.imageUrl} size="thumb" />
-                <VStack gap={2} hAlign="start" className="pos-line-main">
+                <HStack
+                  key={line.key}
+                  gap={2}
+                  vAlign="center"
+                  width="100%"
+                  className="pos-order-line"
+                >
+                  <DishPhoto src={line.imageUrl} size="thumb" />
+                  <VStack gap={0.5} hAlign="start" className="pos-line-main">
+                    <Text
+                      weight="semibold"
+                      maxLines={1}
+                      className="pos-line-name"
+                    >
+                      {line.itemName}
+                    </Text>
+                    <HStack gap={1} vAlign="center" wrap="wrap">
+                      {variantLabel(line.variantName) ? (
+                        <Token
+                          size="sm"
+                          label={variantLabel(line.variantName)}
+                        />
+                      ) : null}
+                      {line.note ? <Token size="sm" label={line.note} /> : null}
+                      <Text type="supporting">× {line.qty}</Text>
+                    </HStack>
+                  </VStack>
                   <Text
                     weight="semibold"
-                    maxLines={1}
-                    className="pos-line-name"
+                    hasTabularNumbers
+                    className="pos-line-price"
                   >
-                    {line.itemName}
+                    {formatRupees(line.preTaxPaise)}
                   </Text>
-                  <HStack gap={1} vAlign="center" wrap="wrap">
-                    {variantLabel(line.variantName) ? (
-                      <Token
-                        size="sm"
-                        label={variantLabel(line.variantName)}
-                      />
-                    ) : null}
-                    {line.note ? <Token size="sm" label={line.note} /> : null}
-                    <Text type="supporting">× {line.qty}</Text>
-                  </HStack>
-                </VStack>
-                <Text
-                  weight="semibold"
-                  hasTabularNumbers
-                  className="pos-line-price"
-                >
-                  {formatRupees(line.preTaxPaise)}
-                </Text>
-                <span />
-              </div>
-            ))
+                </HStack>
+              ))
             )
           ) : lines.length === 0 ? (
             <Text>No items yet.</Text>
@@ -164,9 +165,15 @@ export function OrderPanel({
                 priced?.variant_name || line.variantName,
               );
               return (
-                <div key={line.key} className="pos-order-line">
+                <HStack
+                  key={line.key}
+                  gap={2}
+                  vAlign="center"
+                  width="100%"
+                  className="pos-order-line"
+                >
                   <DishPhoto src={line.imageUrl} size="thumb" />
-                  <VStack gap={2} hAlign="start" className="pos-line-main">
+                  <VStack gap={0.5} hAlign="start" className="pos-line-main">
                     <Text
                       weight="semibold"
                       maxLines={1}
@@ -174,7 +181,7 @@ export function OrderPanel({
                     >
                       {priced?.item_name || line.itemName}
                     </Text>
-                    <HStack gap={1.5} vAlign="center" wrap="wrap">
+                    <HStack gap={1} vAlign="center" wrap="wrap">
                       {variantName ? (
                         <Token size="sm" label={variantName} />
                       ) : null}
@@ -196,9 +203,7 @@ export function OrderPanel({
                     >
                       {formatRupees(priced.pre_tax_paise)}
                     </Text>
-                  ) : (
-                    <span />
-                  )}
+                  ) : null}
                   <Button
                     label={`Remove ${line.label}`}
                     tooltip={`Remove ${line.label}`}
@@ -209,11 +214,16 @@ export function OrderPanel({
                     icon={<AppIcon name="delete" />}
                     onClick={() => onRemove(line.key)}
                   />
-                </div>
+                </HStack>
               );
             })
           )}
         </VStack>
+        {cartCount > 0 ? (
+          <Text type="supporting" className="pos-count">
+            {cartCount} {cartCount === 1 ? "item" : "items"}
+          </Text>
+        ) : null}
       </VStack>
       <VStack gap={1} className="pos-bill-foot">
         {lines.length === 0 && !showingSaved ? (
@@ -346,7 +356,7 @@ function LineQty({
   }
 
   return (
-    <HStack gap={0} vAlign="center" className="pos-stepper">
+    <HStack gap={1} vAlign="center" className="pos-stepper">
       <Button
         label={`Decrease ${label}`}
         tooltip={`Decrease ${label}`}
