@@ -1353,14 +1353,19 @@ dialog[open] > div {
 }
 
 [data-astryx-theme="restaurant"] .login-header {
-  padding-bottom: 12px;
+  padding-bottom: 16px;
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
+[data-astryx-theme="restaurant"] .login-brand-row {
+  gap: 20px;
+}
+
 [data-astryx-theme="restaurant"] .login-title {
+  font-family: var(--font-noto-tamil), "Noto Sans Tamil", var(--font-jakarta), sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--color-text-primary);
 }
 
@@ -1375,6 +1380,16 @@ dialog[open] > div {
 
 [data-astryx-theme="restaurant"] .login-fields input {
   min-height: 48px;
+}
+
+[data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill,
+[data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill:hover,
+[data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-background-surface) inset;
+  box-shadow: 0 0 0 1000px var(--color-background-surface) inset;
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 [data-astryx-theme="restaurant"] .login-submit {

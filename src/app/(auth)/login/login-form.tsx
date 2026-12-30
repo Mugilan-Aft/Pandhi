@@ -17,7 +17,6 @@ import {
 import { PosLogo } from "@/components/staff/pos-logo";
 import { ShopLogo } from "@/components/staff/shop-logo";
 import { signIn } from "@/lib/auth/actions";
-import { rememberedEmail, rememberEmail } from "@/lib/auth/last-email";
 import { PRODUCT_CREDIT } from "@/lib/brand";
 
 export function LoginForm({
@@ -35,12 +34,10 @@ export function LoginForm({
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  // The next cashier often types only a password; another one changes the email.
+  // Focus the email field on mount without pre-filling credentials.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const last = rememberedEmail();
-      setEmail((current) => current || last);
-      (last ? passwordRef : emailRef).current?.focus();
+      emailRef.current?.focus();
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -51,8 +48,6 @@ export function LoginForm({
     }
     setError(null);
     startSignIn(async () => {
-      // A right password leaves this page, so the email is kept before it.
-      rememberEmail(email);
       const result = await signIn({ email: email.trim(), password });
       if (result?.error) {
         setError(result.error);
@@ -75,11 +70,13 @@ export function LoginForm({
         <div className="login-card">
           <VStack gap={4}>
             <VStack gap={2} className="login-header">
-              <HStack gap={3} vAlign="center">
+              <HStack gap={4} vAlign="center" className="login-brand-row">
                 <PosLogo size={48} />
-                <VStack gap={0.5}>
+                <VStack gap={1}>
                   <Heading level={1} className="login-title">
-                    {shop?.name || "Amudhen"}
+                    {shop?.name && shop.name !== "Amudhen"
+                      ? shop.name
+                      : "அமுதேன்"}
                   </Heading>
                   <Text type="supporting" className="login-subtitle">
                     Pandhi Point of Sale
@@ -107,11 +104,11 @@ export function LoginForm({
                 label="Email"
                 type="email"
                 size="lg"
-                placeholder="pandhi123@gmail.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={setEmail}
                 onKeyDown={onKeyDown}
-                autoComplete="username"
+                autoComplete="off"
               />
               <TextInput
                 ref={passwordRef}
