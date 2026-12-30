@@ -1939,9 +1939,10 @@ dialog[open] > div {
 }
 
 [data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
-  flex: 0 0 auto;
-  width: auto;
-  margin-left: auto;
+  flex: 1 1 auto;
+  width: 100%;
+  margin-left: 0;
+  justify-content: center;
   padding-inline: var(--spacing-3);
 }
 
