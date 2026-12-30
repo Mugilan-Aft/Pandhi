@@ -18,7 +18,7 @@ export const staffPalette = {
   primaryHover: "#5E040C",
   accentStrong: "#77050F",
   accentTint: "#F8E9E9",
-  confirm: "#77050F",
+  confirm: "#15803D",
   text: "#2B1B1B",
   muted: "#6B5B57",
   line: "#E6D8C8",
@@ -233,8 +233,12 @@ function themeFields(brand: RestaurantBrandSettings) {
       },
       badge: {
         base: {
-          fontSize: "0.75rem",
+          fontSize: "0.8125rem",
           fontWeight: "var(--font-weight-semibold)",
+          paddingBlock: "5px",
+          paddingInline: "12px",
+          gap: "6px",
+          lineHeight: "1.25",
         },
       },
       card: {

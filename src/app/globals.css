@@ -1023,6 +1023,15 @@ dialog[open] > div {
   border-bottom-width: 0.375rem;
 }
 
+/* Give status pills and badges comfortable breathing space. */
+[data-astryx-theme="restaurant"]
+  .staff-body
+  [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge) {
+  padding: 5px 12px;
+  gap: 6px;
+  line-height: 1.25;
+}
+
 [data-astryx-theme="restaurant"] .pos-tile[data-status="free"] {
   border-bottom-color: var(--color-success);
 }
