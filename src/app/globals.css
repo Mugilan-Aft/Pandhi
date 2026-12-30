@@ -142,7 +142,10 @@ body {
   .staff-frame
   .pos-continue[aria-disabled="true"],
 [data-astryx-theme="restaurant"] .staff-frame .pos-continue:disabled {
-  opacity: 0.45;
+  opacity: 1;
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
 }
 
 [data-astryx-theme="restaurant"] .pos-shop-title {
@@ -1253,19 +1256,108 @@ dialog[open] > div {
 
 /* Checkout: three columns — bill summary, order details, payment. */
 [data-astryx-theme="restaurant"] .pos-checkout-grid {
-  grid-template-columns: minmax(0, 28fr) minmax(0, 34fr) minmax(0, 38fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   align-items: stretch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
 }
 
-[data-astryx-theme="restaurant"] .pos-checkout-details,
-[data-astryx-theme="restaurant"] .pos-checkout-pay {
+[data-astryx-theme="restaurant"] .pos-checkout-col {
+  padding: 20px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 10px;
+  background-color: var(--color-background-surface);
   min-width: 0;
 }
 
-[data-astryx-theme="restaurant"] .pos-checkout-details {
-  padding: var(--spacing-3);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-container);
+[data-astryx-theme="restaurant"] .pos-checkout-summary {
+  background-color: var(--color-background-body);
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout .pos-checkout-heading {
+  margin: 0;
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+[data-astryx-theme="restaurant"] .pos-checkout :is(label, .pos-field-label) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+[data-astryx-theme="restaurant"] .pos-field-error {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-error);
+  margin-top: 4px;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  :is(input, select, [role="combobox"], button.choice-button, .pos-split-toggle) {
+  min-height: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--color-field-border);
+  padding-inline: 14px;
+  font-size: 1rem;
+}
+
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  :is(input, select, [role="combobox"]):focus,
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  :is(input, select, [role="combobox"]):focus-visible,
+[data-astryx-theme="restaurant"]
+  .pos-checkout
+  :is(button.choice-button[aria-checked="true"], .pos-split-toggle[aria-pressed="true"]) {
+  border-color: var(--color-accent);
+}
+
+[data-astryx-theme="restaurant"] .pos-method-choices,
+[data-astryx-theme="restaurant"] .pos-split-methods {
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-method-choices > div,
+[data-astryx-theme="restaurant"] .pos-split-methods > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-upi-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+[data-astryx-theme="restaurant"] .pos-upi-fields > * {
+  min-width: 0;
+  width: 100%;
+}
+
+[data-astryx-theme="restaurant"] .pos-split-row {
+  padding: 14px;
+  border: 1px solid var(--color-field-border);
+  border-radius: 10px;
+  background-color: var(--color-background-surface);
+}
+
+[data-astryx-theme="restaurant"] .pos-split-row.pos-amount-active {
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+
+[data-astryx-theme="restaurant"] .pos-remaining-row {
+  padding-top: 6px;
 }
 
 [data-astryx-theme="restaurant"] .pos-customer-row > * {
@@ -1286,25 +1378,24 @@ dialog[open] > div {
 
 /* Split payment off: an outlined button like an unselected choice. */
 [data-astryx-theme="restaurant"] .pos-split-toggle[aria-pressed="false"] {
-  border: var(--border-width) solid
-    color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+  border: 1px solid var(--color-field-border);
   background-color: var(--color-background-surface);
 }
 
-/* Checkout fits 1366x650 without scrolling: slimmer rows in the popup. */
+/* Checkout fits 1366x768 with scrolling modal body and fixed header/footer. */
 [data-astryx-theme="restaurant"]
   .pos-checkout
   .choice-buttons-pos
   .choice-button,
 [data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
-  height: 2.5rem;
-  min-height: 2.5rem;
+  height: 48px;
+  min-height: 48px;
 }
 
-/* Keyboard and numpad: the amount row they type into is highlighted. */
+/* Keyboard and numpad: the amount row they type into has a single 1px maroon border. */
 [data-astryx-theme="restaurant"] .pos-split-row.pos-amount-active {
-  border-color: var(--color-accent-strong);
-  box-shadow: 0 0 0 1px var(--color-accent-strong);
+  border-color: var(--color-accent);
+  box-shadow: none;
 }
 
 [data-astryx-theme="restaurant"] .pos-checkout:focus {
@@ -1961,7 +2052,7 @@ dialog[open] > div {
     flex-direction: column;
     flex-wrap: nowrap;
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
   }
 
   /* Totals sit at the foot of the bill summary. */

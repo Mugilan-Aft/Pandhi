@@ -31,6 +31,8 @@ export const staffPalette = {
   darkSurface: "#302522",
   darkText: "#F3EBE1",
   darkMuted: "#C9BDB0",
+  fieldBorder: "#D8C7BC",
+  disabledBg: "#E9E1D8",
   /** Earlier sample brands. Treated as unset so the PANDHI palette stays. */
   retiredPrimary: "#8C3A2F",
   retiredForest: "#075A2E",
@@ -146,6 +148,9 @@ function themeFields(brand: RestaurantBrandSettings) {
       "--color-on-confirm": `light-dark(${staffPalette.surface}, ${dark("--color-on-accent")})`,
       "--color-accent-tint": `light-dark(${staffPalette.accentTint}, ${dark("--color-accent-muted")})`,
       "--color-accent-strong": `light-dark(${staffPalette.accentStrong}, ${dark("--color-accent")})`,
+      "--color-field-border": `light-dark(${staffPalette.fieldBorder}, ${staffPalette.darkSurface})`,
+      "--color-disabled-bg": `light-dark(${staffPalette.disabledBg}, ${staffPalette.darkSurface})`,
+      "--color-disabled-text": `light-dark(${staffPalette.muted}, ${staffPalette.darkMuted})`,
     },
     tokens: {
       ...shapeTokens,

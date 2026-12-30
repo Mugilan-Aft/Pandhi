@@ -3459,6 +3459,11 @@ export function Register({
                       options={kindOptions}
                       className="pos-kind-choices"
                     />
+                    {!kindChosen ? (
+                      <Text className="pos-field-error" role="status">
+                        Order type is required
+                      </Text>
+                    ) : null}
                   </VStack>
                 )}
                 {!settlingBill && kindChosen && checkoutKind === "ac" ? (
@@ -3611,69 +3616,66 @@ export function Register({
                         return (
                           <VStack
                             key={index}
-                            gap={1}
+                            gap={2}
                             className={
                               activeAmount.index === index
                                 ? "pos-split-row pos-amount-active"
                                 : "pos-split-row"
                             }
                           >
-                            <HStack gap={2} vAlign="center" width="100%">
-                              <ChoiceButtons
-                                label={`Payment ${index + 1} method`}
-                                value={row.method}
-                                onChange={(value) =>
-                                  setRowMethod(index, value as TenderMethod)
-                                }
-                                options={(["cash", "upi", "card"] as const).map(
-                                  (choice) => ({
-                                    value: choice,
-                                    label: tenderMethodLabel[choice],
-                                  }),
-                                )}
-                                className="pos-split-methods"
-                              />
-                              {index === 0 ? (
-                                <TextInput
-                                  autoComplete="off"
-                                  ref={cashAmountRef}
-                                  label={`First payment, ${method}`}
-                                  isLabelHidden
-                                  placeholder={`${method} amount`}
-                                  value={row.amount}
-                                  inputMode="decimal"
-                                  onFocus={() =>
-                                    setActiveAmount({
-                                      index: 0,
-                                      field: "amount",
-                                    })
-                                  }
-                                  onChange={(value) =>
-                                    updateRow(0, { amount: value })
-                                  }
-                                />
-                              ) : (
-                                <HStack
-                                  hAlign="between"
-                                  vAlign="center"
-                                  width="100%"
-                                  className="pos-row"
-                                >
-                                  <Text>Rest by {method}</Text>
-                                  <Text hasTabularNumbers>
-                                    {splitAmount !== null
-                                      ? formatPaise(splitAmount)
-                                      : "—"}
-                                  </Text>
-                                </HStack>
+                            <ChoiceButtons
+                              label={`Payment ${index + 1} method`}
+                              isFill
+                              value={row.method}
+                              onChange={(value) =>
+                                setRowMethod(index, value as TenderMethod)
+                              }
+                              options={(["cash", "upi", "card"] as const).map(
+                                (choice) => ({
+                                  value: choice,
+                                  label: tenderMethodLabel[choice],
+                                }),
                               )}
-                            </HStack>
+                              className="pos-split-methods"
+                            />
+                            {index === 0 ? (
+                              <TextInput
+                                autoComplete="off"
+                                ref={cashAmountRef}
+                                label={`${method} amount`}
+                                placeholder={`${method} amount`}
+                                value={row.amount}
+                                inputMode="decimal"
+                                onFocus={() =>
+                                  setActiveAmount({
+                                    index: 0,
+                                    field: "amount",
+                                  })
+                                }
+                                onChange={(value) =>
+                                  updateRow(0, { amount: value })
+                                }
+                              />
+                            ) : (
+                              <HStack
+                                hAlign="between"
+                                vAlign="center"
+                                width="100%"
+                                className="pos-row pos-split-rest"
+                              >
+                                <Text>Rest by {method}</Text>
+                                <Text hasTabularNumbers>
+                                  {splitAmount !== null
+                                    ? formatPaise(splitAmount)
+                                    : "—"}
+                                </Text>
+                              </HStack>
+                            )}
                             {row.method === "cash" ? (
                               <TextInput
                                 autoComplete="off"
                                 ref={cashReceivedRef}
                                 label="Cash received"
-                                isLabelHidden
                                 placeholder="Cash received (exact if empty)"
                                 value={row.tender}
                                 inputMode="decimal"
@@ -3755,7 +3757,12 @@ export function Register({
                             }
                           />
                         ) : null}
-                        <HStack gap={2} width="100%" className="pos-upi-fields">
+                        <HStack
+                          gap={2}
+                          vAlign="start"
+                          width="100%"
+                          className="pos-upi-fields"
+                        >
                           <TextInput
                             autoComplete="off"
                             label="UTR, last 4"
@@ -3813,6 +3820,20 @@ export function Register({
                       />
                     ) : null,
                   )}
+                  {payments.length === 2 &&
+                  remainder !== null &&
+                  remainder > 0 ? (
+                    <HStack
+                      hAlign="between"
+                      width="100%"
+                      className="pos-row pos-remaining-row"
+                    >
+                      <Text weight="bold">Remaining</Text>
+                      <Text weight="bold" hasTabularNumbers>
+                        {formatPaise(remainder)}
+                      </Text>
+                    </HStack>
+                  ) : null}
                 </VStack>
 
                 {settlingBill?.needsReason && !needsPrint ? (
@@ -3945,14 +3966,6 @@ export function Register({
                     >
                       <Text>Short by</Text>
                       <Text hasTabularNumbers>{formatPaise(shortPaise)}</Text>
-                    </HStack>
-                  ) : null}
-                  {payments.length === 2 &&
-                  remainder !== null &&
-                  remainder > 0 ? (
-                    <HStack hAlign="between" width="100%" className="pos-row">
-                      <Text>Remaining</Text>
-                      <Text hasTabularNumbers>{formatPaise(remainder)}</Text>
                     </HStack>
                   ) : null}
                 </VStack>
