@@ -78,7 +78,7 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px;
+  grid-template-columns: minmax(0, 1fr) 452px;
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   flex: 1 1 0;
@@ -375,8 +375,8 @@ body {
 }
 
 [data-astryx-theme="restaurant"] .pos-bill {
-  width: 440px;
-  min-width: 440px;
+  width: 452px;
+  min-width: 452px;
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -385,7 +385,7 @@ body {
   background-color: var(--color-background-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-container);
-  padding: 0.75rem;
+  padding: 16px;
 }
 
 [data-astryx-theme="restaurant"] .pos-bill {
@@ -420,8 +420,7 @@ body {
   min-width: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
 }
 
 [data-astryx-theme="restaurant"] .pos-bill-foot {
@@ -458,13 +457,15 @@ body {
   border-color: var(--color-border);
   border-radius: var(--radius-container);
   min-width: 0;
-  padding: var(--spacing-1);
+  padding: 10px;
 }
 
 [data-astryx-theme="restaurant"] .pos-order-line {
   flex: 0 0 auto;
   flex-wrap: nowrap;
   gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   min-width: 0;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-container);
