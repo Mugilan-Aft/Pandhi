@@ -44,13 +44,10 @@ import {
 } from "@/lib/pos/no-utr-reason";
 import { previewBill, settleBill } from "@/lib/billing/actions";
 import type { OrderType, PaymentMethod } from "@/lib/billing/schema";
-import { type CustomerCard } from "@/lib/customers/schema";
 import { formatPaise, formatRupees, paiseInput } from "@/lib/money/format";
 import { createClient } from "@/lib/db/client";
 import { rupeesToPaise } from "@/lib/money/rupees";
 import {
-  attachOpenBillCustomer,
-  findCustomer,
   loadPrintState,
   loadReceipt,
   paymentRemainder,
@@ -148,9 +145,7 @@ import type {
 
 import { RegisterCatalog } from "@/app/(staff)/pos/register-parts/catalog";
 import { OrderPanel } from "@/app/(staff)/pos/register-parts/order-panel";
-import { CustomerFields } from "@/app/(staff)/pos/register-parts/customer-fields";
 import { CheckoutKeypad } from "@/app/(staff)/pos/register-parts/checkout-keypad";
-import { customerFieldState } from "@/lib/customers/checkout-customer";
 
 import "./print.css";
 import { itemLabel, variantLabel } from "@/lib/menu/variant-label";
@@ -413,7 +408,6 @@ export function Register({
   const [discountIds, setDiscountIds] = useState<string[]>([]);
   const [orderNote, setOrderNote] = useState("");
   const [quote, setQuote] = useState<Quote | null>(null);
-  const [customer, setCustomer] = useState<CustomerCard | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [draft, setDraft] = useState<{
     item: RegisterItem;
@@ -429,7 +423,7 @@ export function Register({
   const [askReason, setAskReason] = useState("");
   // Open-order tabs. The active tab's cart is the working state below
   // (lines, discounts, note, customer); `tabs` holds the snapshot.
-  const [tabs, setTabs] = useState<TabsState<CartLine, CustomerCard>>(() =>
+  const [tabs, setTabs] = useState<TabsState<CartLine, null>>(() =>
     initialTabs("tab-1"),
   );
   const [closingTabId, setClosingTabId] = useState<string | null>(null);
@@ -501,9 +495,6 @@ export function Register({
     field: "tender" | "amount";
   }>({ index: 0, field: "tender" });
   const [numLockOff, setNumLockOff] = useState(false);
-  // Checkout customer fields; a new customer is saved only on payment.
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
   const [shortPaise, setShortPaise] = useState<number | null>(null);
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [isReprinting, setIsReprinting] = useState(false);
@@ -534,7 +525,7 @@ export function Register({
     lines,
     discountIds,
     orderNote,
-    customer,
+    customer: null,
     savedBill,
     view: {
       categoryId,
@@ -577,7 +568,7 @@ export function Register({
       qty: line.qty,
       note: line.note,
     })),
-    customerId: customer?.id ?? null,
+    customerId: null,
     terminalId,
     discountIds,
     orderNote,
@@ -590,7 +581,7 @@ export function Register({
     editing?.orderType ?? orderType,
     editing ? editing.floorId : payload.floorId,
     discountIds,
-    customer?.id ?? null,
+    null,
   ]);
 
   const latest = useRef({
@@ -681,7 +672,7 @@ export function Register({
       if (cancelled) {
         return;
       }
-      const stored = loadOrderTabs<CartLine, CustomerCard>(
+      const stored = loadOrderTabs<CartLine, null>(
         restaurantId,
         cashierId,
       );
@@ -691,7 +682,6 @@ export function Register({
         setLines(tab.lines);
         setDiscountIds(tab.discountIds);
         setOrderNote(tab.orderNote);
-        setCustomer(tab.customer);
         setSavedBill(tab.savedBill);
         restoreView(tab.view);
       }
@@ -720,7 +710,6 @@ export function Register({
     lines,
     discountIds,
     orderNote,
-    customer,
     savedBill,
     categoryId,
     search,
@@ -743,7 +732,7 @@ export function Register({
       })),
       orderType: editing?.orderType ?? payload.orderType,
       discountIds: payload.discountIds,
-      customerId: customer?.id ?? null,
+      customerId: null,
       floorId: editing ? editing.floorId : payload.floorId,
     })
       .then((result) => {
@@ -777,7 +766,6 @@ export function Register({
     discountIds,
     tableId,
     payload.floorId,
-    customer?.id,
     isOffline,
     live.retryTick,
   ]);
@@ -1488,15 +1476,12 @@ export function Register({
     );
   }
 
-  /** Loads a tab's workspace: cart, customer and catalog place. */
-  function loadTab(tab: TabsState<CartLine, CustomerCard>["tabs"][number]) {
+  /** Loads a tab's workspace: cart and catalog place. */
+  function loadTab(tab: TabsState<CartLine, null>["tabs"][number]) {
     restoreView(tab.view);
     setLines(tab.lines);
     setDiscountIds(tab.discountIds);
     setOrderNote(tab.orderNote);
-    setCustomer(tab.customer);
-    setCustomerName("");
-    setCustomerPhone("");
     setQuote(null);
     setSavedBill(tab.savedBill);
     setMessage(null);
@@ -1593,56 +1578,6 @@ export function Register({
     return amount !== null && amount > 0 ? amount : null;
   }
 
-  /** Chosen customer, or a new one saved now from name and phone. */
-  async function customerForBill(): Promise<
-    { ok: true; id: string | null } | { ok: false }
-  > {
-    const fields = customerFieldState({
-      name: customerName,
-      phone: customerPhone,
-      selected: customer,
-      matches: 0,
-    });
-    if (!fields.canComplete) {
-      setMessage(fields.message);
-      return { ok: false };
-    }
-    if (customer || fields.kind !== "new") {
-      return { ok: true, id: customer?.id ?? null };
-    }
-    const saved = await findCustomer(
-      customerPhone,
-      customerName.trim() || "Guest",
-    );
-    if (saved.error || !saved.customer) {
-      setMessage(saved.error ?? "The customer was not saved.");
-      return { ok: false };
-    }
-    setCustomer(saved.customer);
-    return { ok: true, id: saved.customer.id };
-  }
-
-  /** Links the customer to open bills that do not have them yet. */
-  async function linkCustomer(
-    bill: SettlingBill,
-    customerId: string | null,
-  ): Promise<boolean> {
-    if (!customerId || customerId === bill.customerId) {
-      return true;
-    }
-    for (const part of bill.bills) {
-      const attached = await attachOpenBillCustomer({
-        billId: part.id,
-        customerId,
-      });
-      if (attached.error) {
-        setMessage(attached.error);
-        return false;
-      }
-    }
-    return true;
-  }
-
   /**
    * Kitchen slips of a browser till, as soon as the order is saved. The
    * desktop till has its own queue.
@@ -1732,17 +1667,9 @@ export function Register({
       setMessage("Choose a table in the AC room.");
       return;
     }
-    const buyer = await customerForBill();
-    if (!buyer.ok) {
-      return;
-    }
     let bill = settlingBill;
-    if (bill) {
-      if (!(await linkCustomer(bill, buyer.id))) {
-        return;
-      }
-    } else {
-      const placed = await placeRegister({ ...payload, customerId: buyer.id });
+    if (!bill) {
+      const placed = await placeRegister({ ...payload, customerId: null });
       if (placed.error || !placed.bill || typeof placed.bill !== "object") {
         setMessage(placed.error ?? "The order was not saved.");
         return;
@@ -1786,7 +1713,7 @@ export function Register({
         bills: parts,
         print: "needed",
         needsReason: false,
-        customerId: buyer.id,
+        customerId: null,
       };
       // Before printing, so a lost connection never bills the cart twice.
       setSettlingBill(bill);
@@ -1807,7 +1734,7 @@ export function Register({
       setMessage(result.error ?? "The bill could not be printed.");
       return;
     }
-    setSettlingBill(settlingFrom(result.state, buyer.id ?? bill.customerId));
+    setSettlingBill(settlingFrom(result.state, bill.customerId));
     setMessage(null);
     requestAnimationFrame(() => cashReceivedRef.current?.focus());
     // A bill saved earlier: only KOTs that did not print yet.
@@ -2070,9 +1997,6 @@ export function Register({
     setSettlingBill(null);
     setDiscountIds([]);
     setOrderNote("");
-    setCustomer(null);
-    setCustomerName("");
-    setCustomerPhone("");
     setNonAc(false);
     setCheckoutStep(null);
     setOpenBill(null);
@@ -2183,10 +2107,6 @@ export function Register({
     setRemainder(balance.remainder);
     if (balance.remainder !== 0) {
       setMessage("Payments must equal the bill total.");
-      return;
-    }
-    const buyer = await customerForBill();
-    if (!buyer.ok || !(await linkCustomer(bill, buyer.id))) {
       return;
     }
     const waiting: PendingBill[] = [];
@@ -2589,7 +2509,6 @@ export function Register({
       setLines([]);
       setDiscountIds([]);
       setOrderNote("");
-      setCustomer(null);
       setQuote(null);
       setInfoNotice(`Bill requested · ${label} · ${request.billNo}`);
     },
@@ -3519,14 +3438,6 @@ export function Register({
                     </VStack>
                   )
                 ) : null}
-                <CustomerFields
-                  name={customerName}
-                  phone={customerPhone}
-                  selected={customer}
-                  onNameChange={setCustomerName}
-                  onPhoneChange={setCustomerPhone}
-                  onSelect={setCustomer}
-                />
               </VStack>
 
               {/* 3. Payment: amount due, method, amount received, keypad. */}

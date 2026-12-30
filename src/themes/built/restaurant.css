@@ -798,10 +798,13 @@
   }
 
   .astryx-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
     font-size: 0.875rem;
     font-weight: var(--font-weight-semibold);
-    padding-block: 7px;
-    padding-inline: 14px;
+    padding-block: 8px;
+    padding-inline: 16px;
     gap: 6px;
     line-height: 1.25;
   }

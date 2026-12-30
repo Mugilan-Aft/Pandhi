@@ -75,7 +75,6 @@ function titleFor(pathname: string) {
     "/admin/dashboard": "Dashboard",
     "/admin/reports": "Reports",
     "/admin/reports/bills": "Bulk bills",
-    "/admin/customers": "Customers",
     "/admin/inventory": "Inventory",
     "/admin/purchasing": "Purchasing",
     "/admin/expenses": "Expenses",

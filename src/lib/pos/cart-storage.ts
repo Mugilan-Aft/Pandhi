@@ -1,5 +1,4 @@
 import type { OrderType } from "@/lib/billing/schema";
-import type { CustomerCard } from "@/lib/customers/schema";
 import { parseTabs, type TabLine, type TabsState } from "@/lib/pos/order-tabs";
 
 export type PersistedCartLine = {
@@ -20,7 +19,7 @@ export type PersistedPosCart = {
   lines: PersistedCartLine[];
   discountIds: string[];
   orderNote: string;
-  customer: CustomerCard | null;
+  customer: unknown | null;
 };
 
 export type PersistedPosContext = {
@@ -194,14 +193,7 @@ export function loadPosCart(
       : [];
     const orderNote =
       typeof record.orderNote === "string" ? record.orderNote : "";
-    const rawCustomer = record.customer;
-    const customer =
-      rawCustomer &&
-      typeof rawCustomer === "object" &&
-      typeof (rawCustomer as CustomerCard).id === "string" &&
-      typeof (rawCustomer as CustomerCard).name === "string"
-        ? (rawCustomer as CustomerCard)
-        : null;
+    const customer = null;
     const result: PersistedPosCart = {
       orderType:
         typeof record.orderType === "string"

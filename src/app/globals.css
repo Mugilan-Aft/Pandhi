@@ -1069,11 +1069,14 @@ dialog[open] > div {
 /* Give status pills, badges, and tokens comfortable height & breathing space across all screens. */
 [data-astryx-theme="restaurant"]
   [class*="badge"]:not(.staff-count-badge):not(.pos-qty-badge) {
-  padding: 7px 14px;
-  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 16px;
   font-size: 0.875rem;
   gap: 6px;
   line-height: 1.25;
+  border: 1px solid var(--color-border);
 }
 
 [data-astryx-theme="restaurant"] [class*="token"] {

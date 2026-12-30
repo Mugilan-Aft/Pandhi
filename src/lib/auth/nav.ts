@@ -30,7 +30,6 @@ export const ROUTE_ACCESS = {
   "/admin/menu": ["owner", "manager"],
   "/admin/inventory": ["owner", "manager", "inventory", "cashier"],
   "/admin/purchasing": ["owner", "manager", "inventory"],
-  "/admin/customers": ["owner", "manager"],
   "/admin/reports": ["owner", "manager"],
   "/admin/reports/bills": ["owner", "manager", "cashier"],
   "/admin/dashboard": ["owner", "manager"],
@@ -104,7 +103,6 @@ export const staffDestinations: readonly StaffDestination[] = [
   { href: "/admin/reports", label: "Reports", icon: "reports" },
   { href: "/admin/reports/bills", label: "Bills", icon: "bills" },
   { href: "/admin/menu", label: "Menu", icon: "menu" },
-  { href: "/admin/customers", label: "Customers", icon: "customers" },
   { href: "/admin/inventory", label: "Inventory", icon: "inventory" },
   { href: "/admin/purchasing", label: "Purchasing", icon: "purchasing" },
   { href: "/shifts", label: "Shifts", icon: "shifts" },
@@ -244,15 +242,6 @@ export function sidebarItemsForRole(role: StaffRole): SidebarNavItem[] {
       label: "Inventory",
       icon: "inventory",
       matchPrefixes: inventory.map((tab) => stripQuery(tab.href)),
-    });
-  }
-
-  if (canAccessRoute(role, "/admin/customers")) {
-    items.push({
-      href: "/admin/customers",
-      label: "Customers",
-      icon: "customers",
-      matchPrefixes: ["/admin/customers"],
     });
   }
 

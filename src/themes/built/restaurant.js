@@ -468,10 +468,13 @@ export const restaurantTheme = {
         "color": "var(--color-text-gray)"
       },
       "base": {
+        "display": "inline-flex",
+        "alignItems": "center",
+        "minHeight": "36px",
         "fontSize": "0.875rem",
         "fontWeight": "var(--font-weight-semibold)",
-        "paddingBlock": "7px",
-        "paddingInline": "14px",
+        "paddingBlock": "8px",
+        "paddingInline": "16px",
         "gap": "6px",
         "lineHeight": "1.25"
       }

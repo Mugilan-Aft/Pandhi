@@ -5,17 +5,10 @@ import { z } from "zod";
 import type { StaffRole } from "@/lib/auth/nav";
 import { requireStaff } from "@/lib/auth/dal";
 import { toLinePayload } from "@/lib/billing/schema";
-import {
-  createCustomerSchema,
-  customerCardSchema,
-  normalizeIndianMobile,
-  searchCustomersSchema,
-} from "@/lib/customers/schema";
 import { dispatchBillNotices } from "@/lib/notifications/adapter";
 import { readPrintState } from "@/lib/pos/print-before-pay";
 import {
   decideDiscountSchema,
-  findCustomerSchema,
   paymentRemainderSchema,
   requestDiscountSchema,
   placeRegisterSchema,
@@ -155,122 +148,6 @@ export async function tenderResult(duePaise: number, tenderedPaise: number) {
       ? Number(data.short_paise)
       : null;
   return { changePaise: change, shortPaise: short, error: failure(error) };
-}
-
-export async function findCustomer(phone: string, name: string) {
-  const db = await client();
-  const parsed = findCustomerSchema.safeParse({ phone, name });
-  if (!parsed.success) {
-    return { customer: null, error: "Enter a phone number." };
-  }
-  const { data, error } = await db
-    .schema("app")
-    .rpc("find_or_create_customer", {
-      p_phone: parsed.data.phone,
-      p_name: parsed.data.name,
-    });
-  const record =
-    data && typeof data === "object" && "created" in data
-      ? Object.fromEntries(
-          Object.entries(data).filter(([key]) => key !== "created"),
-        )
-      : data;
-  const customer = customerCardSchema.safeParse(record);
-  return {
-    customer: customer.success ? customer.data : null,
-    error: error
-      ? error.message
-      : customer.success
-        ? null
-        : "Customer was not found.",
-  };
-}
-
-/** Read-only customer search by name or phone digits for POS lookup. */
-export async function searchCustomers(query: string) {
-  const db = await client();
-  const parsed = searchCustomersSchema.safeParse({ query });
-  if (!parsed.success) {
-    return { customers: [], error: "Check the search query." };
-  }
-  if (parsed.data.query.length === 0) {
-    return { customers: [], error: null };
-  }
-  const { data, error } = await db.schema("app").rpc("search_customers", {
-    p_query: parsed.data.query,
-  });
-  if (error) {
-    return { customers: [], error: error.message };
-  }
-  const matches = z.array(customerCardSchema).safeParse(data);
-  if (!matches.success) {
-    return { customers: [], error: "Matching customers could not be read." };
-  }
-  return { customers: matches.data, error: null };
-}
-
-/** Creates a customer after validating a 10-digit Indian mobile and checking for duplicates. */
-export async function createCustomer(input: unknown) {
-  const db = await client();
-  const parsed = createCustomerSchema.safeParse(input);
-  if (!parsed.success) {
-    return {
-      customer: null,
-      duplicate: null,
-      error: "Enter customer name and a 10-digit Indian mobile number.",
-    };
-  }
-  const mobile = normalizeIndianMobile(parsed.data.phone);
-  if (!mobile) {
-    return {
-      customer: null,
-      duplicate: null,
-      error: "Enter a valid 10-digit Indian mobile number.",
-    };
-  }
-  const existing = await db
-    .schema("app")
-    .rpc("search_customers", { p_query: mobile });
-  if (existing.error) {
-    return {
-      customer: null,
-      duplicate: null,
-      error: existing.error.message,
-    };
-  }
-  const matches = z.array(customerCardSchema).safeParse(existing.data);
-  const duplicate = matches.success
-    ? (matches.data.find((person) => person.phone === mobile) ?? null)
-    : null;
-  if (duplicate) {
-    return {
-      customer: null,
-      duplicate,
-      error: `A customer with phone ${mobile} already exists (${duplicate.name}).`,
-    };
-  }
-  const { data, error } = await db
-    .schema("app")
-    .rpc("find_or_create_customer", {
-      p_phone: mobile,
-      p_name: parsed.data.name,
-    });
-  const record =
-    data && typeof data === "object" && "created" in data
-      ? Object.fromEntries(
-          Object.entries(data).filter(([key]) => key !== "created"),
-        )
-      : data;
-  const customer = customerCardSchema.safeParse(record);
-  return {
-    customer: customer.success ? customer.data : null,
-    duplicate: null,
-    error: error
-      ? error.message
-      : customer.success
-        ? null
-        : "Customer could not be created.",
-  };
 }
 
 export async function holdOrder(input: unknown) {
