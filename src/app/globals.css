@@ -1326,12 +1326,19 @@ dialog[open] > div {
 }
 
 [data-astryx-theme="restaurant"] .pos-method-row {
-  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
   gap: 8px;
 }
 
+[data-astryx-theme="restaurant"] .pos-method-row > * {
+  width: 100%;
+  align-self: stretch;
+}
+
 [data-astryx-theme="restaurant"] .pos-method-choices {
-  flex: 1 1 100%;
   width: 100%;
 }
 
@@ -1349,7 +1356,8 @@ dialog[open] > div {
   width: 100%;
 }
 
-[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle {
+[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle,
+[data-astryx-theme="restaurant"] .pos-checkout .pos-split-toggle > button {
   width: 100%;
   align-self: stretch;
   justify-content: center;
