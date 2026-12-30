@@ -357,8 +357,9 @@ function LineQty({
         label={`Decrease ${label}`}
         tooltip={`Decrease ${label}`}
         isIconOnly
+        variant="secondary"
         size="sm"
-        className="pos-icon"
+        className="pos-icon pos-stepper-sub"
         icon={<AppIcon name="remove" />}
         onClick={onDecrease}
       />
@@ -394,7 +395,7 @@ function LineQty({
         isIconOnly
         variant="primary"
         size="sm"
-        className="pos-icon"
+        className="pos-icon pos-stepper-add"
         icon={<AppIcon name="add" />}
         onClick={onIncrease}
       />

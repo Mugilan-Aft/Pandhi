@@ -78,7 +78,7 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 1fr) 372px;
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   flex: 1 1 0;
@@ -375,8 +375,8 @@ body {
 }
 
 [data-astryx-theme="restaurant"] .pos-bill {
-  width: 400px;
-  min-width: 400px;
+  width: 372px;
+  min-width: 372px;
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -501,6 +501,18 @@ body {
   width: 2rem;
   height: 2rem;
   min-height: 2rem;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame .pos-stepper .pos-stepper-add,
+[data-astryx-theme="restaurant"] .staff-frame .pos-stepper .pos-stepper-add svg {
+  color: var(--color-on-accent);
+  stroke: currentColor;
+}
+
+[data-astryx-theme="restaurant"] .staff-frame .pos-stepper .pos-stepper-sub,
+[data-astryx-theme="restaurant"] .staff-frame .pos-stepper .pos-stepper-sub svg {
+  color: var(--color-text-primary);
+  stroke: currentColor;
 }
 
 [data-astryx-theme="restaurant"] .pos-qty-field {
