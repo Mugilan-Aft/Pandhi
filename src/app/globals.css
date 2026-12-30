@@ -98,7 +98,12 @@ body {
   }
 
   [data-astryx-theme="restaurant"] .pos-screen {
-    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+
+  [data-astryx-theme="restaurant"] .pos-bill {
+    width: 23rem;
+    min-width: 23rem;
   }
 }
 
@@ -423,19 +428,25 @@ body {
   scrollbar-gutter: auto;
 }
 
+[data-astryx-theme="restaurant"] .pos-bill-head {
+  padding-bottom: 4px;
+}
+
 [data-astryx-theme="restaurant"] .pos-bill-foot {
   overflow: visible;
   border-top: var(--border-width) dashed var(--color-border);
-  padding-top: var(--spacing-2);
+  padding-top: 12px;
+  gap: 10px;
 }
 
 [data-astryx-theme="restaurant"] .pos-summary {
-  padding-bottom: var(--spacing-1);
+  gap: 6px;
+  padding-bottom: 6px;
 }
 
 [data-astryx-theme="restaurant"] .pos-total {
   border-top: var(--border-width) dashed var(--color-border);
-  padding-top: var(--spacing-1);
+  padding-top: 10px;
 }
 
 [data-astryx-theme="restaurant"] .pos-row > :last-child,
@@ -490,6 +501,8 @@ body {
 
 [data-astryx-theme="restaurant"] .pos-count {
   flex: 0 0 auto;
+  padding-top: 4px;
+  font-size: 0.8125rem;
 }
 
 [data-astryx-theme="restaurant"] .pos-review-items {
