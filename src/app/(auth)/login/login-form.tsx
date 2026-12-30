@@ -108,7 +108,7 @@ export function LoginForm({
                 value={email}
                 onChange={setEmail}
                 onKeyDown={onKeyDown}
-                autoComplete="off"
+                autoComplete="new-password"
               />
               <TextInput
                 ref={passwordRef}
@@ -119,7 +119,7 @@ export function LoginForm({
                 value={password}
                 onChange={setPassword}
                 onKeyDown={onKeyDown}
-                autoComplete="current-password"
+                autoComplete="new-password"
                 status={error ? { type: "error", message: error } : undefined}
               />
               <Button

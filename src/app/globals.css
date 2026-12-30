@@ -1378,10 +1378,6 @@ dialog[open] > div {
   margin-left: auto;
 }
 
-[data-astryx-theme="restaurant"] .login-fields input {
-  min-height: 48px;
-}
-
 [data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill,
 [data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill:hover,
 [data-astryx-theme="restaurant"] .login-fields input:-webkit-autofill:focus {
@@ -1389,6 +1385,8 @@ dialog[open] > div {
   box-shadow: 0 0 0 1000px var(--color-background-surface) inset;
   -webkit-text-fill-color: var(--color-text-primary);
   caret-color: var(--color-text-primary);
+  border-radius: calc(var(--radius-element) - 2px);
+  margin: 1px;
   transition: background-color 5000s ease-in-out 0s;
 }
 
