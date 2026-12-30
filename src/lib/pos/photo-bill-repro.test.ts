@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { PRODUCT_CREDIT } from "@/lib/brand";
 import type { Receipt } from "@/lib/pos/schema";
 import {
   RECEIPT_COLS_80,

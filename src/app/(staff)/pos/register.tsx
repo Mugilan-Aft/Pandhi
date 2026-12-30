@@ -1201,10 +1201,6 @@ export function Register({
       });
   }
 
-  function openDiscountPicker() {
-    // Discount feature disabled
-  }
-
   function closeDiscountPicker() {
     setDiscountOpen(false);
     setAskRule(null);
@@ -2341,7 +2337,7 @@ export function Register({
   });
   const payDue = settlingBill
     ? settlingBill.totalPaise
-    : quote
+    : quote && !quoteLoading
       ? quote.total_paise
       : null;
 
@@ -2352,9 +2348,6 @@ export function Register({
   const showOtherDiscounts =
     moreDiscounts ||
     otherDiscounts.some((rule) => discountIds.includes(rule.id));
-  const appliedDiscounts = discounts.filter((rule) =>
-    discountIds.includes(rule.id),
-  );
   // Asked for this order and not on it yet: waiting, approved or declined.
   const askedDiscounts = discounts.flatMap((rule) => {
     const state = discountIds.includes(rule.id) ? null : askState(rule);
@@ -3215,7 +3208,8 @@ export function Register({
                             {variantName ? `, ${variantName}` : ""} × {line.qty}
                           </Text>
                           <Text hasTabularNumbers>
-                            {priced?.pre_tax_paise !== undefined
+                            {priced?.pre_tax_paise !== undefined &&
+                            !quoteLoading
                               ? formatRupees(priced.pre_tax_paise)
                               : "…"}
                           </Text>
@@ -3317,7 +3311,9 @@ export function Register({
                     >
                       <Text className="pos-total-label">Total</Text>
                       <Text className="pos-total-amount" hasTabularNumbers>
-                        {formatRupees(quote.total_paise)}
+                        {quoteLoading
+                          ? "Updating…"
+                          : formatRupees(quote.total_paise)}
                       </Text>
                     </HStack>
                   </VStack>

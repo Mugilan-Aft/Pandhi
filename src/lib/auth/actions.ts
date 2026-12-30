@@ -33,33 +33,11 @@ import {
   SINGLE_LOGIN_RESTAURANT_ID,
   SINGLE_LOGIN_USER_ID,
 } from "@/lib/auth/single-login";
-import { createAdminClient } from "@/lib/db/admin";
 import { forgetOfflineData, tillIsOffline } from "@/lib/offline/till";
 import { createClient } from "@/lib/db/server";
 
 /** Legacy session cache cookie; cleared on sign-in / sign-out. */
 const SESSION_DATA_COOKIE = "__Secure-neon-auth.local.session_data";
-
-/**
- * The staff row for a user who has just proved their password.
- */
-async function staffRowFor(userId: string): Promise<{
-  role: StaffRole;
-  active: boolean;
-  restaurant_id: string;
-} | null> {
-  const admin = createAdminClient();
-  const { data } = await admin
-    .from("staff")
-    .select("role, active, restaurant_id")
-    .eq("user_id", userId)
-    .maybeSingle();
-  return (data as {
-    role: StaffRole;
-    active: boolean;
-    restaurant_id: string;
-  } | null) ?? null;
-}
 
 /** A "__Secure-" cookie is only replaced by one that is also Secure. */
 async function expireCookie(name: string) {

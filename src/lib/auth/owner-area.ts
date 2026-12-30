@@ -7,7 +7,6 @@ import { requireStaff, type StaffContext } from "@/lib/auth/dal";
 import {
   makeOwnerSeal,
   OWNER_SEAL_COOKIE,
-  ownerSealHolds,
 } from "@/lib/auth/owner-seal";
 import { OWNER_IDLE_MS } from "@/lib/auth/owner-times";
 

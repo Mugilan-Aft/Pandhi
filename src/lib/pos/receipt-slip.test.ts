@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { PRODUCT_CREDIT } from "@/lib/brand";
 import type { Receipt } from "@/lib/pos/schema";
 import {
   RECEIPT_COLS_80,
@@ -15,7 +14,6 @@ import {
 } from "@/lib/pos/receipt-slip";
 import {
   TAMIL_FOOTER_FALLBACK,
-  TAMIL_MARK_END,
   TAMIL_MARK_START,
   tamilMarker,
 } from "@/lib/pos/tamil-text";

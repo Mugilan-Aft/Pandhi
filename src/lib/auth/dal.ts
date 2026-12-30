@@ -18,10 +18,7 @@ import { AuthUnavailableError } from "@/lib/auth/unavailable";
 import { createAdminClient } from "@/lib/db/admin";
 import type { OfflineStaff } from "@/lib/offline/identity";
 import {
-  forgetOfflineData,
-  noteVerifiedStaff,
   offlineStaff,
-  till,
   tillIsOffline,
 } from "@/lib/offline/till";
 
