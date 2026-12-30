@@ -13,6 +13,7 @@ import {
   SINGLE_LOGIN_COOKIE,
   SINGLE_LOGIN_RESTAURANT_ID,
   SINGLE_LOGIN_USER_ID,
+  verifySingleLoginToken,
 } from "@/lib/auth/single-login";
 import { AuthUnavailableError } from "@/lib/auth/unavailable";
 import { createAdminClient } from "@/lib/db/admin";
@@ -68,8 +69,9 @@ const readStaffSession = cache(async () => {
         };
   }
   const cookieStore = await cookies();
-  const hasSingleSession =
-    cookieStore.get(SINGLE_LOGIN_COOKIE)?.value === "1";
+  const hasSingleSession = await verifySingleLoginToken(
+    cookieStore.get(SINGLE_LOGIN_COOKIE)?.value,
+  );
   const bypassRow = {
     restaurant_id: SINGLE_LOGIN_RESTAURANT_ID,
     role: "owner" as StaffRole,

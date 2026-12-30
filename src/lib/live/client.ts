@@ -54,7 +54,6 @@ export function subscribeLiveTopic(
 ): () => void {
   let stopped = false;
   let channel: RealtimeChannel | null = null;
-  let pollTimer: ReturnType<typeof setInterval> | undefined;
   let lastVersion: string | undefined;
 
   handlers.onStatus?.("connecting");
@@ -74,7 +73,7 @@ export function subscribeLiveTopic(
   };
 
   void checkPoll();
-  pollTimer = setInterval(() => {
+  const pollTimer = setInterval(() => {
     void checkPoll();
   }, LIVE_POLL_MS);
 

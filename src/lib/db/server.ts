@@ -7,7 +7,10 @@ import {
 } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-import { SINGLE_LOGIN_COOKIE } from "@/lib/auth/single-login";
+import {
+  SINGLE_LOGIN_COOKIE,
+  verifySingleLoginToken,
+} from "@/lib/auth/single-login";
 import type { Database } from "@/lib/db/database.types";
 import { getPublicEnv } from "@/lib/env";
 import { snapshotFetch } from "@/lib/offline/snapshot";
@@ -111,21 +114,12 @@ function createSupabaseServerClient(
  */
 export async function createClient(): Promise<DataClient> {
   const cookieStore = await cookies();
-  if (cookieStore.get(SINGLE_LOGIN_COOKIE)?.value === "1") {
+  if (
+    await verifySingleLoginToken(cookieStore.get(SINGLE_LOGIN_COOKIE)?.value)
+  ) {
     return createBypassOwnerClient();
   }
-  const client = await createSupabaseServerClient();
-  try {
-    const {
-      data: { user },
-    } = await client.auth.getUser();
-    if (!user) {
-      return createBypassOwnerClient();
-    }
-  } catch {
-    return createBypassOwnerClient();
-  }
-  return client;
+  return createSupabaseServerClient();
 }
 
 /**

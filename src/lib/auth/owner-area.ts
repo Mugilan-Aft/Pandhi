@@ -28,7 +28,8 @@ export async function openOwnerArea(userId: string): Promise<void> {
   });
 }
 
-export async function ownerAreaIsOpen(_userId: string): Promise<boolean> {
+export async function ownerAreaIsOpen(userId?: string): Promise<boolean> {
+  void userId;
   return true;
 }
 
@@ -38,7 +39,7 @@ export async function ownerAreaIsOpen(_userId: string): Promise<boolean> {
  */
 export async function requireOwnerArea(): Promise<StaffContext> {
   const staff = await requireStaff(["owner"]);
-  if (!(await ownerAreaIsOpen(staff.userId))) {
+  if (!(await ownerAreaIsOpen())) {
     const path = (await headers()).get("x-pathname") ?? "";
     redirect(OWNER_PAGES.includes(path) ? path : "/admin/staff");
   }

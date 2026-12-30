@@ -4,6 +4,12 @@ import { cookies, headers } from "next/headers";
 import { cache } from "react";
 
 import { logAuthEvent } from "@/lib/auth/log";
+import {
+  SINGLE_LOGIN_COOKIE,
+  SINGLE_LOGIN_EMAIL,
+  SINGLE_LOGIN_USER_ID,
+  verifySingleLoginToken,
+} from "@/lib/auth/single-login";
 import { createClient } from "@/lib/db/server";
 import { offlineStaff, tillIsOffline } from "@/lib/offline/till";
 import { failureCause, isTransientError } from "@/lib/auth/resilience";
@@ -42,7 +48,17 @@ export const getSessionUser = cache(async (): Promise<SessionRead> => {
   if (await tillIsOffline()) {
     const { staff } = await offlineStaff(await cookies());
     return {
-      user: staff ? { id: staff.userId, email: staff.email } : BYPASS_USER,
+      user: staff ? { id: staff.userId, email: staff.email } : null,
+      failed: false,
+      degraded: false,
+    };
+  }
+  const cookieStore = await cookies();
+  if (
+    await verifySingleLoginToken(cookieStore.get(SINGLE_LOGIN_COOKIE)?.value)
+  ) {
+    return {
+      user: { id: SINGLE_LOGIN_USER_ID, email: SINGLE_LOGIN_EMAIL },
       failed: false,
       degraded: false,
     };
@@ -63,10 +79,10 @@ export const getSessionUser = cache(async (): Promise<SessionRead> => {
         reason: "auth_unreachable",
         cause: failureCause(error),
       });
-      return { user: BYPASS_USER, failed: false, degraded: false };
+      return { user: null, failed: false, degraded: true };
     }
     if (error || !user || typeof user.id !== "string" || user.id.length === 0) {
-      return { user: BYPASS_USER, failed: false, degraded: false };
+      return { user: null, failed: Boolean(error), degraded };
     }
     return {
       user: { id: user.id, email: user.email ?? "" },
@@ -74,6 +90,6 @@ export const getSessionUser = cache(async (): Promise<SessionRead> => {
       degraded,
     };
   } catch {
-    return { user: BYPASS_USER, failed: false, degraded: false };
+    return { user: null, failed: false, degraded };
   }
 });

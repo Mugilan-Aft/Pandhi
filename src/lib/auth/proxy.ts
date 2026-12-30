@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { SINGLE_LOGIN_COOKIE } from "@/lib/auth/single-login";
+import {
+  SINGLE_LOGIN_COOKIE,
+  verifySingleLoginToken,
+} from "@/lib/auth/single-login";
 import { tillIsOffline } from "@/lib/offline/till";
 
 /** Set on requests let through while Supabase Auth could not be reached. */
@@ -39,8 +42,9 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  const hasSingleSession =
-    request.cookies.get(SINGLE_LOGIN_COOKIE)?.value === "1";
+  const hasSingleSession = await verifySingleLoginToken(
+    request.cookies.get(SINGLE_LOGIN_COOKIE)?.value,
+  );
 
   if (hasSingleSession) {
     if (request.nextUrl.pathname === "/login") {

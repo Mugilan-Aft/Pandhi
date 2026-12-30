@@ -28,6 +28,7 @@ import {
 } from "@/lib/auth/staff";
 import { getSessionUser } from "@/lib/auth/session";
 import {
+  createSingleLoginToken,
   isValidSingleLogin,
   SINGLE_LOGIN_COOKIE,
   SINGLE_LOGIN_RESTAURANT_ID,
@@ -82,7 +83,8 @@ export async function signIn(input: { email: string; password: string }) {
     // Allow single-login cookie session even if Supabase user is not provisioned.
   }
 
-  (await cookies()).set(SINGLE_LOGIN_COOKIE, "1", {
+  const token = await createSingleLoginToken();
+  (await cookies()).set(SINGLE_LOGIN_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
